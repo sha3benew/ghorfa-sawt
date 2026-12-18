@@ -194,6 +194,7 @@
   .covergrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}
   .coveropt{aspect-ratio:1/1;border-radius:13px;border:1px solid #31404f;display:grid;place-items:center;
     font-size:21px;padding:0;overflow:hidden;box-shadow:0 1px 0 #ffffff1a inset,0 6px 14px -10px #000;
+    background:linear-gradient(165deg,#253140,#161e28);
     transition:transform .14s ease, box-shadow .14s ease}
   .coveropt:active{transform:scale(.95)}
   .coveropt.sel{border-color:var(--green);box-shadow:0 0 0 2px #22c55e66}
@@ -951,6 +952,9 @@
       d.className = 'seat' + (speaking ? ' speaking' : '') + (id === clientId ? ' me' : '') +
         (selectedTarget === id ? ' sel' : '');
       d.setAttribute('data-id', id);
+      d.setAttribute('role', 'button');
+      d.setAttribute('tabindex', '0');
+      d.setAttribute('aria-label', 'ابعت هدية لـ ' + (m.name || 'حد'));
       d.innerHTML =
         avatarHtml(m.av, m.name) +
         '<div class="nm">' + esc(m.name || '—') + (id === clientId ? ' (إنت)' : '') + '</div>' +
@@ -964,6 +968,9 @@
           var nm = (members[tid] && members[tid].name) || 'حد';
           $('#giftHint').textContent = selectedTarget ? ('الهدية هتروح لـ ' + nm) : 'دوس على حد على المايك وابعتله هدية';
           renderSeats();
+        });
+        d.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); d.click(); }
         });
       })(id);
       box.appendChild(d);
@@ -1030,6 +1037,7 @@
     };
     pc.onconnectionstatechange = function () {
       var st = pc.connectionState;
+      log('peer ' + oid + ' -> ' + st);
       if (st === 'failed') {
         // one restart attempt, then let the mesh heal on the next join
         try {
@@ -1237,6 +1245,8 @@
       out.peers[k] = {
         name: (members[k] && members[k].name) || '',
         conn: p.pc.connectionState, ice: p.pc.iceConnectionState, sig: p.pc.signalingState,
+        gather: p.pc.iceGatheringState,
+        cands: p.pc.localDescription ? (p.pc.localDescription.sdp.match(/a=candidate/g) || []).length : 0,
         senders: tx, receivers: rx, level: lvl
       };
     });
