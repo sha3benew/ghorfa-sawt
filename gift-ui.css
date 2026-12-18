@@ -21,3 +21,75 @@
 .seat.speaking .ava{box-shadow:0 1px 0 #ffffff45 inset,0 0 0 2px rgba(34,197,94,.9),0 0 10px rgba(34,197,94,.72)}
 @keyframes giftVoiceRipple{0%{opacity:.8;transform:scale(.94)}100%{opacity:0;transform:scale(1.42)}}
 @media(max-height:650px){.giftSheetBar .gifts{max-height:38dvh}.giftSheetBox{max-height:94dvh}}
+
+/* Original locally drawn inline SVGs for all 27 gifts. */
+.gift-svg.gi{overflow:visible;transform:translateZ(10px);filter:drop-shadow(0 4px 5px #0008)}
+.gi-figure{transform-box:fill-box;transform-origin:center}
+.gi-animal .gi-figure{animation:gi-breathe 1.25s ease-in-out infinite}
+.gi-tail,.gi-front-leg,.gi-back-leg,.gi-wing,.gi-flipper,.gi-steam,.gi-flame,.gi-lid,.gi-ribbon,.gi-wheel,.gi-gem,.gi-ring,.gi-crown{transform-box:fill-box;transform-origin:center}
+.gi-animal .gi-tail{animation:gi-tail 1.15s ease-in-out infinite}
+.gi-animal .gi-leg-a{animation:gi-step-a .62s ease-in-out infinite}
+.gi-animal .gi-leg-b{animation:gi-step-b .62s ease-in-out infinite}
+.gi-bunny .gi-figure{animation:gi-hop .78s ease-in-out infinite}
+.gi-bunny .gi-tail{animation:gi-tail .78s ease-in-out infinite}
+.gi-owl .gi-wing-left{transform-origin:right center;animation:gi-flap 1.15s ease-in-out infinite}
+.gi-owl .gi-wing-right{transform-origin:left center;animation:gi-flap 1.15s ease-in-out infinite reverse}
+.gi-parrot .gi-wing{transform-origin:top center;animation:gi-flap .55s ease-in-out infinite}
+.gi-dragon .gi-wing-left{transform-origin:right center;animation:gi-flap .72s ease-in-out infinite}
+.gi-dragon .gi-wing-right{transform-origin:left center;animation:gi-flap .72s ease-in-out infinite reverse}
+.gi-dolphin .gi-figure{animation:gi-swim 1.2s ease-in-out infinite}
+.gi-dolphin .gi-tail{transform-origin:left center;animation:gi-flukes .62s ease-in-out infinite}
+.gi-cat .gi-tail,.gi-dog .gi-tail,.gi-fox .gi-tail,.gi-horse .gi-tail,.gi-monkey .gi-tail,.gi-elephant .gi-tail{transform-origin:20% 70%;animation:gi-tail .8s ease-in-out infinite}
+.gi-rose .gi-figure{transform-origin:50% 90%;animation:gi-sway 2s ease-in-out infinite}
+.gi-heart .gi-figure{animation:gi-heart .9s ease-in-out infinite}
+.gi-fire .gi-figure,.gi-cake .gi-flame{transform-origin:50% 100%;animation:gi-flicker .55s ease-in-out infinite alternate}
+.gi-note .gi-figure,.gi-trophy .gi-figure{animation:gi-bounce 1.2s ease-in-out infinite}
+.gi-gift .gi-figure{animation:gi-wobble 2.4s ease-in-out infinite}
+.gi-balloon .gi-figure{animation:gi-float 2.3s ease-in-out infinite}
+.gi-coffee .gi-steam{stroke-dasharray:16;animation:gi-steam 1.5s ease-out infinite}
+.gi-teddy .gi-figure{transform-origin:50% 80%;animation:gi-sway 1.9s ease-in-out infinite}
+.gi-crown .gi-figure{animation:gi-crown-bob 1.5s ease-in-out infinite}
+.gi-diamond .gi-sparkle,.gi-ring .gi-sparkle{animation:gi-twinkle 1.1s ease-in-out infinite alternate}
+.gi-ring .gi-ring{animation:gi-ring-turn 2.5s ease-in-out infinite}
+.gi-rocket .gi-figure{animation:gi-rocket .95s ease-in-out infinite}
+.gi-rocket .gi-flame{animation:gi-flame .32s ease-in-out infinite alternate}
+.gi-car .gi-figure{animation:gi-car-bob .5s ease-in-out infinite alternate}
+.gi-car .gi-wheel{animation:gi-wheel .75s linear infinite}
+.gi-sparkle{transform-box:fill-box;transform-origin:center;animation:gi-twinkle 1.25s ease-in-out infinite alternate}
+@keyframes gi-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes gi-step-a{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(12deg)}}
+@keyframes gi-step-b{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-13deg)}}
+@keyframes gi-tail{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(13deg)}}
+@keyframes gi-hop{0%,100%{transform:translateY(1px) scaleY(.97)}45%{transform:translateY(-4px) scaleY(1.04)}70%{transform:translateY(-2px)}}
+@keyframes gi-flap{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-25deg)}}
+@keyframes gi-swim{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-2px) rotate(-2deg)}}
+@keyframes gi-flukes{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+@keyframes gi-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes gi-heart{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@keyframes gi-flicker{0%{transform:scale(.92,1.08) rotate(-2deg)}100%{transform:scale(1.06,.94) rotate(2deg)}}
+@keyframes gi-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes gi-wobble{0%,100%{transform:rotate(0)}15%{transform:rotate(-3deg)}30%{transform:rotate(2deg)}45%{transform:rotate(-1deg)}}
+@keyframes gi-float{0%,100%{transform:translateY(1px) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes gi-steam{0%{opacity:.85;stroke-dashoffset:0;transform:translateY(2px)}100%{opacity:0;stroke-dashoffset:14;transform:translateY(-4px)}}
+@keyframes gi-crown-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-2px) rotate(1deg)}}
+@keyframes gi-twinkle{0%{opacity:.35;transform:scale(.8)}100%{opacity:1;transform:scale(1.12)}}
+@keyframes gi-ring-turn{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(8deg)}}
+@keyframes gi-rocket{0%,100%{transform:translateY(1px) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+@keyframes gi-flame{0%{transform:scaleY(.82) scaleX(1.07)}100%{transform:scaleY(1.12) scaleX(.94)}}
+@keyframes gi-car-bob{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+@keyframes gi-wheel{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.gift-svg.gi *{animation:none!important;transition:none!important}}
+
+/* Roulette uses only the existing free in-app coin balance. */
+.rouletteBetPanel{width:100%;max-width:430px;margin:8px auto 2px;padding:10px;border:1px solid #3b4c5d;border-radius:13px;background:linear-gradient(150deg,#1c2937,#121a24);box-shadow:0 1px 0 #ffffff12 inset}
+.rouletteBetHead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#edf3fa;margin-bottom:7px}
+.rouletteBetBalance{color:#f5cf75;font-weight:800;white-space:nowrap}
+.rouletteBetRow{display:grid;grid-template-columns:1.1fr .8fr 1fr auto;gap:6px;align-items:center}
+.rouletteBetRow select,.rouletteBetRow input{min-width:0;width:100%;height:36px;border:1px solid #42556b;border-radius:9px;background:#0d1520;color:#f5f7fb;padding:0 8px;font-size:12px}
+.rouletteBetRow input{text-align:center}
+.rouletteBetRow button{min-height:36px;white-space:nowrap;padding:0 10px;border:1px solid #a87527;border-radius:9px;background:linear-gradient(145deg,#694717,#3e2a14);color:#fff3ce;font-weight:800;font-size:12px}
+.rouletteBetRow button:disabled,.rouletteBetRow select:disabled,.rouletteBetRow input:disabled{opacity:.56}
+.rouletteBetNote{margin-top:7px;color:#9fb0c2;font-size:10.5px;line-height:1.45;min-height:16px}
+.rouletteBetNote.win{color:#86efac}.rouletteBetNote.loss{color:#fca5a5}
+.rouletteBetCancel{border-color:#556273!important;background:#253140!important;color:#d5deea!important;margin-inline-start:5px}
+@media(max-width:420px){.rouletteBetRow{grid-template-columns:1fr 1fr;}.rouletteBetRow button{grid-column:span 2}.rouletteBetRow input{grid-column:span 1}}
