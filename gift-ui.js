@@ -14,6 +14,7 @@
 
   function art(key, extraClass) {
     var name = typeof key === 'string' ? key : (key && key.k) || 'gift';
+    if (global.GiftIllustrations && typeof global.GiftIllustrations.art === 'function') return global.GiftIllustrations.art(name, extraClass);
     var src = imageMap[name] || imageMap.gift;
     if (!src) return '<span class="gift-image-fallback" aria-hidden="true">🎁</span>';
     return '<img class="gift-image ' + safeClass(extraClass) + '" src="' + src + '" alt="" aria-hidden="true" loading="lazy" decoding="async">';
