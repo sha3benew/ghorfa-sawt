@@ -779,11 +779,6 @@
       <div class="giftTabs" id="giftTabs" role="tablist" aria-label="تصنيفات الهدايا"></div>
       <div class="gifts" id="giftBtns"></div>
       <div class="footnote" id="giftHint">دوس على حد على المايك وابعتله هدية</div>
-    <div id="giftAudioTestTools" class="hidden" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">
-      <button id="giftAudioTestSend" class="ghost" type="button">اختبار صوت الإرسال بدون خصم</button>
-      <button id="giftAudioTestSuspend" class="ghost" type="button">اختبار بعد خمول الصوت</button>
-      <small id="giftAudioTestStatus" class="footnote"></small>
-    </div>
     </div>
 
     <div class="controls">
@@ -1151,7 +1146,6 @@
   // ?mic=test gives a generated tone track instead of a real mic. It exists so the
   // audio path can be checked on a machine with no microphone (our automated test).
   var TEST_MIC = /(\?|&)mic=test(&|$)/.test(location.search);
-  var GIFT_AUDIO_TEST = TEST_MIC && /(?:\?|&)gift-sound-test=1(?:&|$)/.test(location.search);
 
   function micError(e) {
     var n = (e && e.name) || '';
@@ -1487,10 +1481,9 @@ function rouletteWheelSvg() {
   }
   function renderGiftButtons() { renderGiftCatalogue(); }
 
-  function sendGift(g, qaNoCharge) {
+  function sendGift(g) {
     if (!currentRoom) return;
     resumeGiftAudio();
-    qaNoCharge = !!(qaNoCharge && GIFT_AUDIO_TEST);
     var target = selectedTarget;
     if (!target) {
       var hostId = hostIdOfRoom();
@@ -1502,22 +1495,20 @@ function rouletteWheelSvg() {
       }
     }
     if (!members[target]) { toast('اختار حد موجود في الغرفة'); return; }
-    if (!qaNoCharge) {
-      var c = coins();
-      if (c.balance < g.c) { toast('الكوينز خلصت — بتتجدد بكرة ببلاش'); return; }
-      c.balance -= g.c;
-      saveCoins(c);
-      renderCoins();
-    }
+    var c = coins();
+    if (c.balance < g.c) { toast('الكوينز خلصت — بتتجدد بكرة ببلاش'); return; }
+    c.balance -= g.c;
+    saveCoins(c);
+    renderCoins();
     var toName = members[target].name || 'حد';
     var rid = currentRoom;
-    var awardGift = qaNoCharge ? Promise.resolve() : db.ref('rooms/' + rid + '/gifts/' + target + '/' + g.k)
-      .transaction(function (v) { return (v || 0) + 1; });
-    awardGift.then(function () {
-        toast(qaNoCharge ? 'اختبار صوت الإرسال لـ ' + toName : 'بعتت ' + (g.name || 'هدية') + ' لـ ' + toName);
+    db.ref('rooms/' + rid + '/gifts/' + target + '/' + g.k)
+      .transaction(function (v) { return (v || 0) + 1; })
+      .then(function () {
+        toast('بعتت ' + (g.name || 'هدية') + ' لـ ' + toName);
         return db.ref('rooms/' + rid + '/giftFeed').push({
           from: clientId, fromName: myName || 'ضيف',
-          to: target, toName: toName, g: g.k, c: qaNoCharge ? 0 : g.c, qa: qaNoCharge || false, ts: serverNow()
+          to: target, toName: toName, g: g.k, c: g.c, ts: serverNow()
         });
       })
       .then(function () { pruneGiftFeed(rid); })
@@ -1659,20 +1650,6 @@ function rouletteWheelSvg() {
   // ---- room lifecycle ----
   function enterRoom(id, name) {
     currentRoom = id;
-    var qaTools = $('#giftAudioTestTools');
-    if (qaTools) qaTools.classList.toggle('hidden', !GIFT_AUDIO_TEST);
-    var qaSend = $('#giftAudioTestSend'), qaSuspend = $('#giftAudioTestSuspend');
-    if (qaSend) qaSend.onclick = function () {
-      if (!GIFT_AUDIO_TEST) return;
-      sendGift(GIFTS[0], true);
-    };
-    if (qaSuspend) qaSuspend.onclick = function () {
-      if (!GIFT_AUDIO_TEST) return;
-      var ctx = unlockGiftAudio();
-      var status = $('#giftAudioTestStatus');
-      if (!ctx) { if (status) status.textContent = 'Web Audio غير متاح'; return; }
-      ctx.suspend().then(function () { if (status) status.textContent = 'الصوت متوقف للاختبار: ' + ctx.state; });
-    };
     if (roomsCache[id] && roomsCache[id].hostId) roomHostId = roomsCache[id].hostId;
     selectedTarget = null;
     prevGiftTotals = {};
@@ -3748,7 +3725,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
       '</div>' +
       (animal ? '<div class="gsrun"><span class="gsrunner"><span class="gsanimal m-' + (def.m || 'cat') + '">' + giftArt(def.k, 'gift-animal-art') + '</span></span></div>' : '') +
       '<div class="gscap">' + esc(fromName) + ' بعت ' + esc(def.name || 'هدية') + ' لـ ' + esc(toName) + '</div>' +
-      '<div class="gsprice">' + (ev.qa ? 'اختبار صوت بدون خصم' : (def.c || 1) + ' كوينز — هدايا مجانية') + '</div>';
+      '<div class="gsprice">' + (def.c || 1) + ' كوينز — هدايا مجانية</div>';
     box.classList.remove('hidden', 'out');
 
     setTimeout(function () {
