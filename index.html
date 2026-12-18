@@ -284,7 +284,8 @@
   @keyframes bannerOut{to{opacity:0;transform:perspective(620px) rotateX(-8deg) translateY(-10px)}}
 
   /* ================= v5: games ================= */
-  .ctl.game{background:linear-gradient(168deg,#2c3a58 0%,#141c2b 100%);border-color:#3b4d72}
+  .ctl.game{background:linear-gradient(168deg,#2c3a58 0%,#141c2b 100%);border-color:#3b4d72;
+    font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
   .gsheet{position:fixed;inset:0;z-index:210;display:flex;align-items:flex-end;justify-content:center;
     background:#000000c4;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   .gbox{width:100%;max-width:520px;padding:14px 13px calc(18px + env(safe-area-inset-bottom));
@@ -445,7 +446,7 @@
 
     <div class="controls">
       <button id="micBtn" class="ctl">🎙️</button>
-      <button id="gameBtn" class="ctl game">🎮</button>
+      <button id="gameBtn" class="ctl game">🎮 ألعاب</button>
       <button id="leaveBtn2" class="ctl danger">📴</button>
     </div>
     <div class="footnote">مفيش شراء ولا فلوس — الكوينز هدايا مجانية بس.</div>
@@ -1631,7 +1632,7 @@
     var b = $('#gameBtn');
     if (!b) return;
     var live = game && game.phase !== 'done';
-    b.textContent = live ? '🎮•' : '🎮';
+    b.textContent = live ? '🎮 ألعاب •' : '🎮 ألعاب';
     b.classList.toggle('on', !!live);
   }
 
@@ -1811,7 +1812,7 @@
     if (!ids.length) return '';
     return '<div class="chips">' + ids.map(function (id) {
       var a = (game.answers || {})[id];
-      var done = a && (a.v === 0 ? a.early : a.v);
+      var done = !!(a && (a.early === true || (a.v !== undefined && a.v !== null)));
       return '<span class="chip' + (done ? ' done' : '') + '">' + esc((members[id] && members[id].name) || '—') +
         (done ? ' ✓' : ' …') + '</span>';
     }).join('') + '</div>';
@@ -1845,7 +1846,7 @@
         (green ? '🟢' : '🔴') + '</div>' +
         '<button class="racebtn' + (green ? '' : ' off') + '" id="raceTap">' +
         (green ? 'دوس!' : (mine && mine.early ? 'بدري — استنى' : 'لسه…')) + '</button>' +
-        (green ? '' : '<div class="gsub">النور الأخضر بعد ' + secs + ' ثانية</div>') +
+        (green ? '' : '<div class="gsub" id="raceCount">النور الأخضر بعد ' + secs + ' ثانية</div>') +
         '</div>' + chipsHtml() + scoresHtml() + '</div>';
     }
     // reveal
@@ -2014,6 +2015,10 @@
     var pct = Math.min(100, (left / total) * 100);
     bar.style.width = pct + '%';
     wrap.classList.toggle('low', pct < 30);
+    var rc = $('#raceCount');
+    if (rc && game.kind === 'race') {
+      rc.textContent = 'النور الأخضر بعد ' + Math.max(0, Math.ceil(((game.goAt || 0) - serverNow()) / 1000)) + ' ثانية';
+    }
   }
 
   function maybeConfetti(sig) {
