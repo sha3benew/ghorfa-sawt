@@ -652,9 +652,18 @@
   }
 
   // ---- WebRTC mesh ----
+  var logbuf = [];
+  function log(msg) {
+    logbuf.push(new Date().toISOString().slice(11, 19) + ' ' + msg);
+    if (logbuf.length > 25) logbuf.shift();
+    try { console.warn('[ghorfa]', msg); } catch (e) {}
+  }
+
   function send(to, obj) {
-    if (!currentRoom) return;
-    db.ref('rooms/' + currentRoom + '/signals/' + to).push(obj).catch(function () {});
+    if (!currentRoom) return Promise.resolve();
+    return db.ref('rooms/' + currentRoom + '/signals/' + to).push(obj).catch(function (e) {
+      log('signal send failed (' + obj.type + '): ' + (e && e.message));
+    });
   }
 
   function peerFor(oid) {
@@ -696,8 +705,9 @@
           pc.createOffer({ iceRestart: true }).then(function (o) {
             return pc.setLocalDescription(o);
           }).then(function () {
-            send(oid, { from: clientId, type: 'offer', sdp: pc.localDescription });
-          }).catch(function () {});
+            var ld = pc.localDescription;
+            send(oid, { from: clientId, type: 'offer', sdp: { type: ld.type, sdp: ld.sdp } });
+          }).catch(function (e) { log('ice restart failed: ' + (e && e.message)); });
         } catch (e) {}
       }
     };
@@ -707,12 +717,28 @@
   function maybeOffer(oid) {
     // exactly one side of each pair initiates: the one with the smaller id
     if (!(clientId < oid)) return;
+    offerTo(oid);
+  }
+
+  function offerTo(oid) {
     var p = peerFor(oid);
     p.pc.createOffer().then(function (offer) {
       return p.pc.setLocalDescription(offer);
     }).then(function () {
-      send(oid, { from: clientId, type: 'offer', sdp: p.pc.localDescription });
-    }).catch(function () {});
+      var ld = p.pc.localDescription;
+      // a plain object: the realtime database will not store an RTCSessionDescription
+      send(oid, { from: clientId, type: 'offer', sdp: { type: ld.type, sdp: ld.sdp } });
+      clearTimeout(p.retry);
+      p.retry = setTimeout(function () {
+        if (!peers[oid]) return;
+        if (p.pc.connectionState === 'connected') return;
+        if (p.pc.signalingState === 'have-local-offer') {
+          log('offer to ' + oid + ' unanswered, retrying');
+          removePeer(oid);
+          offerTo(oid);
+        }
+      }, 9000);
+    }).catch(function (e) { log('offer failed: ' + (e && e.message)); });
   }
 
   function handleSignal(msg) {
@@ -723,7 +749,8 @@
       }).then(function (ans) {
         return p.pc.setLocalDescription(ans);
       }).then(function () {
-        send(msg.from, { from: clientId, type: 'answer', sdp: p.pc.localDescription });
+        var ld = p.pc.localDescription;
+        send(msg.from, { from: clientId, type: 'answer', sdp: { type: ld.type, sdp: ld.sdp } });
         return flush(p);
       });
     }
@@ -851,7 +878,7 @@
     var out = {
       build: BUILD, room: currentRoom, me: clientId,
       mic: !!localStream, muted: micMuted, members: Object.keys(members).length,
-      coins: coins().balance, peers: {}
+      coins: coins().balance, log: logbuf.slice(-12), peers: {}
     };
     Object.keys(peers).forEach(function (k) {
       var p = peers[k];
