@@ -779,6 +779,11 @@
       <div class="giftTabs" id="giftTabs" role="tablist" aria-label="تصنيفات الهدايا"></div>
       <div class="gifts" id="giftBtns"></div>
       <div class="footnote" id="giftHint">دوس على حد على المايك وابعتله هدية</div>
+    <div id="giftAudioTestTools" class="hidden" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+      <button id="giftAudioTestSend" class="ghost" type="button">اختبار صوت الإرسال بدون خصم</button>
+      <button id="giftAudioTestSuspend" class="ghost" type="button">اختبار بعد خمول الصوت</button>
+      <small id="giftAudioTestStatus" class="footnote"></small>
+    </div>
     </div>
 
     <div class="controls">
@@ -831,7 +836,7 @@
 (function () {
   'use strict';
 
-  var BUILD = 'v9';
+  var BUILD = 'v10';
   var ROOM_CAP = 8;
   var MEMBER_CAP = 24;
   var $ = function (s) { return document.querySelector(s); };
@@ -1146,6 +1151,7 @@
   // ?mic=test gives a generated tone track instead of a real mic. It exists so the
   // audio path can be checked on a machine with no microphone (our automated test).
   var TEST_MIC = /(\?|&)mic=test(&|$)/.test(location.search);
+  var GIFT_AUDIO_TEST = TEST_MIC && /(?:\?|&)gift-sound-test=1(?:&|$)/.test(location.search);
 
   function micError(e) {
     var n = (e && e.name) || '';
@@ -1304,39 +1310,73 @@ var GIFT_SOUND = {
   parrot:{wave:'square',notes:[988,784,1244,1047],gap:.065,dur:.19,vol:.022},horse:{wave:'triangle',notes:[147,147,440,587],gap:.085,dur:.2,vol:.035,noise:.09},dragon:{wave:'sawtooth',notes:[82,110,164,123],gap:.13,dur:.36,vol:.03,noise:.11},elephant:{wave:'triangle',notes:[110,175,233,147],gap:.11,dur:.31,vol:.035},
   teddy:{wave:'triangle',notes:[262,330,392,523],gap:.1,dur:.3,vol:.045},ring:{wave:'sine',notes:[1175,1568,2093,1760],gap:.075,dur:.34,vol:.045},car:{wave:'sawtooth',notes:[110,147,220,330],gap:.07,dur:.27,vol:.022,noise:.06}
 };
-var giftAudioContext = null, giftSoundPlayCount = 0;
+var giftAudioContext = null, giftSoundPlayCount = 0, giftSoundFailureCount = 0;
+var giftSoundLastKey = '', giftSoundLastAt = 0, giftSoundLastState = 'idle';
+var giftAudioGestureReady = false, giftAudioPrompted = false;
 function unlockGiftAudio() {
+  if (giftAudioContext && giftAudioContext.state === 'closed') giftAudioContext = null;
   if (!giftAudioContext) {
     var AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return null;
     try { giftAudioContext = new AudioCtx(); } catch (e) { return null; }
   }
-  if (giftAudioContext.state === 'suspended') giftAudioContext.resume().catch(function () {});
   return giftAudioContext;
+}
+function resumeGiftAudio() {
+  var ctx = unlockGiftAudio();
+  if (!ctx) return Promise.resolve(null);
+  if (ctx.state === 'running') return Promise.resolve(ctx);
+  try {
+    var resuming = ctx.resume();
+    if (!resuming || typeof resuming.then !== 'function') return Promise.resolve(ctx.state === 'running' ? ctx : null);
+    return resuming.then(function () { return ctx.state === 'running' ? ctx : null; }, function () { return null; });
+  } catch (e) { return Promise.resolve(null); }
 }
 function playGiftSound(k) {
   var profile = GIFT_SOUND[k];
-  var ctx = unlockGiftAudio();
-  if (!profile || !ctx) return;
-  giftSoundPlayCount++;
-  var start = ctx.currentTime + .015;
-  profile.notes.forEach(function (freq, i) {
-    var t = start + i * profile.gap, osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
-    osc.type = profile.wave;
-    osc.frequency.setValueAtTime(freq, t);
-    if (i === profile.notes.length - 1 && profile.wave === 'sawtooth') osc.frequency.exponentialRampToValueAtTime(Math.max(55, freq * .72), t + profile.dur);
-    filter.type = 'lowpass'; filter.frequency.setValueAtTime(profile.wave === 'sawtooth' ? 1800 : 4200, t);
-    gain.gain.setValueAtTime(.0001, t); gain.gain.exponentialRampToValueAtTime(profile.vol, t + .012);
-    gain.gain.exponentialRampToValueAtTime(.0001, t + profile.dur);
-    osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + profile.dur + .025);
+  if (!profile) return Promise.resolve(false);
+  return resumeGiftAudio().then(function (ctx) {
+    if (!ctx) {
+      giftSoundFailureCount++;
+      giftSoundLastKey = k; giftSoundLastAt = Date.now(); giftSoundLastState = giftAudioContext ? giftAudioContext.state : 'unavailable';
+      if (!giftAudioPrompted) { giftAudioPrompted = true; toast('دوس مرة في الشاشة عشان تفعّل صوت الهدايا'); }
+      return false;
+    }
+    giftSoundPlayCount++;
+    giftSoundLastKey = k; giftSoundLastAt = Date.now(); giftSoundLastState = ctx.state; giftAudioGestureReady = giftAudioGestureReady || ctx.state === 'running';
+    var start = ctx.currentTime + .015;
+    var noteVol = Math.min(profile.vol * 2.6, .16);
+    profile.notes.forEach(function (freq, i) {
+      var t = start + i * profile.gap, osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+      osc.type = profile.wave;
+      osc.frequency.setValueAtTime(freq, t);
+      if (i === profile.notes.length - 1 && profile.wave === 'sawtooth') osc.frequency.exponentialRampToValueAtTime(Math.max(55, freq * .72), t + profile.dur);
+      filter.type = 'lowpass'; filter.frequency.setValueAtTime(profile.wave === 'sawtooth' ? 1800 : 4200, t);
+      gain.gain.setValueAtTime(.0001, t); gain.gain.exponentialRampToValueAtTime(noteVol, t + .012);
+      gain.gain.exponentialRampToValueAtTime(.0001, t + profile.dur);
+      osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + profile.dur + .025);
+    });
+    if (profile.noise) {
+      var len = Math.floor(ctx.sampleRate * .16), buffer = ctx.createBuffer(1, len, ctx.sampleRate), data = buffer.getChannelData(0);
+      for (var j = 0; j < len; j++) data[j] = (Math.random() * 2 - 1) * (1 - j / len);
+      var source = ctx.createBufferSource(), ng = ctx.createGain(), nf = ctx.createBiquadFilter();
+      source.buffer = buffer; nf.type = 'lowpass'; nf.frequency.value = 2100; ng.gain.setValueAtTime(Math.min(profile.noise * 2.6, .18), start);
+      ng.gain.exponentialRampToValueAtTime(.0001, start + .16); source.connect(nf); nf.connect(ng); ng.connect(ctx.destination); source.start(start);
+    }
+    return true;
   });
-  if (profile.noise) {
-    var len = Math.floor(ctx.sampleRate * .16), buffer = ctx.createBuffer(1, len, ctx.sampleRate), data = buffer.getChannelData(0);
-    for (var j = 0; j < len; j++) data[j] = (Math.random() * 2 - 1) * (1 - j / len);
-    var source = ctx.createBufferSource(), ng = ctx.createGain(), nf = ctx.createBiquadFilter();
-    source.buffer = buffer; nf.type = 'lowpass'; nf.frequency.value = 2100; ng.gain.setValueAtTime(profile.noise, start);
-    ng.gain.exponentialRampToValueAtTime(.0001, start + .16); source.connect(nf); nf.connect(ng); ng.connect(ctx.destination); source.start(start);
-  }
+}
+function unlockGiftAudioFromGesture() { resumeGiftAudio().then(function (ctx) { if (ctx) giftAudioGestureReady = true; }); }
+if (document.addEventListener) {
+  ['pointerdown', 'touchstart', 'keydown'].forEach(function (type) {
+    document.addEventListener(type, unlockGiftAudioFromGesture, { capture: true, passive: true });
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && giftAudioContext && giftAudioContext.state === 'suspended') resumeGiftAudio();
+  });
+  window.addEventListener('focus', function () {
+    if (giftAudioContext && giftAudioContext.state === 'suspended') resumeGiftAudio();
+  });
 }
 
 var giftFilter = 'all';
@@ -1447,9 +1487,10 @@ function rouletteWheelSvg() {
   }
   function renderGiftButtons() { renderGiftCatalogue(); }
 
-  function sendGift(g) {
+  function sendGift(g, qaNoCharge) {
     if (!currentRoom) return;
-    unlockGiftAudio();
+    resumeGiftAudio();
+    qaNoCharge = !!(qaNoCharge && GIFT_AUDIO_TEST);
     var target = selectedTarget;
     if (!target) {
       var hostId = hostIdOfRoom();
@@ -1461,20 +1502,22 @@ function rouletteWheelSvg() {
       }
     }
     if (!members[target]) { toast('اختار حد موجود في الغرفة'); return; }
-    var c = coins();
-    if (c.balance < g.c) { toast('الكوينز خلصت — بتتجدد بكرة ببلاش'); return; }
-    c.balance -= g.c;
-    saveCoins(c);
-    renderCoins();
+    if (!qaNoCharge) {
+      var c = coins();
+      if (c.balance < g.c) { toast('الكوينز خلصت — بتتجدد بكرة ببلاش'); return; }
+      c.balance -= g.c;
+      saveCoins(c);
+      renderCoins();
+    }
     var toName = members[target].name || 'حد';
     var rid = currentRoom;
-    db.ref('rooms/' + rid + '/gifts/' + target + '/' + g.k)
-      .transaction(function (v) { return (v || 0) + 1; })
-      .then(function () {
-        toast('بعتت ' + (g.name || 'هدية') + ' لـ ' + toName);
+    var awardGift = qaNoCharge ? Promise.resolve() : db.ref('rooms/' + rid + '/gifts/' + target + '/' + g.k)
+      .transaction(function (v) { return (v || 0) + 1; });
+    awardGift.then(function () {
+        toast(qaNoCharge ? 'اختبار صوت الإرسال لـ ' + toName : 'بعتت ' + (g.name || 'هدية') + ' لـ ' + toName);
         return db.ref('rooms/' + rid + '/giftFeed').push({
           from: clientId, fromName: myName || 'ضيف',
-          to: target, toName: toName, g: g.k, c: g.c, ts: serverNow()
+          to: target, toName: toName, g: g.k, c: qaNoCharge ? 0 : g.c, qa: qaNoCharge || false, ts: serverNow()
         });
       })
       .then(function () { pruneGiftFeed(rid); })
@@ -1616,6 +1659,20 @@ function rouletteWheelSvg() {
   // ---- room lifecycle ----
   function enterRoom(id, name) {
     currentRoom = id;
+    var qaTools = $('#giftAudioTestTools');
+    if (qaTools) qaTools.classList.toggle('hidden', !GIFT_AUDIO_TEST);
+    var qaSend = $('#giftAudioTestSend'), qaSuspend = $('#giftAudioTestSuspend');
+    if (qaSend) qaSend.onclick = function () {
+      if (!GIFT_AUDIO_TEST) return;
+      sendGift(GIFTS[0], true);
+    };
+    if (qaSuspend) qaSuspend.onclick = function () {
+      if (!GIFT_AUDIO_TEST) return;
+      var ctx = unlockGiftAudio();
+      var status = $('#giftAudioTestStatus');
+      if (!ctx) { if (status) status.textContent = 'Web Audio غير متاح'; return; }
+      ctx.suspend().then(function () { if (status) status.textContent = 'الصوت متوقف للاختبار: ' + ctx.state; });
+    };
     if (roomsCache[id] && roomsCache[id].hostId) roomHostId = roomsCache[id].hostId;
     selectedTarget = null;
     prevGiftTotals = {};
@@ -3664,7 +3721,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
     if (!ev || !box) { gsBusy = false; return; }
     gsBusy = true;
     var def = giftByKey(ev.g);
-    playGiftSound(ev.g);
     var tier = def.t || giftTier(def.c || 1);
     var dur = [4000, 5000, 6000, 7000][tier - 1];
     var animal = !!def.a;
@@ -3692,7 +3748,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
       '</div>' +
       (animal ? '<div class="gsrun"><span class="gsrunner"><span class="gsanimal m-' + (def.m || 'cat') + '">' + giftArt(def.k, 'gift-animal-art') + '</span></span></div>' : '') +
       '<div class="gscap">' + esc(fromName) + ' بعت ' + esc(def.name || 'هدية') + ' لـ ' + esc(toName) + '</div>' +
-      '<div class="gsprice">' + (def.c || 1) + ' كوينز — هدايا مجانية</div>';
+      '<div class="gsprice">' + (ev.qa ? 'اختبار صوت بدون خصم' : (def.c || 1) + ' كوينز — هدايا مجانية') + '</div>';
     box.classList.remove('hidden', 'out');
 
     setTimeout(function () {
@@ -3710,6 +3766,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
   function showGiftShow(ev) {
     if (!ev || !ev.ts) return;
     if (Date.now() - ev.ts > 9000) return;
+    playGiftSound(ev.g); // play at feed arrival, not after the visual queue drains
     gsQueue.push(ev);
     if (gsQueue.length > 6) gsQueue.shift();
     if (!gsBusy) giftShowNext();
@@ -3725,7 +3782,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
       hostControls: document.querySelectorAll('#seats .hosttools,#listenerPanel .hosttools').length,
       music: { localFile: !!musicObjectUrl, localTrack: !!musicTrack, state: musicState, bar: !!(document.querySelector('#musicBar') && !document.querySelector('#musicBar').classList.contains('hidden')),
         seekDisabled: !!(document.querySelector('#musicSeek') && document.querySelector('#musicSeek').disabled), senderCount: Object.keys(peers).filter(function (id) { return !!peers[id].musicSender; }).length },
-      coins: coins().balance, giftItems: GIFTS.length, giftSoundProfiles: Object.keys(GIFT_SOUND).length, giftSoundPlays: giftSoundPlayCount, giftAudioState: giftAudioContext ? giftAudioContext.state : 'idle', log: logbuf.slice(-12), peers: {},
+      coins: coins().balance, giftItems: GIFTS.length, giftSoundProfiles: Object.keys(GIFT_SOUND).length, giftSoundPlays: giftSoundPlayCount, giftSoundFailures: giftSoundFailureCount, giftSoundLastKey: giftSoundLastKey, giftSoundLastAt: giftSoundLastAt, giftSoundLastState: giftSoundLastState, giftAudioState: giftAudioContext ? giftAudioContext.state : 'idle', giftAudioGestureReady: giftAudioGestureReady, log: logbuf.slice(-12), peers: {},
       profile: { name: myName, av: myAvatar ? (myAvatar.indexOf('data:image') === 0 ? 'photo:' + myAvatar.length : myAvatar) : '' },
       cover: pendingCover ? (pendingCover.indexOf('data:image') === 0 ? 'photo:' + pendingCover.length : pendingCover) : '',
       memberAv: Object.keys(members).map(function (k) {
