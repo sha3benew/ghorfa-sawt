@@ -482,7 +482,7 @@
   .lroll:active{transform:perspective(520px) rotateX(8deg) translateY(3px) scale(.98)}
   .lroll:disabled{background:linear-gradient(160deg,#33404f,#1a222c);color:#93a3b5;
     box-shadow:0 1px 0 #ffffff14 inset,0 -2px 0 #00000055 inset}
-  .lboardwrap{perspective:940px;padding:4px 2px 2px}
+  .lboardwrap{perspective:940px;padding:4px 2px 2px;max-width:352px;margin:0 auto;width:100%}
   .lboard{position:relative;width:100%;aspect-ratio:1/1;transform-style:preserve-3d;
     transform:rotateX(13deg) scale(.985);border-radius:15px;border:1px solid #2c3a49;
     background:linear-gradient(160deg,#1b2634 0%,#0d141c 100%);
@@ -2542,7 +2542,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
     var seenTurn = game.turn, seenPhase = game.phase, why = '';
     if (!members[pid] && now - (game.turnAt || 0) > 2500) why = 'left';
     else if (game.phase === 'move') {
-      if (!LudoCore.legal(game, pid, game.die).length && now - (game.dieAt || 0) > 1800) {
+      if (!LudoCore.legal(game, pid, game.die).length && now - (game.dieAt || 0) > 2400) {
         why = game.forfeit ? 'sixes' : 'none';
       }
     } else if (game.phase === 'roll' && now - (game.turnAt || 0) > 60000) why = 'idle';
@@ -2719,6 +2719,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
       $('#lWho').textContent = over ? (nameOf(who) + ' كسب 🏆') : (nameOf(who) + (me ? ' (إنت)' : ''));
       var hint = '';
       if (over) hint = 'اللعبة خلصت — اضغط لعبة جديدة';
+      else if (me && game.phase === 'move' && !LudoCore.legal(game, clientId, game.die).length) {
+        hint = game.forfeit ? 'تلات ستات ورا بعض — الدور بيعدي' : 'مفيش حركة بالزهرة دي — الدور بيعدي';
+      }
       else if (me) hint = game.phase === 'roll' ? 'دورك — ارمي الزهرة 🎲' : 'دورك — دوس على القطعة اللي تحركها';
       else hint = 'مستنيين ' + nameOf(pid) + ' يلعب';
       $('#lHint').textContent = hint;
