@@ -63,6 +63,32 @@
   .seat.speaking .ava{background:var(--green);color:#05230f}
   .nm{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .badges{display:flex;gap:4px;font-size:10.5px;color:var(--dim);align-items:center;min-height:14px}
+  .hosttools{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;width:100%;margin-top:2px}
+  .hosttools button,.listenerRow button,.hosthint button,.musicbtn{border:1px solid #3a4a5d;color:#dce8f5;
+    background:linear-gradient(160deg,#283545,#17212c);border-radius:9px;padding:5px 7px;font-size:10.5px;line-height:1.2}
+  .hosttools button:active,.listenerRow button:active,.hosthint button:active,.musicbtn:active{transform:translateY(1px)}
+  .seat.moveTarget{border-color:#38bdf8;box-shadow:0 0 0 2px #38bdf855,0 0 18px -7px #38bdf8aa;cursor:pointer}
+  .hosthint{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:9px 11px;
+    background:linear-gradient(160deg,#123044,#121922);border:1px solid #25637f;border-radius:13px;font-size:12px;color:#bae6fd}
+  .listenerPanel{margin-top:10px;padding:10px;background:linear-gradient(160deg,#192431,#121922);border:1px solid #2c3a49;border-radius:15px}
+  .listenerTitle{font-size:12px;color:var(--dim);margin-bottom:7px}
+  .listenerRow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #ffffff0c}
+  .listenerRow:first-of-type{border-top:0}
+  .listenerRow .lava{width:30px;height:30px;flex:0 0 auto}
+  .listenerRow .lava .ava{width:30px;height:30px;font-size:14px}
+  .listenerRow .listenerName{flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .musicbar{margin-top:12px;padding:11px;border:1px solid #2c3a49;border-radius:16px;
+    background:linear-gradient(160deg,#1d2735 0%,#121922 78%);box-shadow:0 1px 0 #ffffff14 inset,0 12px 24px -18px #000}
+  .musicrow{display:flex;align-items:center;gap:8px;min-width:0}
+  .musicrow+.musicrow{margin-top:8px}
+  .musicmeta{flex:1;min-width:0}
+  .musicmeta b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .musicmeta small{display:block;color:var(--dim);font-size:10.5px;margin-top:3px}
+  #musicSeek{flex:1;min-width:50px;accent-color:#38bdf8}
+  #musicClock{font-size:10.5px;color:var(--dim);white-space:nowrap;direction:ltr}
+  .musicbar .footnote{margin-bottom:0}
+  .musicbtn{font-size:11px;white-space:nowrap;padding:8px 10px}
+  .musicFileInput{position:fixed;left:-10000px;top:0;width:1px;height:1px;opacity:0}
   .gcount{color:var(--amber)}
   .giftbar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px;margin-top:14px}
   .coins{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--dim);margin-bottom:9px}
@@ -370,6 +396,25 @@
   .conf i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:confFall linear forwards}
   @keyframes confFall{to{transform:translateY(400px) rotate(620deg);opacity:.15}}
   .gfoot{font-size:11px;color:#5f6f80;text-align:center;margin-top:11px;line-height:1.6}
+  .roulettebox{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0}
+  .rouletteFrame{position:relative;width:min(248px,72vw);aspect-ratio:1/1;padding:9px;border-radius:50%;
+    background:linear-gradient(145deg,#f8d477,#7a4d12 26%,#e7b64f 52%,#583910 76%,#f8d477);
+    box-shadow:0 2px 0 #fff7d4 inset,0 -7px 12px #000a inset,0 16px 28px -14px #000,0 0 28px -12px #fbbf2477}
+  .rouletteWheel{position:relative;width:100%;height:100%;border-radius:50%;border:3px solid #261b0c;
+    transform:translateZ(12px) rotate(var(--roulette-deg,0deg));box-shadow:0 2px 0 #fff8 inset,0 -7px 14px #0009 inset,0 8px 14px -8px #000;}
+  .rouletteWheel.spinning{animation:rouletteSpin var(--roulette-duration,6200ms) cubic-bezier(.12,.72,.12,1) var(--roulette-delay,0ms) both}
+  @keyframes rouletteSpin{from{transform:translateZ(12px) rotate(0deg)}to{transform:translateZ(12px) rotate(var(--roulette-deg,2160deg))}}
+  .roulettePointer{position:absolute;top:-3px;left:50%;z-index:3;transform:translateX(-50%);width:0;height:0;
+    border-left:12px solid transparent;border-right:12px solid transparent;border-top:25px solid #fef3c7;
+    filter:drop-shadow(0 3px 2px #0009)}
+  .rouletteCenter{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 34% 27%,#fff7d4,#d6a43c 48%,#623c0c 100%);border:2px solid #281b08;
+    box-shadow:0 1px 0 #fff7 inset,0 4px 8px #000a;font-size:24px}
+  .rouletteNames{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+  .rouletteNames span{padding:4px 8px;border-radius:99px;background:#1b2532;border:1px solid #2c3a49;color:#cbd5e1;font-size:10.5px}
+  .rouletteResult{text-align:center;font-size:16px;font-weight:800;color:#fde68a;text-shadow:0 2px 12px #fbbf2488}
+  .rouletteSpinBtn{width:100%;max-width:280px}
+  .rouletteSpinBtn:disabled{opacity:.6;cursor:wait}
   .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 2px}
   .chip{font-size:11.5px;padding:5px 9px;border-radius:99px;color:#cfe0f5;
     background:#1b2532;border:1px solid #2c3a49;box-shadow:0 1px 0 #ffffff14 inset}
@@ -445,23 +490,43 @@
   .gshow.animal .gsin{position:absolute;top:27%;left:0;right:0;z-index:2;justify-content:space-between;padding:0 8px}
   .gshow.animal .gsmid{visibility:hidden}
   .gsrun{position:absolute;left:0;right:0;top:48%;height:145px;z-index:1;pointer-events:none;overflow:visible}
-  .gsanimal{position:absolute;left:0;top:50%;font-size:76px;line-height:1;will-change:transform;
-    filter:drop-shadow(0 9px 8px #000c) drop-shadow(0 0 22px #fbbf24cc);
-    animation:gsAnimalRun var(--dur,4000ms) cubic-bezier(.25,.55,.35,1) forwards}
+  .gsrunner{position:absolute;left:0;top:50%;line-height:1;will-change:transform,opacity;
+    animation:gsAnimalCross var(--dur,4000ms) cubic-bezier(.25,.55,.35,1) forwards}
+  .gsanimal{position:relative;display:block;font-size:76px;line-height:1;transform-origin:50% 85%;will-change:transform;
+    filter:drop-shadow(0 9px 8px #000c) drop-shadow(0 0 22px #fbbf24cc)}
   .gshow.t3 .gsanimal{font-size:88px;filter:drop-shadow(0 10px 10px #000d) drop-shadow(0 0 28px #fbbf24dd)}
   .gshow.t4 .gsanimal{font-size:100px;filter:drop-shadow(0 12px 12px #000e) drop-shadow(0 0 38px #fde68a)}
   .gsanimal::before{content:'';position:absolute;z-index:-1;right:68%;top:45%;width:clamp(100px,35vw,240px);height:20px;
     border-radius:50%;background:linear-gradient(90deg,transparent,#fbbf2488,#fde68acc);
     filter:blur(9px);transform:translateY(-50%);opacity:.72}
-  @keyframes gsAnimalRun{
-    0%{transform:translate3d(-24vw,-50%,0) scale(.65) rotate(-8deg);opacity:0}
+  @keyframes gsAnimalCross{
+    0%{transform:translate3d(-24vw,-50%,0);opacity:0}
     9%{opacity:1}
-    22%{transform:translate3d(12vw,calc(-50% - 15px),0) scale(1.04) rotate(5deg);opacity:1}
-    38%{transform:translate3d(39vw,calc(-50% + 9px),0) scale(1) rotate(-4deg);opacity:1}
-    54%{transform:translate3d(65vw,calc(-50% - 12px),0) scale(1.06) rotate(4deg);opacity:1}
-    70%{transform:translate3d(91vw,calc(-50% + 7px),0) scale(1) rotate(-3deg);opacity:1}
-    91%{transform:translate3d(122vw,-50%,0) scale(.92) rotate(3deg);opacity:.9}
-    100%{transform:translate3d(130vw,-50%,0) scale(.85);opacity:0}}
+    22%{transform:translate3d(12vw,-50%,0);opacity:1}
+    38%{transform:translate3d(39vw,-50%,0);opacity:1}
+    54%{transform:translate3d(65vw,-50%,0);opacity:1}
+    70%{transform:translate3d(91vw,-50%,0);opacity:1}
+    91%{transform:translate3d(122vw,-50%,0);opacity:.9}
+    100%{transform:translate3d(130vw,-50%,0);opacity:0}}
+  @keyframes gaitCat{0%,100%{transform:translateY(0) rotate(-3deg) scaleX(.98)}50%{transform:translateY(-7px) rotate(3deg) scaleX(1.03)}}
+  @keyframes gaitLion{0%,100%{transform:translateY(0) rotate(-2deg)}25%{transform:translateY(-5px) rotate(2deg)}50%{transform:translateY(0) rotate(-1deg)}75%{transform:translateY(-3px) rotate(2deg)}}
+  @keyframes gaitMonkey{0%,100%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(10deg) translateY(-13px)}}
+  @keyframes gaitDog{0%,100%{transform:translateY(0) rotate(-5deg) scaleX(.96)}25%{transform:translateY(-11px) rotate(4deg)}50%{transform:translateY(0) rotate(-2deg) scaleX(1.04)}75%{transform:translateY(-7px) rotate(4deg)}}
+  @keyframes gaitHop{0%,100%{transform:translateY(0) scaleY(.92)}28%{transform:translateY(-29px) scaleY(1.08)}58%{transform:translateY(-5px) scaleY(1)}75%{transform:translateY(0) scaleY(.9)}}
+  @keyframes gaitOwl{0%,100%{transform:rotate(-4deg) scaleY(.98)}30%{transform:rotate(5deg) scaleY(1.04)}50%{transform:rotate(0) scaleY(.9)}75%{transform:rotate(-5deg) scaleY(1.04)}}
+  @keyframes gaitFox{0%,100%{transform:translateY(0) rotate(-2deg)}40%{transform:translateY(-10px) rotate(4deg)}70%{transform:translateY(-2px) rotate(-4deg)}}
+  @keyframes gaitDolphin{0%,100%{transform:translateY(5px) rotate(-16deg)}35%{transform:translateY(-19px) rotate(8deg)}70%{transform:translateY(-2px) rotate(22deg)}}
+  @keyframes gaitFlap{0%,100%{transform:translateY(0) rotate(-6deg) scaleY(.96)}45%{transform:translateY(-12px) rotate(7deg) scaleY(1.06)}70%{transform:translateY(-4px) rotate(-2deg) scaleY(.9)}}
+  @keyframes gaitHorse{0%,100%{transform:translateY(0) rotate(-5deg) scaleX(.96)}24%{transform:translateY(-20px) rotate(6deg)}48%{transform:translateY(0) rotate(-4deg) scaleX(1.05)}73%{transform:translateY(-13px) rotate(5deg)}}
+  @keyframes gaitDragon{0%,100%{transform:translateY(0) rotate(-5deg) scaleY(.96)}38%{transform:translateY(-18px) rotate(4deg) scaleY(1.06)}72%{transform:translateY(-7px) rotate(-2deg) scaleY(.9)}}
+  @keyframes gaitElephant{0%,100%{transform:translateY(0) rotate(-2deg) scaleX(1)}25%{transform:translateY(-5px) rotate(3deg) scaleX(.97)}50%{transform:translateY(0) rotate(-3deg) scaleX(1.04)}75%{transform:translateY(-3px) rotate(2deg)}}
+  .m-cat{animation:gaitCat .68s ease-in-out infinite}.m-lion{animation:gaitLion .9s ease-in-out infinite}
+  .m-monkey{animation:gaitMonkey .72s ease-in-out infinite}.m-dog{animation:gaitDog .46s ease-in-out infinite}
+  .m-bunny{animation:gaitHop .8s cubic-bezier(.4,0,.6,1) infinite}.m-owl{animation:gaitOwl .62s ease-in-out infinite}
+  .m-fox{animation:gaitFox .55s ease-in-out infinite}.m-dolphin{animation:gaitDolphin .9s ease-in-out infinite}
+  .m-parrot{animation:gaitFlap .48s ease-in-out infinite}.m-horse{animation:gaitHorse .43s ease-in-out infinite}
+  .m-dragon{animation:gaitDragon .78s ease-in-out infinite}.m-elephant{animation:gaitElephant 1.05s ease-in-out infinite}
+  .gshow.animal .gscap{position:absolute;top:70%;left:0;right:0;font-size:15px}
   .gshow.animal .gscap{position:absolute;top:70%;left:0;right:0;font-size:15px}
   .gshow.animal .gsprice{position:absolute;top:78%;left:0;right:0}
   @media(max-height:560px){.gshow.animal .gsin{top:14%}.gsrun{top:40%;height:120px}.gshow.animal .gscap{top:72%}.gshow.animal .gsprice{top:81%}}
@@ -639,6 +704,21 @@
       <div id="seats" class="seats"></div>
       <div id="fxLayer" class="fxlayer"></div>
     </div>
+    <div id="hostMoveHint" class="hosthint hidden"><span id="hostMoveLabel"></span><button id="cancelMove" type="button">إلغاء</button></div>
+    <div id="listenerPanel" class="listenerPanel hidden"></div>
+
+    <div id="musicBar" class="musicbar hidden">
+      <div class="musicrow">
+        <div class="musicmeta"><b id="musicTitle">استماع الأغاني</b><small id="musicStatus">اختار أغنية للغرفة</small></div>
+        <button id="musicPick" class="musicbtn hidden" type="button">＋ اختار أغنية</button>
+      </div>
+      <div class="musicrow">
+        <button id="musicToggle" class="musicbtn hidden" type="button">▶️ تشغيل</button>
+        <input id="musicSeek" type="range" min="0" max="1000" value="0" disabled>
+        <span id="musicClock">0:00 / 0:00</span>
+      </div>
+      <div class="footnote">ملف الأغنية يفضل على جهاز المضيف. الصوت فقط بيتبعت للغرفة.</div>
+    </div>
 
     <div class="giftbar">
       <div class="coins">🪙 <b id="coinBal">0</b> كوينز <small>مجانية — بتتجدد كل يوم</small></div>
@@ -685,6 +765,7 @@
   </div>
   <input id="avFile" type="file" accept="image/*" class="hidden">
   <input id="coverFile" type="file" accept="image/*" class="hidden">
+  <input id="musicFile" type="file" accept="audio/*" aria-label="اختار ملف الأغنية من جهازك" class="musicFileInput" tabindex="-1">
 
   <div id="audios" style="display:none"></div>
 </div>
@@ -695,8 +776,9 @@
 (function () {
   'use strict';
 
-  var BUILD = 'v7';
+  var BUILD = 'v8';
   var ROOM_CAP = 8;
+  var MEMBER_CAP = 24;
   var $ = function (s) { return document.querySelector(s); };
 
   // ---- error surface: never a blank screen ----
@@ -835,6 +917,7 @@
     $('#profName').textContent = myName || 'ضيف';
   }
   var currentRoom = null;
+  var roomHostId = '';
   var localStream = null;
   var micMuted = false;
   var peers = {};
@@ -842,6 +925,9 @@
   var gifts = {};
   var prevGiftTotals = {};
   var selectedTarget = null;
+  var movingMemberId = null;
+  var musicState = null, musicAudio = null, musicCtx = null, musicSource = null;
+  var musicOutStream = null, musicTrack = null, musicObjectUrl = '', musicTick = null, musicSuppressEvents = false;
   var listeners = [];
 
   // ---- firebase ----
@@ -1075,12 +1161,18 @@
     { k: 'diamond', e: '💎', c: 15, t: 3 },
     { k: 'rocket', e: '🚀', c: 20, t: 4 },
     { k: 'trophy', e: '🏆', c: 25, t: 4 },
-    { k: 'cat', e: '🐱', c: 3, t: 1, a: 1 },
-    { k: 'dog', e: '🐶', c: 6, t: 2, a: 1 },
-    { k: 'bunny', e: '🐰', c: 8, t: 2, a: 1 },
-    { k: 'fox', e: '🦊', c: 12, t: 3, a: 1 },
-    { k: 'parrot', e: '🦜', c: 20, t: 4, a: 1 },
-    { k: 'dragon', e: '🐉', c: 25, t: 4, a: 1 }
+    { k: 'cat', e: '🐱', c: 3, t: 1, a: 1, m: 'cat' },
+    { k: 'lion', e: '🦁', c: 4, t: 1, a: 1, m: 'lion' },
+    { k: 'monkey', e: '🐒', c: 5, t: 2, a: 1, m: 'monkey' },
+    { k: 'dog', e: '🐶', c: 6, t: 2, a: 1, m: 'dog' },
+    { k: 'bunny', e: '🐰', c: 8, t: 2, a: 1, m: 'bunny' },
+    { k: 'owl', e: '🦉', c: 10, t: 3, a: 1, m: 'owl' },
+    { k: 'fox', e: '🦊', c: 12, t: 3, a: 1, m: 'fox' },
+    { k: 'dolphin', e: '🐬', c: 15, t: 3, a: 1, m: 'dolphin' },
+    { k: 'parrot', e: '🦜', c: 20, t: 4, a: 1, m: 'parrot' },
+    { k: 'horse', e: '🐎', c: 20, t: 4, a: 1, m: 'horse' },
+    { k: 'dragon', e: '🐉', c: 25, t: 4, a: 1, m: 'dragon' },
+    { k: 'elephant', e: '🐘', c: 25, t: 4, a: 1, m: 'elephant' }
   ];
   var DAILY_COINS = 2000000;
   var COINS_VER = 6;
@@ -1149,7 +1241,27 @@
   }
 
   // ---- rooms list ----
-  function hostIdOfRoom() { return (roomsCache[currentRoom] && roomsCache[currentRoom].hostId) || ''; }
+  function electRoomHost(id, oldHost) {
+    db.ref('rooms/' + id).transaction(function (cur) {
+      if (!cur || cur.hostId !== oldHost) return;
+      var ms = cur.members || {}, ids = Object.keys(ms);
+      if (!ids.length) return cur;
+      ids.sort(function (a, b) {
+        var ja = (ms[a] && ms[a].joinedAt) || 0, jb = (ms[b] && ms[b].joinedAt) || 0;
+        return ja === jb ? a.localeCompare(b) : ja - jb;
+      });
+      cur.hostId = ids[0];
+      return cur;
+    }).then(function (res) {
+      var val = res && res.snapshot && res.snapshot.val();
+      if (currentRoom === id && val && val.hostId) {
+        roomHostId = val.hostId;
+        renderSeats(); renderMusic();
+      }
+    }).catch(function () {});
+  }
+
+  function hostIdOfRoom() { return (roomsCache[currentRoom] && roomsCache[currentRoom].hostId) || roomHostId || ''; }
   var roomsCache = {};
 
   function renderRooms() {
@@ -1165,7 +1277,8 @@
       var r = roomsCache[id];
       var ms = r.members || {};
       var mIds = Object.keys(ms);
-      var speaking = mIds.some(function (k) { return ms[k] && ms[k].speaking && !ms[k].muted; });
+      var seatCount = mIds.filter(function (k) { return memberHasSeat(ms[k]); }).length;
+      var speaking = mIds.some(function (k) { return ms[k] && ms[k].speaking && !ms[k].muted && !ms[k].hostMuted && ms[k].onMic !== false; });
       var row = document.createElement('button');
       row.className = 'roomrow';
       row.innerHTML =
@@ -1174,7 +1287,7 @@
           '<div class="rname">' + esc(r.name || 'غرفة') + '</div>' +
           '<div class="rmeta">' +
             '<span>' + miniAvatar(r.hostAv, r.host) + ' ' + esc(r.host || '—') + '</span>' +
-            '<span>🎙️ ' + mIds.length + '/' + ROOM_CAP + '</span>' +
+            '<span>🎙️ ' + seatCount + '/' + ROOM_CAP + ' · 👥 ' + mIds.length + '</span>' +
             (speaking ? '<span class="live"><span class="live-dot"></span> بيتكلم</span>' : '') +
           '</div>' +
         '</div>' +
@@ -1192,8 +1305,13 @@
 
   function watchRooms() {
     db.ref('rooms').on('value', function (snap) {
+      var oldHost = currentRoom ? hostIdOfRoom() : '';
       roomsCache = snap.val() || {};
       renderRooms();
+      if (currentRoom && roomsCache[currentRoom] && roomsCache[currentRoom].hostId && roomsCache[currentRoom].hostId !== oldHost) {
+        roomHostId = roomsCache[currentRoom].hostId;
+        renderSeats(); renderMusic();
+      }
       janitor();
     });
   }
@@ -1225,6 +1343,7 @@
     clearErr();
     ensureMic().then(function () {
       var id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      roomHostId = clientId;
       return db.ref('rooms/' + id).set({
         name: rn,
         host: nm,
@@ -1245,8 +1364,9 @@
     ensureMic().then(function () {
       return db.ref('rooms/' + id + '/members').get().then(function (snap) {
         var n = snap.exists() ? snap.numChildren() : 0;
-        if (n >= ROOM_CAP) { showErr('الغرفة مليانة — كل المايكات مشغولة.'); return; }
+        if (n >= MEMBER_CAP) { showErr('الغرفة وصلت لأقصى عدد من المشاركين.'); return; }
         var nm = (roomsCache[id] && roomsCache[id].name) || 'غرفة';
+        roomHostId = (roomsCache[id] && roomsCache[id].hostId) || '';
         return enterRoom(id, nm);
       });
     }).catch(function () {});
@@ -1255,6 +1375,7 @@
   // ---- room lifecycle ----
   function enterRoom(id, name) {
     currentRoom = id;
+    if (roomsCache[id] && roomsCache[id].hostId) roomHostId = roomsCache[id].hostId;
     selectedTarget = null;
     prevGiftTotals = {};
     $('#home').classList.add('hidden');
@@ -1271,36 +1392,52 @@
     return memRef.get().then(function (snap) {
       var used = {};
       var cnt = 0;
-      snap.forEach(function (s) { var v = s.val() || {}; used[v.seat] = true; cnt++; });
-      if (cnt >= ROOM_CAP) { showErr('الغرفة مليانة.'); leaveRoom(); throw new Error('full'); }
+      snap.forEach(function (s) {
+        var v = s.val() || {};
+        if (v.onMic !== false && typeof v.seat === 'number' && v.seat >= 0 && v.seat < ROOM_CAP) used[v.seat] = true;
+        cnt++;
+      });
+      if (cnt >= MEMBER_CAP) { showErr('الغرفة وصلت لأقصى عدد من المشاركين.'); leaveRoom(); throw new Error('full'); }
       var seat = 0;
       while (used[seat] && seat < ROOM_CAP) seat++;
+      if (seat >= ROOM_CAP) seat = null;
+      if (seat === null && localStream) localStream.getAudioTracks().forEach(function (t) { t.enabled = false; });
       return myRef.set({
         name: myName || 'ضيف',
         av: myAvatar || '',
         seat: seat,
+        onMic: seat !== null,
         muted: false,
+        hostMuted: false,
         speaking: false,
+        micStreamId: localStream && localStream.id || '',
+        micTrackId: localStream && localStream.getAudioTracks()[0] && localStream.getAudioTracks()[0].id || '',
         joinedAt: Date.now()
       });
     }).then(function () {
       myRef.onDisconnect().remove();
       db.ref('rooms/' + id + '/signals/' + clientId).onDisconnect().remove();
+      if (isRoomHost()) db.ref('rooms/' + id + '/music').onDisconnect().remove();
 
       // members -> render + peer lifecycle
       var onAdd = memRef.on('child_added', function (s) {
         var oid = s.key;
         members[oid] = s.val() || {};
+        if (oid === clientId) micMuted = !!members[oid].muted;
         renderSeats();
         if (oid !== clientId) maybeOffer(oid);
       });
       var onChange = memRef.on('child_changed', function (s) {
         members[s.key] = s.val() || {};
+        if (s.key === clientId) micMuted = !!members[s.key].muted;
         renderSeats();
+        applyRemoteMicMute(s.key);
       });
       var onRemove = memRef.on('child_removed', function (s) {
+        var wasHost = s.key === hostIdOfRoom();
         delete members[s.key];
         renderSeats();
+        if (wasHost) electRoomHost(id, s.key);
         if (s.key !== clientId) removePeer(s.key);
       });
       listeners.push(function () { memRef.off('child_added', onAdd); });
@@ -1317,6 +1454,7 @@
 
       wireGiftFeed(id);
       wireGame(id);
+      wireMusic(id);
 
       // signals
       var sigRef = db.ref('rooms/' + id + '/signals/' + clientId);
@@ -1337,16 +1475,157 @@
       .update({ name: myName, av: myAvatar || '' }).catch(function () {});
   }
 
+  function isRoomHost() { return !!currentRoom && hostIdOfRoom() === clientId; }
+  function memberHasSeat(m) {
+    return !!m && m.onMic !== false && typeof m.seat === 'number' && m.seat >= 0 && m.seat < ROOM_CAP;
+  }
+  function localMicBlocked() {
+    var m = members[clientId] || {};
+    return !!micMuted || !!m.muted || !!m.hostMuted || m.onMic === false;
+  }
+  function syncLocalMic() {
+    var m = members[clientId] || {};
+    var blocked = localMicBlocked();
+    if (localStream) localStream.getAudioTracks().forEach(function (t) { t.enabled = !blocked; });
+    var b = $('#micBtn');
+    if (b) {
+      b.disabled = !!m.hostMuted || m.onMic === false;
+      b.textContent = b.disabled ? '🔒' : (micMuted ? '🔇' : '🎙️');
+      b.classList.toggle('off', blocked);
+      b.title = b.disabled ? 'المايك تحت تحكم المضيف' : '';
+    }
+  }
+  function applyRemoteMicMute(id) {
+    var p = peers[id], m = members[id] || {};
+    if (!p) return;
+    var blocked = !!m.muted || !!m.hostMuted || m.onMic === false;
+    Object.keys(p.remoteAudios || {}).forEach(function (key) {
+      if (m.micStreamId && key === m.micStreamId) p.remoteAudios[key].muted = blocked;
+    });
+  }
+  function hostUpdateMember(id, patch) {
+    if (!isRoomHost()) { toast('التحكم لصاحب الغرفة بس'); return Promise.resolve(); }
+    if (!members[id]) return Promise.resolve();
+    return db.ref('rooms/' + currentRoom + '/members/' + id).update(patch).catch(function (e) {
+      toast('التغيير مبعتش: ' + (e && e.message ? e.message : 'حاول تاني'));
+    });
+  }
+  function setHostMute(id, value) {
+    if (!isRoomHost()) return;
+    hostUpdateMember(id, { hostMuted: !!value, speaking: false });
+  }
+  function promoteListener(id) {
+    if (!isRoomHost()) return;
+    var used = {};
+    Object.keys(members).forEach(function (k) { if (memberHasSeat(members[k])) used[members[k].seat] = true; });
+    var seat = 0;
+    while (used[seat] && seat < ROOM_CAP) seat++;
+    if (seat >= ROOM_CAP) { toast('مفيش كرسي مايك فاضي دلوقتي'); return; }
+    hostUpdateMember(id, { seat: seat, onMic: true, hostMuted: false, speaking: false });
+  }
+  function demoteMember(id) {
+    if (!isRoomHost()) return;
+    hostUpdateMember(id, { seat: null, onMic: false, speaking: false });
+  }
+  function startMoveMember(id) {
+    if (!isRoomHost()) return;
+    movingMemberId = id;
+    var nm = members[id] && members[id].name || 'العضو';
+    $('#hostMoveLabel').textContent = 'اختار الكرسي الجديد لـ ' + nm;
+    $('#hostMoveHint').classList.remove('hidden');
+    renderSeats();
+  }
+  function finishMoveToSeat(seat) {
+    if (!isRoomHost() || !movingMemberId) return;
+    var id = movingMemberId, target = members[id];
+    if (!target) { movingMemberId = null; renderSeats(); return; }
+    var oldSeat = memberHasSeat(target) ? target.seat : null;
+    var occupant = null;
+    Object.keys(members).some(function (k) {
+      if (k !== id && memberHasSeat(members[k]) && members[k].seat === seat) { occupant = k; return true; }
+      return false;
+    });
+    var patch = {};
+    patch[id + '/seat'] = seat; patch[id + '/onMic'] = true; patch[id + '/speaking'] = false;
+    if (occupant) {
+      patch[occupant + '/seat'] = oldSeat;
+      patch[occupant + '/onMic'] = oldSeat !== null;
+      patch[occupant + '/speaking'] = false;
+    }
+    movingMemberId = null;
+    $('#hostMoveHint').classList.add('hidden');
+    db.ref('rooms/' + currentRoom + '/members').update(patch).catch(function (e) {
+      toast('نقل الكرسي مبعتش: ' + (e && e.message ? e.message : 'حاول تاني'));
+    });
+    renderSeats();
+  }
+  $('#cancelMove').addEventListener('click', function () {
+    movingMemberId = null;
+    $('#hostMoveHint').classList.add('hidden');
+    renderSeats();
+  });
+  function hostActionButton(parent, text, action, title) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = text;
+    if (title) b.title = title;
+    b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); action(); });
+    parent.appendChild(b);
+  }
+  function addHostControls(parent, id, m, seated) {
+    if (!isRoomHost()) return;
+    var tools = document.createElement('div');
+    tools.className = 'hosttools';
+    hostActionButton(tools, m.hostMuted ? '🔊 فك الكتم' : '🔇 كتم', function () { setHostMute(id, !m.hostMuted); });
+    if (seated) {
+      hostActionButton(tools, '⬇️ نزّل', function () { demoteMember(id); });
+      hostActionButton(tools, '↔️ انقل', function () { startMoveMember(id); });
+    } else {
+      hostActionButton(tools, '🎙️ ارفع', function () { promoteListener(id); });
+    }
+    parent.appendChild(tools);
+  }
+  function renderListenerPanel() {
+    var box = $('#listenerPanel');
+    if (!box) return;
+    var ids = Object.keys(members).filter(function (id) { return !memberHasSeat(members[id]); });
+    box.innerHTML = '';
+    if (!ids.length) { box.classList.add('hidden'); return; }
+    box.classList.remove('hidden');
+    var title = document.createElement('div');
+    title.className = 'listenerTitle'; title.textContent = '👂 المستمعون (' + ids.length + ')';
+    box.appendChild(title);
+    ids.sort(function (a, b) { return (members[a].joinedAt || 0) - (members[b].joinedAt || 0); });
+    ids.forEach(function (id) {
+      var m = members[id] || {}, row = document.createElement('div');
+      row.className = 'listenerRow' + (selectedTarget === id ? ' sel' : '');
+      row.setAttribute('role', 'button'); row.setAttribute('tabindex', '0');
+      row.addEventListener('click', function () {
+        selectedTarget = id;
+        $('#giftHint').textContent = 'الهدية هتروح لـ ' + (members[id].name || 'حد');
+        renderSeats();
+      });
+      row.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); row.click(); } });
+      var av = document.createElement('div'); av.className = 'lava'; av.innerHTML = avatarHtml(m.av, m.name); row.appendChild(av);
+      var nm = document.createElement('div'); nm.className = 'listenerName'; nm.textContent = (m.name || 'ضيف') + (id === clientId ? ' (إنت)' : ''); row.appendChild(nm);
+      addHostControls(row, id, m, false);
+      box.appendChild(row);
+    });
+  }
+
   // ---- seats UI ----
   function renderSeats() {
     var box = $('#seats');
     if (!box) return;
     var byId = Object.keys(members);
-    byId.sort(function (a, b) { return (members[a].seat || 0) - (members[b].seat || 0); });
+    byId.sort(function (a, b) {
+      var sa = memberHasSeat(members[a]) ? members[a].seat : 99;
+      var sb = memberHasSeat(members[b]) ? members[b].seat : 99;
+      return sa - sb;
+    });
     var seatMap = {};
     byId.forEach(function (id) {
       var s = members[id].seat;
-      if (typeof s === 'number' && s >= 0 && s < ROOM_CAP) seatMap[s] = id;
+      if (memberHasSeat(members[id])) seatMap[s] = id;
     });
     // gifts animation on increase
     byId.forEach(function (id) {
@@ -1366,8 +1645,12 @@
       var id = seatMap[i];
       var d = document.createElement('div');
       if (!id) {
-        d.className = 'seat free';
+        d.className = 'seat free' + (isRoomHost() && movingMemberId ? ' moveTarget' : '');
         d.innerHTML = '<div class="ava">＋</div><div class="nm">فاضي</div><div class="badges"></div>';
+        if (isRoomHost() && movingMemberId) {
+          d.setAttribute('role', 'button'); d.setAttribute('tabindex', '0');
+          d.addEventListener('click', function (seatNo) { return function () { finishMoveToSeat(seatNo); }; }(i));
+        }
         box.appendChild(d);
         continue;
       }
@@ -1375,9 +1658,9 @@
       var g = gifts[id] || {};
       var gtotal = 0;
       Object.keys(g).forEach(function (k) { gtotal += g[k] || 0; });
-      var speaking = m.speaking && !m.muted;
+      var speaking = m.speaking && !m.muted && !m.hostMuted && m.onMic !== false;
       d.className = 'seat' + (speaking ? ' speaking' : '') + (id === clientId ? ' me' : '') +
-        (selectedTarget === id ? ' sel' : '');
+        (selectedTarget === id ? ' sel' : '') + (isRoomHost() && movingMemberId ? ' moveTarget' : '');
       d.setAttribute('data-id', id);
       d.setAttribute('role', 'button');
       d.setAttribute('tabindex', '0');
@@ -1386,11 +1669,12 @@
         avatarHtml(m.av, m.name) +
         '<div class="nm">' + esc(m.name || '—') + (id === clientId ? ' (إنت)' : '') + '</div>' +
         '<div class="badges">' +
-          (m.muted ? '<span>🔇</span>' : '') +
+          ((m.muted || m.hostMuted || m.onMic === false) ? '<span title="المايك مكتوم">🔇</span>' : '') +
           (gtotal ? '<span class="gcount">🎁 ' + gtotal + '</span>' : '') +
         '</div>';
-      (function (tid) {
+      (function (tid, seatNo) {
         d.addEventListener('click', function () {
+          if (isRoomHost() && movingMemberId) { finishMoveToSeat(seatNo); return; }
           selectedTarget = (selectedTarget === tid) ? null : tid;
           var nm = (members[tid] && members[tid].name) || 'حد';
           $('#giftHint').textContent = selectedTarget ? ('الهدية هتروح لـ ' + nm) : 'دوس على حد على المايك وابعتله هدية';
@@ -1399,9 +1683,17 @@
         d.addEventListener('keydown', function (ev) {
           if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); d.click(); }
         });
-      })(id);
+      })(id, i);
+      addHostControls(d, id, m, true);
       box.appendChild(d);
     }
+    var hint = $('#hostMoveHint');
+    if (hint) {
+      hint.classList.toggle('hidden', !(isRoomHost() && movingMemberId));
+      if (movingMemberId && members[movingMemberId]) $('#hostMoveLabel').textContent = 'اختار الكرسي الجديد لـ ' + (members[movingMemberId].name || 'العضو');
+    }
+    renderListenerPanel();
+    syncLocalMic();
   }
 
   function floatGift(el, g) {
@@ -1416,6 +1708,167 @@
     el.appendChild(span);
     setTimeout(function () { if (span.parentNode) span.parentNode.removeChild(span); }, 1200);
   }
+
+  function formatMusicTime(value) {
+    var s = Math.max(0, Math.floor(Number(value) || 0));
+    return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  }
+  function musicPosition(state) {
+    if (!state) return 0;
+    var p = Math.max(0, Number(state.position) || 0);
+    if (state.playing && state.updatedAt) p += Math.max(0, (serverNow() - Number(state.updatedAt)) / 1000);
+    var d = Math.max(0, Number(state.duration) || 0);
+    return d ? Math.min(p, d) : p;
+  }
+  function renderMusic() {
+    var bar = $('#musicBar');
+    if (!bar) return;
+    var host = isRoomHost(), state = musicState;
+    bar.classList.toggle('hidden', !host && !state);
+    var pick = $('#musicPick'), toggle = $('#musicToggle'), seek = $('#musicSeek');
+    pick.classList.toggle('hidden', !host);
+    $('#musicTitle').textContent = (state && state.title) || (host ? 'استماع الأغاني' : 'مفيش أغنية شغالة');
+    var status = $('#musicStatus');
+    if (host) {
+      status.textContent = musicAudio ? (musicAudio.paused ? 'متوقفة' : 'شغالة في الغرفة') :
+        (state ? 'اختار الملف تاني من جهازك عشان تشغّله' : 'اختار ملف أغنية من جهازك');
+      toggle.classList.toggle('hidden', !musicAudio);
+      if (musicAudio) toggle.textContent = musicAudio.paused ? '▶️ تشغيل' : '⏸️ إيقاف';
+    } else if (state) {
+      status.textContent = state.playing ? 'بتتسمع في الغرفة' : 'متوقفة مؤقتًا';
+      toggle.classList.add('hidden');
+    }
+    var duration = (host && musicAudio && isFinite(musicAudio.duration)) ? musicAudio.duration :
+      (state ? Number(state.duration) || 0 : 0);
+    var pos = (host && musicAudio) ? musicAudio.currentTime : musicPosition(state);
+    pos = duration ? Math.min(pos, duration) : pos;
+    seek.disabled = !host || !musicAudio || !duration;
+    seek.value = duration ? String(Math.round(pos / duration * 1000)) : '0';
+    $('#musicClock').textContent = formatMusicTime(pos) + ' / ' + formatMusicTime(duration);
+  }
+  function wireMusic(id) {
+    var ref = db.ref('rooms/' + id + '/music');
+    var onValue = ref.on('value', function (s) {
+      if (currentRoom !== id) return;
+      musicState = s.val() || null;
+      renderMusic();
+    });
+    listeners.push(function () { ref.off('value', onValue); });
+    if (!musicTick) musicTick = setInterval(renderMusic, 500);
+    renderMusic();
+  }
+  function writeMusicState(playing, position) {
+    if (!isRoomHost() || !currentRoom || !musicAudio) return;
+    var duration = isFinite(musicAudio.duration) ? musicAudio.duration : 0;
+    var state = {
+      title: musicAudio.dataset.title || 'أغنية',
+      duration: duration,
+      position: Math.max(0, Number(position) || 0),
+      playing: !!playing,
+      updatedAt: serverNow()
+    };
+    musicState = state;
+    renderMusic();
+    db.ref('rooms/' + currentRoom + '/music').set(state).catch(function (e) {
+      toast('حالة الأغنية مبعتتش: ' + (e && e.message ? e.message : 'حاول تاني'));
+    });
+  }
+  function replacePeerMusicTrack() {
+    if (!musicTrack || !isRoomHost()) return;
+    Object.keys(peers).forEach(function (id) {
+      var p = peers[id];
+      if (p && p.musicSender && p.musicSender.replaceTrack) {
+        p.musicSender.replaceTrack(musicTrack).catch(function (e) { log('music track failed (' + id + '): ' + (e && e.message)); });
+      }
+    });
+  }
+  function releaseMusicFile() {
+    musicSuppressEvents = true;
+    if (musicAudio) {
+      musicAudio.onplay = musicAudio.onpause = musicAudio.onended = musicAudio.onloadedmetadata = null;
+      try { musicAudio.pause(); } catch (e) {}
+      try { musicAudio.removeAttribute('src'); musicAudio.load(); } catch (e) {}
+    }
+    if (musicSource) { try { musicSource.disconnect(); } catch (e) {} }
+    if (musicOutStream) musicOutStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+    if (musicCtx) { try { musicCtx.close(); } catch (e) {} }
+    if (musicObjectUrl) { try { URL.revokeObjectURL(musicObjectUrl); } catch (e) {} }
+    musicAudio = null; musicSource = null; musicOutStream = null; musicTrack = null; musicCtx = null; musicObjectUrl = '';
+    musicSuppressEvents = false;
+  }
+  function stopLocalMusic() {
+    releaseMusicFile();
+    musicState = null;
+    if (musicTick) { clearInterval(musicTick); musicTick = null; }
+    renderMusic();
+  }
+  function selectMusicFile(file) {
+    if (!file) return;
+    if (!isRoomHost()) { toast('اختيار الأغاني لصاحب الغرفة بس'); return; }
+    if (file.type && file.type.indexOf('audio/') !== 0) { showErr('اختار ملف صوتي من جهازك.'); return; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { showErr('المتصفح ده مش بيدعم تشغيل الأغاني للغرفة.'); return; }
+    releaseMusicFile();
+    try {
+      musicCtx = new AC();
+      musicAudio = new Audio();
+      musicAudio.preload = 'metadata';
+      musicAudio.dataset.title = file.name || 'أغنية';
+      musicObjectUrl = URL.createObjectURL(file);
+      musicAudio.src = musicObjectUrl;
+      musicSource = musicCtx.createMediaElementSource(musicAudio);
+      var dest = musicCtx.createMediaStreamDestination();
+      musicSource.connect(musicCtx.destination);
+      musicSource.connect(dest);
+      musicOutStream = dest.stream;
+      musicTrack = musicOutStream.getAudioTracks()[0];
+    } catch (e) {
+      releaseMusicFile();
+      showErr('مش قادر أجهّز ملف الأغنية: ' + (e && e.message ? e.message : 'جرّب ملف تاني'));
+      return;
+    }
+    musicAudio.onloadedmetadata = function () {
+      if (musicAudio) writeMusicState(!musicAudio.paused, musicAudio.currentTime);
+    };
+    musicAudio.onplay = function () { if (!musicSuppressEvents) writeMusicState(true, musicAudio.currentTime); };
+    musicAudio.onpause = function () { if (!musicSuppressEvents && musicAudio && !musicAudio.ended) writeMusicState(false, musicAudio.currentTime); };
+    musicAudio.onended = function () { if (!musicSuppressEvents) writeMusicState(false, musicAudio.duration || musicAudio.currentTime); };
+    musicState = { title: file.name || 'أغنية', duration: 0, position: 0, playing: false, updatedAt: serverNow() };
+    renderMusic();
+    replacePeerMusicTrack();
+    if (!musicTick) musicTick = setInterval(renderMusic, 500);
+    var audioToPlay = musicAudio, contextToResume = musicCtx;
+    contextToResume.resume().then(function () {
+      if (audioToPlay === musicAudio) return audioToPlay.play();
+    }).catch(function (e) {
+      toast('مش قادر أشغّل الملف: ' + (e && e.message ? e.message : 'جرّب ملف تاني'));
+    });
+  }
+  $('#musicPick').addEventListener('click', function () { if (isRoomHost()) $('#musicFile').click(); });
+  $('#musicFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    this.value = '';
+    selectMusicFile(f);
+  });
+  $('#musicToggle').addEventListener('click', function () {
+    if (!isRoomHost()) return;
+    if (!musicAudio) { $('#musicFile').click(); return; }
+    if (musicAudio.paused) {
+      var audioToPlay = musicAudio;
+      var resume = musicCtx && musicCtx.state === 'suspended' ? musicCtx.resume() : Promise.resolve();
+      resume.then(function () { if (audioToPlay === musicAudio) return audioToPlay.play(); }).catch(function (e) { toast('مش قادر أشغّل الأغنية: ' + (e && e.message)); });
+    } else musicAudio.pause();
+  });
+  $('#musicSeek').addEventListener('input', function () {
+    if (!isRoomHost() || !musicAudio || !isFinite(musicAudio.duration)) return;
+    var p = Number(this.value) / 1000 * musicAudio.duration;
+    $('#musicClock').textContent = formatMusicTime(p) + ' / ' + formatMusicTime(musicAudio.duration);
+  });
+  $('#musicSeek').addEventListener('change', function () {
+    if (!isRoomHost() || !musicAudio || !isFinite(musicAudio.duration)) return;
+    musicAudio.currentTime = Number(this.value) / 1000 * musicAudio.duration;
+    writeMusicState(!musicAudio.paused, musicAudio.currentTime);
+  });
 
   // ---- WebRTC mesh ----
   var logbuf = [];
@@ -1446,21 +1899,44 @@
     audio.setAttribute('playsinline', '');
     audio.id = 'aud-' + oid;
     document.getElementById('audios').appendChild(audio);
-    p = peers[oid] = { pc: pc, audio: audio, pending: [] };
+    p = peers[oid] = { pc: pc, audio: audio, pending: [], remoteAudios: {}, extraAudios: [], audioUsed: false };
     if (localStream) {
-      localStream.getTracks().forEach(function (t) { pc.addTrack(t, localStream); });
+      localStream.getTracks().forEach(function (t) {
+        var sender = pc.addTrack(t, localStream);
+        if (t.kind === 'audio') p.micSender = sender;
+      });
     }
+    try {
+      p.micTransceiver = p.micSender ? pc.getTransceivers().filter(function (tr) { return tr.sender === p.micSender; })[0] : null;
+      p.musicTransceiver = pc.addTransceiver('audio', { direction: 'sendrecv' });
+      p.musicSender = p.musicTransceiver.sender;
+      if (isRoomHost() && musicTrack) {
+        p.musicSender.replaceTrack(musicTrack).catch(function (e) { log('music track failed (' + oid + '): ' + (e && e.message)); });
+      }
+    } catch (e) { log('music transceiver unavailable: ' + (e && e.message)); }
     pc.onicecandidate = function (e) {
       if (e.candidate) send(oid, { from: clientId, type: 'cand', cand: e.candidate.toJSON() });
     };
     pc.ontrack = function (e) {
       var st = e.streams && e.streams[0];
-      if (st) {
-        audio.srcObject = st;
-        var pr = audio.play();
-        if (pr && pr.catch) pr.catch(function () {});
-        attachAnalyser(oid, st);
+      var key = st && st.id ? st.id : e.track.id;
+      var out = p.remoteAudios[key];
+      if (!out) {
+        if (!p.audioUsed) { out = p.audio; p.audioUsed = true; }
+        else {
+          out = document.createElement('audio');
+          out.autoplay = true; out.setAttribute('playsinline', '');
+          out.id = 'aud-' + oid + '-' + Object.keys(p.remoteAudios).length;
+          document.getElementById('audios').appendChild(out);
+          p.extraAudios.push(out);
+        }
+        p.remoteAudios[key] = out;
       }
+      out.srcObject = st || new MediaStream([e.track]);
+      var pr = out.play();
+      if (pr && pr.catch) pr.catch(function () {});
+      if (e.transceiver === p.micTransceiver) attachAnalyser(oid, new MediaStream([e.track]));
+      applyRemoteMicMute(oid);
     };
     pc.onconnectionstatechange = function () {
       var st = pc.connectionState;
@@ -1542,6 +2018,8 @@
     var p = peers[oid];
     if (!p) return;
     try { p.pc.close(); } catch (e) {}
+    if (p.retry) clearTimeout(p.retry);
+    if (p.extraAudios) p.extraAudios.forEach(function (a) { if (a && a.parentNode) a.parentNode.removeChild(a); });
     if (p.audio && p.audio.parentNode) p.audio.parentNode.removeChild(p.audio);
     delete peers[oid];
     delete analysers[oid];
@@ -1577,7 +2055,7 @@
       a.an.getByteTimeDomainData(a.buf);
       var level = rms(a);
       var speaking = level > 0.045;
-      if (k === 'local' && micMuted) speaking = false;
+      if (k === 'local' && localMicBlocked()) speaking = false;
       if (speaking === a.speaking) return;
       a.speaking = speaking;
       if (k !== 'local') return; // remote speaking is read from the database
@@ -1591,19 +2069,18 @@
 
   // ---- mic toggle / leave ----
   $('#micBtn').addEventListener('click', function () {
+    if (localMicBlocked() && (members[clientId] && (members[clientId].hostMuted || members[clientId].onMic === false))) return;
     micMuted = !micMuted;
-    if (localStream) localStream.getAudioTracks().forEach(function (t) { t.enabled = !micMuted; });
-    var b = $('#micBtn');
-    b.textContent = micMuted ? '🔇' : '🎙️';
-    b.classList.toggle('off', micMuted);
     if (currentRoom) {
       db.ref('rooms/' + currentRoom + '/members/' + clientId).update({ muted: micMuted, speaking: false }).catch(function () {});
     }
+    syncLocalMic();
   });
 
   function leaveRoom() {
     var id = currentRoom;
     if (!id) return;
+    if (isRoomHost()) db.ref('rooms/' + id + '/music').remove().catch(function () {});
     Object.keys(peers).forEach(removePeer);
     listeners.forEach(function (off) { try { off(); } catch (e) {} });
     listeners = [];
@@ -1625,6 +2102,9 @@
     }
     if (analysers.local) delete analysers.local;
     currentRoom = null;
+    roomHostId = '';
+    movingMemberId = null;
+    stopLocalMusic();
     micMuted = false;
     $('#micBtn').textContent = '🎙️';
     $('#micBtn').classList.remove('off');
@@ -1803,8 +2283,8 @@
     race: { e: '⚡', t: 'من الأسرع', d: 'نور أحمر وبعده أخضر — أول واحد يدوس يكسب الجولة.' },
     quiz: { e: '🧠', t: 'سؤال وجواب', d: 'السؤال بيظهر للكل، وكل واحد يختار. الإجابة الصح بتاخد نقطتين.' },
     rps:  { e: '✌️', t: 'حجرة ورقة مقص', d: 'كل واحد يختار في السر، وبعدها نكشف. كل واحد تغلبه بتاخد عليه نقطة.' },
-    ludo: { e: '🎲', t: 'لودو 3D', d: 'أربع قطع لكل واحد، والزهرة بتحكم. أول واحد يوصّل الأربعة البيت يكسب.' }
-  };
+    ludo: { e: '🎲', t: 'لودو 3D', d: 'أربع قطع لكل واحد، والزهرة بتحكم. أول واحد يوصّل الأربعة البيت يكسب.' },
+    roulette: { e: '🎡', t: 'روليت الغرفة', d: 'عجلة تختار اسمًا من الموجودين — من غير رهان ولا كوينز، للونس بس.' }  };
   var RPS = [
     { k: 'rock', e: '✊', t: 'حجرة' },
     { k: 'paper', e: '✋', t: 'ورقة' },
@@ -1875,7 +2355,15 @@
       scores: {}, answers: {}, result: null,
       phaseStart: now, phaseEnd: now + 4000
     };
-    if (kind === 'race') {
+    if (kind === 'roulette') {
+      var playerIds = Object.keys(members).sort(function (a, b) { return (members[a].seat || 0) - (members[b].seat || 0); });
+      var playerNames = {};
+      playerIds.forEach(function (id) { playerNames[id] = (members[id] && members[id].name) || 'ضيف'; });
+      base.players = playerIds;
+      base.playerNames = playerNames;
+      base.phase = 'ready';
+      base.phaseEnd = 0;
+    } else if (kind === 'race') {
       base.phase = 'wait';
       base.phaseEnd = now + 3000 + Math.floor(Math.random() * 2500);
       base.goAt = base.phaseEnd;
@@ -1889,6 +2377,22 @@
     db.ref('rooms/' + currentRoom + '/game').set(base).catch(function (e) {
       toast('اللعبة مشتغلتش: ' + e.message);
     });
+  }
+
+  function spinRoulette() {
+    if (!currentRoom || !game || game.kind !== 'roulette') return;
+    db.ref('rooms/' + currentRoom + '/game').transaction(function (cur) {
+      if (!cur || cur.kind !== 'roulette' || cur.phase !== 'ready') return;
+      var ids = cur.players || [];
+      if (!ids.length) return;
+      var ix = Math.floor(Math.random() * ids.length);
+      cur.phase = 'spinning';
+      cur.winnerId = ids[ix];
+      cur.startedAt = serverNow();
+      cur.spinDuration = 6200;
+      cur.spinDeg = 360 * 6 - (ix + 0.5) * 360 / ids.length;
+      return cur;
+    }).catch(function (e) { toast('العجلة مشتغلتش: ' + (e && e.message ? e.message : 'حاول تاني')); });
   }
 
   function endGame() {
@@ -2006,6 +2510,7 @@
   function gameTick() {
     if (!currentRoom || !game) return;
     if (game.kind === 'ludo') { ludoTick(); return; }
+    if (game.kind === 'roulette') return;
     if (gameOpen) updateTimer();
     if (!isBoss()) return;
     var now = serverNow();
@@ -2025,7 +2530,7 @@
     var a = game.answers || {};
     var mine = a[clientId] ? '1' : '0';
     return [game.kind, game.phase, game.round, game.qi, Object.keys(a).length, mine,
-      game.phaseEnd, game.goAt, (game.scores && Object.keys(game.scores).length)].join('|');
+      game.phaseEnd, game.goAt, game.startedAt, game.winnerId, game.spinDeg, (game.scores && Object.keys(game.scores).length)].join('|');
   }
 
   function chipsHtml() {
@@ -2166,11 +2671,44 @@
       '<div class="gfoot">النتيجة للفخر بس — مفيش كوينز بتتكسب ومفيش رهان.</div></div>';
   }
 
+  function rouletteStage() {
+    var g = game, ids = g.players || Object.keys(members), palette = ['#b91c1c','#14532d','#1e3a8a','#92400e','#5b21b6','#0f766e','#9d174d','#334155'];
+    if (!ids.length) ids = Object.keys(members);
+    var n = Math.max(1, ids.length), step = 360 / n, slices = [];
+    for (var i = 0; i < n; i++) slices.push(palette[i % palette.length] + ' ' + (i * step) + 'deg ' + ((i + 1) * step) + 'deg');
+    var spinning = g.phase === 'spinning';
+    var duration = Math.max(1000, Number(g.spinDuration) || 6200);
+    var elapsed = spinning ? Math.max(0, serverNow() - (Number(g.startedAt) || serverNow())) : 0;
+    var finished = spinning && elapsed >= duration;
+    var animate = spinning && !finished;
+    var delay = animate ? -elapsed : 0;
+    var deg = spinning ? (Number(g.spinDeg) || 0) : 0;
+    var winnerName = g.winnerId ? ((members[g.winnerId] && members[g.winnerId].name) || (g.playerNames && g.playerNames[g.winnerId]) || 'ضيف') : '';
+    var names = ids.map(function (id) {
+      var nm = (members[id] && members[id].name) || (g.playerNames && g.playerNames[id]) || 'ضيف';
+      return '<span>' + esc(nm) + '</span>';
+    }).join('');
+    var prompt = !spinning ? 'لفّوا العجلة وشوفوا مين هتختار من الموجودين' :
+      (finished ? '🎉 العجلة اختارت: ' + esc(winnerName) : 'العجلة بتلف…');
+    return '<div class="gpanel"><div class="gq">🎡 روليت الغرفة</div>' +
+      '<div class="gsub">اختيار عشوائي للونس بس — اللعبة مجانية، مفيش رهان ولا كوينز بتتكسب.</div>' +
+      '<div class="roulettebox"><div class="rouletteFrame"><div class="roulettePointer"></div>' +
+      '<div id="rouletteWheel" class="rouletteWheel' + (animate ? ' spinning' : '') + '" style="background:conic-gradient(' + slices.join(',') + ');--roulette-deg:' + deg + 'deg;--roulette-delay:' + delay + 'ms;--roulette-duration:' + duration + 'ms">' +
+      '<div class="rouletteCenter">🎡</div></div></div>' +
+      '<div id="rouletteResult" class="rouletteResult' + (animate ? ' hidden' : '') + '">' + prompt + '</div>' +
+      '<div class="rouletteNames">' + names + '</div>' +
+      '<button class="gan rouletteSpinBtn" id="rouletteSpin"' + (animate ? ' disabled' : '') + '>' +
+      (animate ? 'العجلة بتلف…' : (spinning ? '🎡 لفة تانية' : '🎡 لف العجلة')) + '</button></div>' +
+      '<div class="gfoot">من غير فلوس أو رهانات أو جوائز كوينز. النتيجة للمرح بس.</div>' +
+      '<button class="gan" id="gEnd" style="width:100%;margin-top:8px">اقفل</button></div>';
+  }
+
   function buildStage() {
     if (!game) return '';
     if (game.phase === 'done') return doneStage();
     if (game.kind === 'race') return raceStage();
     if (game.kind === 'quiz') return quizStage();
+    if (game.kind === 'roulette') return rouletteStage();
     return rpsStage();
   }
 
@@ -2213,6 +2751,25 @@
         submitAnswer(b.getAttribute('data-rps'), false);
       });
     });
+    var roulette = $('#rouletteSpin');
+    if (roulette) {
+      roulette.addEventListener('click', function () {
+        if (!game || game.kind !== 'roulette') return;
+        if (game.phase === 'ready') { spinRoulette(); return; }
+        if (game.phase === 'spinning' && serverNow() >= (game.startedAt || 0) + (game.spinDuration || 6200) - 200) startGame('roulette');
+      });
+    }
+    var wheel = $('#rouletteWheel');
+    if (wheel && game && game.kind === 'roulette' && game.phase === 'spinning') {
+      var elapsed = Math.max(0, serverNow() - (game.startedAt || serverNow()));
+      if (elapsed >= (game.spinDuration || 6200)) maybeConfetti('roulette-' + game.startedAt);
+      else wheel.addEventListener('animationend', function () {
+        var result = $('#rouletteResult'), btn = $('#rouletteSpin');
+        if (result) result.classList.remove('hidden');
+        if (btn) { btn.disabled = false; btn.textContent = '🎡 لفة تانية'; }
+        maybeConfetti('roulette-' + game.startedAt);
+      }, { once: true });
+    }
     var again = $('#gAgain');
     if (again) {
       again.addEventListener('click', function () {
@@ -2862,7 +3419,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
     ludoUpdate();
   }
 
-  /* ================= v7: animal gifts with long cross-screen shows ================= */
+  /* ================= v8: room controls + shared local music ================= */
   function giftTier(c) { return c >= 20 ? 4 : (c >= 10 ? 3 : (c >= 5 ? 2 : 1)); }
 
   function gsAvaHtml(memberId, name) {
@@ -2909,7 +3466,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
           '<div class="gsobj">' + def.e + '</div></div>' +
         '<div class="gsr">' + gsAvaHtml(ev.to, toName) + '<b>' + esc(toName) + '</b></div>' +
       '</div>' +
-      (animal ? '<div class="gsrun"><span class="gsanimal">' + def.e + '</span></div>' : '') +
+      (animal ? '<div class="gsrun"><span class="gsrunner"><span class="gsanimal m-' + (def.m || 'cat') + '">' + def.e + '</span></span></div>' : '') +
       '<div class="gscap">' + esc(fromName) + ' بعت ' + def.e + ' لـ ' + esc(toName) + '</div>' +
       '<div class="gsprice">' + (def.c || 1) + ' كوينز — هدايا مجانية</div>';
     box.classList.remove('hidden', 'out');
@@ -2937,8 +3494,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
   // ---- debug hook: lets a support session (or our own test) read the live mesh state ----
   window.ghorfaDebug = function () {
     var out = {
-      build: BUILD, room: currentRoom, me: clientId,
-      mic: !!localStream, muted: micMuted, members: Object.keys(members).length,
+      build: BUILD, room: currentRoom, me: clientId, host: isRoomHost(),
+      mic: !!localStream, muted: localMicBlocked(), members: Object.keys(members).length,
+      micSeats: Object.keys(members).filter(function (id) { return memberHasSeat(members[id]); }).length,
+      listeners: Object.keys(members).filter(function (id) { return !memberHasSeat(members[id]); }).length,
+      hostControls: document.querySelectorAll('#seats .hosttools,#listenerPanel .hosttools').length,
+      music: { localFile: !!musicObjectUrl, localTrack: !!musicTrack, state: musicState, bar: !!(document.querySelector('#musicBar') && !document.querySelector('#musicBar').classList.contains('hidden')),
+        seekDisabled: !!(document.querySelector('#musicSeek') && document.querySelector('#musicSeek').disabled), senderCount: Object.keys(peers).filter(function (id) { return !!peers[id].musicSender; }).length },
       coins: coins().balance, log: logbuf.slice(-12), peers: {},
       profile: { name: myName, av: myAvatar ? (myAvatar.indexOf('data:image') === 0 ? 'photo:' + myAvatar.length : myAvatar) : '' },
       cover: pendingCover ? (pendingCover.indexOf('data:image') === 0 ? 'photo:' + pendingCover.length : pendingCover) : '',
