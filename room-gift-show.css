@@ -1,0 +1,16 @@
+/* Full-screen live gift presentation. */
+#giftShow.gshow{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;min-height:100svh;box-sizing:border-box;z-index:240;overflow:hidden}
+#giftShow.gshow .gsin{width:100%;max-width:100vw;justify-content:space-around;gap:0;padding:0 clamp(8px,3vw,24px);box-sizing:border-box}
+#giftShow.gshow .gsmid{width:min(82vw,64vh,520px);height:min(82vw,64vh,520px);flex:0 0 auto;perspective:900px}
+#giftShow.gshow .gsobj{width:100%;height:100%;font-size:0;transform-style:preserve-3d;filter:drop-shadow(0 18px 20px #000c) drop-shadow(0 0 34px #fbbf24cc)}
+#giftShow.gshow.t3 .gsobj,#giftShow.gshow.t4 .gsobj{width:100%;height:100%}
+#giftShow.gshow .gsobj .gift-svg{width:100%;height:100%;display:block;overflow:visible}
+#giftShow.gshow.animal .gsrun{top:43%;height:min(42vh,420px);overflow:hidden}
+#giftShow.gshow.animal .gsanimal{width:min(62vw,52vh,420px);height:min(62vw,52vh,420px);font-size:0}
+#giftShow.gshow.t3.animal .gsanimal{width:min(68vw,56vh,460px);height:min(68vw,56vh,460px)}
+#giftShow.gshow.t4.animal .gsanimal{width:min(74vw,60vh,500px);height:min(74vw,60vh,500px)}
+#giftShow.gshow .gsanimal .gift-svg{width:100%;height:100%;display:block}
+#giftShow.gshow .gscap{max-width:92vw;text-align:center}
+#room #giftBanner,#room #fxLayer{display:none!important}
+#room #seats .seat.hit{animation:none!important}
+@media(max-width:420px){#giftShow.gshow .gsin{padding:0 7px}#giftShow.gshow .gsmid{width:min(84vw,58vh,520px);height:min(84vw,58vh,520px)}}
