@@ -13,6 +13,7 @@
 .giftSheetBar .gifts{max-height:min(48dvh,390px)}
 .giftSheetBox{max-height:92dvh}
 .gift-image,.gift-svg{width:100%;height:100%;display:block;object-fit:contain;overflow:visible}
+.gift-photo{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 54% 54% at center,rgba(0,0,0,1) 72%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(ellipse 54% 54% at center,rgba(0,0,0,1) 72%,rgba(0,0,0,0) 100%)}
 .gift-image-fallback{font-size:32px}
 .seat .ava{position:relative;overflow:visible}
 .seat .ava img{border-radius:50%}

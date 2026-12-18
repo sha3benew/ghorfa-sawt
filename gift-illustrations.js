@@ -1,4 +1,4 @@
-/* Original inline SVG gift illustrations. No external image assets or runtime requests. */
+/* Local photoreal gift images with the original inline SVG artwork as fallback. */
 (function (global) {
   'use strict';
 
@@ -38,6 +38,10 @@
 
   function art(key, extraClass) {
     key = typeof key === 'string' ? key : (key && key.k) || 'gift';
+    var photoMap = global.GIFT_PHOTO_ASSETS || {};
+    if (photoMap[key]) {
+      return '<img class="gift-image gift-photo ' + safeClass(key) + ' ' + safeClass(extraClass) + '" src="' + photoMap[key] + '" alt="" aria-hidden="true" decoding="async">';
+    }
     var originals = global.GIFT_DRAW || {};
     var p = (global.GIFT_PALETTE && global.GIFT_PALETTE[key]) || [paletteFallback.main, paletteFallback.dark, paletteFallback.light];
     var id = 'giftMotion' + (++serial);

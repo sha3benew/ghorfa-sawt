@@ -261,7 +261,7 @@
 
   @keyframes gShine{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
 
-  /* v9: illustrated, browsable gift shop */
+  /* v13: photoreal local gift artwork */
   .giftTabs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:thin}
   .giftTab{flex:0 0 auto;border:1px solid #344457;border-radius:99px;background:#121b26;color:#aab8c8;padding:7px 11px;font-size:11px;white-space:nowrap}
   .giftTab.active{color:#fff3cf;border-color:#bf8b34;background:linear-gradient(150deg,#473514,#1c2531);box-shadow:0 0 0 1px #fbbf2433 inset}
@@ -768,12 +768,12 @@
     <div class="fxwrap">
       <div id="seats" class="seats">
         <div id="seatRowTop" class="seat-row"></div>
-        <section class="room-welcome" aria-label="رسالة ترحيب">
-          <span class="welcome-kicker">أهلاً بيكم في الغرفة</span>
-          <p>استمتعوا بوقتكم، واسمعوا لبعض بكل ود واحترام</p>
-        </section>
         <div id="seatRowBottom" class="seat-row"></div>
       </div>
+      <section class="room-welcome" aria-label="رسالة ترحيب">
+        <span class="welcome-kicker">أهلاً بيكم في الغرفة</span>
+        <p>استمتعوا بوقتكم، واسمعوا لبعض بكل ود واحترام</p>
+      </section>
       <div id="fxLayer" class="fxlayer"></div>
     </div>
     <div id="hostMoveHint" class="hosthint hidden"><span id="hostMoveLabel"></span><button id="cancelMove" type="button">إلغاء</button></div>
@@ -874,7 +874,7 @@
 (function () {
   'use strict';
 
-  var BUILD = 'v12';
+  var BUILD = 'v13';
   var ROOM_CAP = 10;
   var MEMBER_CAP = 24;
   var $ = function (s) { return document.querySelector(s); };
@@ -3895,7 +3895,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
     var def = giftByKey(ev.g);
     var tier = def.t || giftTier(def.c || 1);
     var dur = [4000, 5000, 6000, 7000][tier - 1];
-    var animal = !!def.a;
     var fromName = ev.fromName || 'حد', toName = ev.toName || 'حد';
     var colors = ['#fbbf24', '#fde68a', '#f472b6', '#38bdf8', '#a3e635', '#fb7185'];
     var n = [6, 10, 14, 20][tier - 1];
@@ -3909,7 +3908,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
         (0.1 + Math.random() * 0.25).toFixed(2) + 's"></i>';
     }
     var rings = tier >= 3 ? '<div class="gsring"></div><div class="gsring d2"></div>' : (tier === 2 ? '<div class="gsring"></div>' : '');
-    box.className = 'gshow t' + tier + (animal ? ' animal' : '') + (ev.demo ? ' demo' : '');
+    box.className = 'gshow moving t' + tier + (ev.demo ? ' demo' : '');
     box.style.setProperty('--dur', dur + 'ms');
     box.innerHTML =
       '<div class="gsin">' +
@@ -3918,14 +3917,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
           '<div class="gsobj">' + giftArt(def.k, 'gift-show-art') + '</div></div>' +
         '<div class="gsr">' + gsAvaHtml(ev.to, toName) + '<b>' + esc(toName) + '</b></div>' +
       '</div>' +
-      (animal ? '<div class="gsrun"><span class="gsrunner"><span class="gsanimal m-' + (def.m || 'cat') + '">' + giftArt(def.k, 'gift-animal-art') + '</span></span></div>' : '') +
+      '<div class="gsrun"><span class="gsrunner"><span class="gsanimal photo-subject">' + giftArt(def.k, 'gift-run-art') + '</span><i class="gsground" aria-hidden="true"></i></span></div>' +
       '<div class="gscap">' + (ev.demo ? 'معاينة هدية ' + esc(def.name || 'هدية') + '، بدون إرسال' : esc(fromName) + ' بعت ' + esc(def.name || 'هدية') + ' لـ ' + esc(toName)) + '</div>' +
       '<div class="gsprice">' + (ev.demo ? 'عرض تجريبي فقط، لا إرسال ولا خصم كوينز' : (def.c || 1) + ' كوينز — هدايا مجانية') + '</div>';
     box.classList.remove('hidden', 'out');
 
     setTimeout(function () {
       box.classList.add('out');
-      if (!ev.demo) showGiftLanding(ev); // live gifts land on the seat; previews stay display-only
+      // The full-screen stage is the complete gift presentation.
       setTimeout(function () {
         box.classList.add('hidden');
         box.classList.remove('out');
@@ -4044,6 +4043,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
 </script>
   <script src="./gift-assets.js"></script>
   <script src="./gift-sound-overrides.js"></script>
+  <script src="./gift-photo-assets.js"></script>
   <script src="./gift-illustrations.js"></script>
   <script src="./gift-ui.js"></script>
   <script src="./roulette-betting.js"></script>
