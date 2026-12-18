@@ -787,7 +787,7 @@
       <button id="gameBtn" class="ctl game">🎮 ألعاب</button>
       <button id="leaveBtn2" class="ctl danger">📴</button>
     </div>
-    <div class="footnote">مفيش شراء ولا فلوس — الكوينز هدايا مجانية بس.</div>
+    <div class="footnote">مفيش شراء ولا فلوس حقيقية — الكوينز مجانية للهدايا ولعب الروليت بس.</div>
     <footer class="diag" id="diagRoom"></footer>
   </section>
 
@@ -797,10 +797,10 @@
         <b id="gTitle">🎮 ألعاب الغرفة</b>
         <button class="ghost" id="gClose">قفل ✕</button>
       </div>
-      <div class="gfree">اللعب مجاني بالكامل — مفيش رهان، مفيش دفع، ومفيش كوينز بتتكسب. النتيجة للونس والفخر بس.</div>
+      <div class="gfree">اللعب والرهان للتسلية بكوينز مجانية. مفيش شراء أو شحن أو سحب أو تحويل لفلوس.</div>
       <div id="gPick" class="gpick"></div>
       <div id="gStage" class="gstage hidden"></div>
-      <div class="gfoot" id="gFoot">الكوينز اللي عندك للهدايا بس — مش للعب ومش للرهان.</div>
+      <div class="gfoot" id="gFoot">الكوينز مجانية للهدايا والرهان داخل اللعبة فقط — مفيش شراء ولا سحب ولا فلوس حقيقية.</div>
     </div>
   </div>
 
@@ -1273,6 +1273,8 @@ GIFT_DRAW.elephant = '<ellipse cx="48" cy="54" rx="23" ry="24" fill="$P" stroke=
 GIFT_DRAW.teddy = '<circle cx="32" cy="34" r="12" fill="$P" stroke="#6b3c1e" stroke-width="3"/><circle cx="64" cy="34" r="12" fill="$P" stroke="#6b3c1e" stroke-width="3"/><circle cx="32" cy="34" r="5" fill="$A"/><circle cx="64" cy="34" r="5" fill="$A"/><circle cx="48" cy="43" r="23" fill="$P" stroke="#6b3c1e" stroke-width="3"/><ellipse cx="48" cy="51" rx="13" ry="10" fill="$A"/><circle cx="40" cy="42" r="2.5" fill="#231a16"/><circle cx="56" cy="42" r="2.5" fill="#231a16"/><ellipse cx="48" cy="49" rx="4" ry="3" fill="#553324"/><path d="M42 56 Q48 61 54 56" fill="none" stroke="#704329" stroke-width="2"/><ellipse cx="48" cy="75" rx="19" ry="12" fill="$S" stroke="#6b3c1e" stroke-width="3"/><path d="M37 65 L28 75 M59 65 L68 75" stroke="$P" stroke-width="7" stroke-linecap="round"/><path d="M48 65 L42 60 L48 57 L54 60Z" fill="$A" stroke="#9f2859" stroke-width="1.5"/>';
 GIFT_DRAW.ring = '<ellipse cx="48" cy="60" rx="24" ry="16" fill="none" stroke="$P" stroke-width="10"/><ellipse cx="48" cy="60" rx="24" ry="16" fill="none" stroke="$A" stroke-width="3"/><path d="M38 46 L44 31 H52 L59 46 L48 56Z" fill="$S" stroke="#7d521b" stroke-width="3" stroke-linejoin="round"/><path d="M44 31 L48 24 L53 31 L50 39 H46Z" fill="$A" stroke="#345b78" stroke-width="2.5"/><path d="M46 28 L48 24 L50 28" fill="none" stroke="#fff" stroke-width="2"/>';
 GIFT_DRAW.car = '<path d="M18 57 L23 45 Q25 41 31 40 L42 27 H62 L73 42 Q80 44 81 52 L80 65 H17Z" fill="$P" stroke="#19486b" stroke-width="3" stroke-linejoin="round"/><path d="M38 32 L31 42 H47 V32Z M51 32 V42 H68 L61 32Z" fill="$A" stroke="#19486b" stroke-width="2"/><path d="M22 53 H76" stroke="$S" stroke-width="3"/><circle cx="31" cy="65" r="8" fill="#1f2937" stroke="#dbeafe" stroke-width="3"/><circle cx="66" cy="65" r="8" fill="#1f2937" stroke="#dbeafe" stroke-width="3"/><circle cx="31" cy="65" r="3" fill="$A"/><circle cx="66" cy="65" r="3" fill="$A"/><path d="M75 49 L81 51 V57 H75Z" fill="#fff2a8" stroke="#8b5b1b" stroke-width="1.5"/><path d="M24 47 L20 51 V56 H26Z" fill="#ff6666"/>';
+window.GIFT_DRAW = GIFT_DRAW;
+window.GIFT_PALETTE = GIFT_PALETTE;
 var giftArtSerial = 0;
 function giftArt(key, extraClass) {
   var k = typeof key === 'string' ? key : (key && key.k) || 'gift';
@@ -2546,7 +2548,7 @@ function rouletteWheelSvg() {
     quiz: { e: '🧠', t: 'سؤال وجواب', d: 'السؤال بيظهر للكل، وكل واحد يختار. الإجابة الصح بتاخد نقطتين.' },
     rps:  { e: '✌️', t: 'حجرة ورقة مقص', d: 'كل واحد يختار في السر، وبعدها نكشف. كل واحد تغلبه بتاخد عليه نقطة.' },
     ludo: { e: '🎲', t: 'لودو 3D', d: 'أربع قطع لكل واحد، والزهرة بتحكم. أول واحد يوصّل الأربعة البيت يكسب.' },
-    roulette: { e: '🎡', t: 'روليت الغرفة', d: 'عجلة أرقام كاملة من 0 لـ 36 — مجانية من غير رهان أو جوائز.' }  };
+    roulette: { e: '🎡', t: 'روليت الغرفة', d: 'اختار أحمر أو أسود أو رقم واحد، والرهان بكوينز مجانية للتسلية.' }  };
   var RPS = [
     { k: 'rock', e: '✊', t: 'حجرة' },
     { k: 'paper', e: '✋', t: 'ورقة' },
@@ -2941,16 +2943,16 @@ function rouletteWheelSvg() {
     var winnerNumber = (g.winnerNumber !== undefined && g.winnerNumber !== null && Number.isInteger(Number(g.winnerNumber)) && Number(g.winnerNumber) >= 0 && Number(g.winnerNumber) <= 36) ? Number(g.winnerNumber) : null;
     var prompt = !spinning ? 'لفّ العجلة وشوف الرقم اللي هيقف تحت المؤشر' :
       (finished ? rouletteResultHtml(winnerNumber) : 'العجلة بتلف…');
-    return '<div class="gpanel"><div class="gq">🎡 روليت أرقام حقيقية</div>' +
+    return '<div class="gpanel" data-roulette-round="' + esc(String(g.phaseStart || 0) + '-' + String(g.host || '') + '-' + String(g.round || 1)) + '" data-roulette-phase="' + esc(String(g.phase || 'ready')) + '"><div class="gq">🎡 روليت أرقام حقيقية</div>' +
       '<div class="gsub">عجلة أوروبية كاملة: 37 خانة مرقّمة، أحمر وأسود وصفر أخضر.</div>' +
       '<div class="roulettebox"><div class="rouletteFrame' + (animate ? ' spinning' : '') + '" style="--roulette-deg:' + deg + 'deg;--roulette-delay:' + delay + 'ms;--roulette-duration:' + duration + 'ms">' +
       '<div class="roulettePointer" aria-hidden="true"></div>' +
       '<div id="rouletteWheel" class="rouletteWheel' + (animate ? ' spinning' : '') + '" style="--roulette-deg:' + deg + 'deg;--roulette-delay:' + delay + 'ms;--roulette-duration:' + duration + 'ms">' + rouletteWheelSvg() + '</div></div>' +
       '<div id="rouletteResult" class="rouletteResult' + (animate ? ' hidden' : '') + '" aria-live="polite">' + prompt + '</div>' +
-      '<div class="rouletteSubline">اللفة عشوائية ومجانية — مفيش رهان ولا كوينز بتتكسب.</div>' +
+      '<div class="rouletteSubline">أحمر أو أسود: ٢× إجمالي الرهان. الرقم الصح: ٣٦×. الصفر أخضر ويخسر رهان اللون.</div>' +
       '<button class="gan rouletteSpinBtn" id="rouletteSpin"' + (animate ? ' disabled' : '') + '>' +
       (animate ? 'العجلة بتلف…' : (spinning ? '🎡 لفة تانية' : '🎡 لف العجلة')) + '</button></div>' +
-      '<div class="gfoot">النتيجة للونس بس. من غير فلوس أو رهانات أو جوائز كوينز.</div>' +
+      '<div class="gfoot">كوينز مجانية للتسلية داخل اللعبة فقط، من غير شراء أو سحب أو فلوس حقيقية.</div>' +
       '<button class="gan" id="gEnd" style="width:100%;margin-top:8px">اقفل</button></div>';
   }
 
@@ -3833,7 +3835,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
 })();
 </script>
   <script src="./gift-assets.js"></script>
+  <script src="./gift-sound-overrides.js"></script>
+  <script src="./gift-illustrations.js"></script>
   <script src="./gift-ui.js"></script>
+  <script src="./roulette-betting.js"></script>
 
 </body>
-</html>
+  </html>
