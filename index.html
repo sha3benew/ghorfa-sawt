@@ -846,6 +846,38 @@
     }
   });
 
+  // ---- debug hook: lets a support session (or our own test) read the live mesh state ----
+  window.ghorfaDebug = function () {
+    var out = {
+      build: BUILD, room: currentRoom, me: clientId,
+      mic: !!localStream, muted: micMuted, members: Object.keys(members).length,
+      coins: coins().balance, peers: {}
+    };
+    Object.keys(peers).forEach(function (k) {
+      var p = peers[k];
+      var rx = [];
+      try {
+        p.pc.getReceivers().forEach(function (r) {
+          if (r.track) rx.push({ kind: r.track.kind, state: r.track.readyState, muted: r.track.muted });
+        });
+      } catch (e) {}
+      var tx = 0;
+      try {
+        p.pc.getSenders().forEach(function (s) { if (s.track) tx++; });
+      } catch (e) {}
+      var lvl = null;
+      if (analysers[k]) {
+        try { analysers[k].an.getByteTimeDomainData(analysers[k].buf); lvl = Math.round(rms(analysers[k]) * 1000) / 1000; } catch (e) {}
+      }
+      out.peers[k] = {
+        name: (members[k] && members[k].name) || '',
+        conn: p.pc.connectionState, ice: p.pc.iceConnectionState, sig: p.pc.signalingState,
+        senders: tx, receivers: rx, level: lvl
+      };
+    });
+    return out;
+  };
+
   // ---- boot ----
   renderDiag();
   setInterval(renderDiag, 2000);
