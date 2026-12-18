@@ -87,6 +87,121 @@
   .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 1.2s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
   .footnote{color:#5f6f80;font-size:11px;text-align:center;margin-top:10px;line-height:1.6}
+
+  /* ================= v4: depth layer ================= */
+  body{
+    background:
+      radial-gradient(760px 460px at 88% -8%, #16324a 0%, rgba(11,15,20,0) 62%),
+      radial-gradient(620px 380px at 4% 106%, #1b2f24 0%, rgba(11,15,20,0) 60%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  .card{
+    background:linear-gradient(160deg,#1c2634 0%,#141b24 56%,#10161e 100%);
+    border:1px solid #2c3a49;border-radius:18px;
+    box-shadow:0 1px 0 #ffffff14 inset,0 -1px 0 #00000066 inset,
+      0 12px 26px -14px #000000d9,0 3px 8px -3px #00000099;
+  }
+  .logo{box-shadow:0 1px 0 #ffffff40 inset,0 8px 18px -8px #0ea5e9aa}
+  .roomrow{
+    background:linear-gradient(160deg,#1c2634 0%,#141b24 58%,#10161e 100%);
+    border:1px solid #2c3a49;border-radius:16px;
+    box-shadow:0 1px 0 #ffffff14 inset,0 -1px 0 #00000055 inset,
+      0 10px 22px -14px #000000cc,0 2px 5px -2px #00000088;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .roomrow:active{transform:translateY(2px) scale(.992);
+    box-shadow:0 1px 0 #ffffff10 inset,0 4px 10px -8px #000}
+  .rcover{width:46px;height:46px;border-radius:14px;overflow:hidden;flex:0 0 auto;
+    background:linear-gradient(150deg,#243244,#151d27);display:grid;place-items:center;font-size:21px;
+    box-shadow:0 1px 0 #ffffff1f inset,0 6px 14px -8px #000,0 0 0 1px #ffffff0f}
+  .rcover img{width:100%;height:100%;object-fit:cover;display:block}
+  .hostav{width:17px;height:17px;border-radius:50%;overflow:hidden;display:inline-block;vertical-align:-4px;
+    background:#243040;font-size:9.5px;text-align:center;line-height:17px;color:#cfe0f5;
+    box-shadow:0 0 0 1px #ffffff1a}
+  .hostav img{width:100%;height:100%;object-fit:cover;display:block}
+  .seats{perspective:900px}
+  .seat{
+    background:linear-gradient(168deg,#1e2836 0%,#151d26 58%,#10161e 100%);
+    border:1px solid #2c3a49;border-radius:16px;
+    box-shadow:0 1px 0 #ffffff14 inset,0 -2px 0 #00000055 inset,
+      0 10px 18px -12px #000000cc,0 2px 5px -2px #00000088;
+    transform:translateZ(0);
+    transition:transform .18s cubic-bezier(.2,.8,.3,1), box-shadow .18s ease, border-color .18s ease;
+  }
+  .seat:active{transform:translateY(3px) scale(.982);
+    box-shadow:0 1px 0 #ffffff10 inset,0 3px 8px -6px #000}
+  .seat.speaking{border-color:#22c55e;
+    box-shadow:0 0 0 1px #22c55e66,0 0 26px -8px #22c55e99,
+      0 12px 22px -14px #000,0 1px 0 #ffffff1f inset}
+  .seat.speaking::after{content:'';position:absolute;inset:-5px;border-radius:20px;
+    border:1.5px solid #22c55e88;pointer-events:none;animation:ringUp 1.7s ease-out infinite}
+  @keyframes ringUp{
+    0%{opacity:.85;transform:translateZ(4px) scale(.97)}
+    100%{opacity:0;transform:translateZ(22px) scale(1.07)}
+  }
+  .ava{width:48px;height:48px;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+    font-size:19px;font-weight:700;color:#eaf3ff;
+    background:linear-gradient(160deg,#2b3c50,#1a2430);
+    box-shadow:0 1px 0 #ffffff2b inset,0 6px 14px -6px #000000d9,0 0 0 2px #ffffff12;
+    transform:translateZ(10px)}
+  .ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .seat.speaking .ava{box-shadow:0 1px 0 #ffffff40 inset,0 0 0 2px #22c55ecc,0 8px 18px -6px #22c55e88}
+  .giftbar{background:linear-gradient(160deg,#1d2735 0%,#121922 72%);border:1px solid #2c3a49;
+    border-radius:18px;box-shadow:0 1px 0 #ffffff14 inset,0 -1px 0 #00000055 inset,0 14px 28px -18px #000000d9}
+  .gift{background:linear-gradient(168deg,#28333f 0%,#18202b 100%);border:1px solid #31404f;
+    border-radius:14px;box-shadow:0 1px 0 #ffffff1a inset,0 6px 12px -8px #000000cc;
+    transition:transform .14s ease, box-shadow .14s ease}
+  .gift:active{transform:translateY(3px) scale(.96);
+    box-shadow:0 1px 0 #ffffff10 inset,0 2px 6px -4px #000}
+  .ctl{background:linear-gradient(168deg,#28333f 0%,#161e28 100%);border:1px solid #31404f;
+    border-radius:16px;box-shadow:0 1px 0 #ffffff1a inset,0 10px 20px -14px #000000cc;
+    transition:transform .14s ease, box-shadow .14s ease}
+  .ctl:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 0 #ffffff10 inset,0 3px 8px -6px #000}
+  .primary{background:linear-gradient(160deg,#37dd78 0%,#17a34a 100%);
+    box-shadow:0 1px 0 #ffffff40 inset,0 12px 22px -12px #16a34aaa,0 3px 8px -4px #00000099;
+    transition:transform .14s ease, box-shadow .14s ease}
+  .primary:active{transform:translateY(2px) scale(.992);
+    background:linear-gradient(160deg,#22c55e 0%,#15803d 100%)}
+  input[type=text]{background:linear-gradient(180deg,#1a2330,#161e28);
+    box-shadow:0 1px 0 #ffffff0f inset,0 2px 6px -4px #000 inset}
+  /* profile bar + sheet */
+  .profbar{display:flex;align-items:center;gap:11px;margin-bottom:12px;padding:11px 12px;
+    background:linear-gradient(160deg,#1d2735 0%,#121922 74%);border:1px solid #2c3a49;border-radius:18px;
+    box-shadow:0 1px 0 #ffffff14 inset,0 -1px 0 #00000055 inset,0 12px 24px -16px #000000d9}
+  .profbar .pn{flex:1;min-width:0}
+  .profbar .pn b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .profbar .pn small{color:var(--dim);font-size:11.5px}
+  .editbtn{background:linear-gradient(168deg,#28333f,#18202b);border:1px solid #31404f;color:var(--txt);
+    border-radius:12px;padding:10px 13px;font-size:13px;
+    box-shadow:0 1px 0 #ffffff1a inset,0 5px 12px -8px #000;transition:transform .14s ease}
+  .editbtn:active{transform:translateY(2px) scale(.97)}
+  .sheet{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;
+    background:#000000b3;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .sheetbox{width:100%;max-width:520px;padding:16px 14px calc(20px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#1b2634 0%,#101720 100%);border:1px solid #2c3a49;border-bottom:0;
+    border-radius:22px 22px 0 0;max-height:88dvh;overflow:auto;
+    box-shadow:0 -12px 44px -12px #000000e6,0 1px 0 #ffffff14 inset}
+  .sheethd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:6px 0 12px}
+  .avopt{background:linear-gradient(165deg,#253140,#161e28);border:1px solid #31404f;border-radius:14px;
+    aspect-ratio:1/1;display:grid;place-items:center;font-size:25px;padding:0;overflow:hidden;
+    box-shadow:0 1px 0 #ffffff1a inset,0 6px 14px -10px #000;transition:transform .14s ease, box-shadow .14s ease}
+  .avopt:active{transform:scale(.95)}
+  .avopt.sel{border-color:var(--green);box-shadow:0 0 0 2px #22c55e66,0 8px 18px -10px #000}
+  .avopt img{width:100%;height:100%;object-fit:cover;display:block}
+  .upl{font-size:11px;line-height:1.4;color:var(--dim);text-align:center}
+  .covergrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}
+  .coveropt{aspect-ratio:1/1;border-radius:13px;border:1px solid #31404f;display:grid;place-items:center;
+    font-size:21px;padding:0;overflow:hidden;box-shadow:0 1px 0 #ffffff1a inset,0 6px 14px -10px #000;
+    transition:transform .14s ease, box-shadow .14s ease}
+  .coveropt:active{transform:scale(.95)}
+  .coveropt.sel{border-color:var(--green);box-shadow:0 0 0 2px #22c55e66}
+  .coveropt img{width:100%;height:100%;object-fit:cover;display:block}
+  .lab{font-size:12.5px;color:var(--dim);margin:12px 2px 0}
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001s !important;transition-duration:.001s !important}
+  }
 </style>
 </head>
 <body>
@@ -104,9 +219,19 @@
       </div>
     </header>
 
+    <div class="profbar">
+      <div id="profAva"></div>
+      <div class="pn">
+        <b id="profName">ضيف</b>
+        <small>صورتك واسمك في الغرف</small>
+      </div>
+      <button class="editbtn" id="editProf">تعديل</button>
+    </div>
+
     <div class="card">
-      <input id="myName" type="text" placeholder="اسمك" maxlength="24" autocomplete="name">
-      <input id="roomName" type="text" placeholder="اسم الغرفة الجديدة" maxlength="32" style="margin-top:9px">
+      <input id="roomName" type="text" placeholder="اسم الغرفة الجديدة" maxlength="32">
+      <div class="lab">صورة الغرفة</div>
+      <div class="covergrid" id="coverPick"></div>
       <button id="createBtn" class="primary">افتح غرفة جديدة</button>
     </div>
 
@@ -142,6 +267,22 @@
     <footer class="diag" id="diagRoom"></footer>
   </section>
 
+  <div id="profSheet" class="sheet hidden">
+    <div class="sheetbox">
+      <div class="sheethd">
+        <b style="font-size:16px">اسمك وصورتك</b>
+        <button class="ghost" id="profClose">قفل ✕</button>
+      </div>
+      <input id="myName" type="text" placeholder="اسمك" maxlength="24" autocomplete="name">
+      <div class="lab">اختار صورة من اللي تحت، أو ارفع صورة من الموبايل</div>
+      <div class="avgrid" id="avGrid"></div>
+      <button class="primary" id="profSave">احفظ</button>
+      <div class="footnote">الصورة بتتحفظ على جهازك، وبتتبعت صغيرة مع اسمك للغرفة.</div>
+    </div>
+  </div>
+  <input id="avFile" type="file" accept="image/*" class="hidden">
+  <input id="coverFile" type="file" accept="image/*" class="hidden">
+
   <div id="audios" style="display:none"></div>
 </div>
 
@@ -151,7 +292,7 @@
 (function () {
   'use strict';
 
-  var BUILD = 'v3';
+  var BUILD = 'v4';
   var ROOM_CAP = 8;
   var $ = function (s) { return document.querySelector(s); };
 
@@ -209,7 +350,87 @@
 
   // ---- identity ----
   var clientId = 'c' + Math.random().toString(36).slice(2, 9);
-  var myName = (localStorage.getItem('ghorfa_name') || '').trim();
+
+  // ---- profile: name + avatar, kept in this browser ----
+  var AVATARS = {
+    fox:   { e: '🦊', bg: 'linear-gradient(145deg,#fb923c,#7c2d12)' },
+    cat:   { e: '🐱', bg: 'linear-gradient(145deg,#f472b6,#831843)' },
+    lion:  { e: '🦁', bg: 'linear-gradient(145deg,#fbbf24,#92400e)' },
+    moon:  { e: '🌙', bg: 'linear-gradient(145deg,#818cf8,#312e81)' },
+    star:  { e: '⭐', bg: 'linear-gradient(145deg,#fde047,#a16207)' },
+    mic:   { e: '🎙️', bg: 'linear-gradient(145deg,#34d399,#065f46)' },
+    fire:  { e: '🔥', bg: 'linear-gradient(145deg,#f87171,#7f1d1d)' },
+    music: { e: '🎧', bg: 'linear-gradient(145deg,#38bdf8,#0c4a6e)' }
+  };
+  var COVERS = {
+    night:  { e: '🌙', bg: 'linear-gradient(145deg,#1e3a8a,#0b1020)' },
+    sunset: { e: '🌇', bg: 'linear-gradient(145deg,#f97316,#7c2d12)' },
+    sea:    { e: '🌊', bg: 'linear-gradient(145deg,#0ea5e9,#0f172a)' },
+    neon:   { e: '🎆', bg: 'linear-gradient(145deg,#a855f7,#312e81)' },
+    gold:   { e: '🏆', bg: 'linear-gradient(145deg,#fbbf24,#78350f)' },
+    desert: { e: '🏜️', bg: 'linear-gradient(145deg,#f59e0b,#451a03)' }
+  };
+
+  function loadProfile() {
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem('ghorfa_profile') || 'null'); } catch (e) { p = null; }
+    if (!p || typeof p !== 'object') {
+      p = { name: localStorage.getItem('ghorfa_name') || '', av: '' };
+    }
+    return { name: String(p.name || ''), av: String(p.av || '') };
+  }
+  var profile = loadProfile();
+  var myName = profile.name.trim().slice(0, 24);
+  var myAvatar = profile.av;
+  var draftAvatar = myAvatar;
+  var pendingCover = 'k:night';
+
+  function saveProfile() {
+    localStorage.setItem('ghorfa_profile', JSON.stringify({ name: myName, av: myAvatar }));
+    localStorage.setItem('ghorfa_name', myName);
+  }
+
+  function avatarHtml(a, name, extra) {
+    var cls = 'ava' + (extra ? ' ' + extra : '');
+    if (a && a.indexOf('data:image') === 0) {
+      return '<div class="' + cls + '"><img alt="" src="' + a + '"></div>';
+    }
+    if (a && a.indexOf('k:') === 0 && AVATARS[a.slice(2)]) {
+      var p = AVATARS[a.slice(2)];
+      return '<div class="' + cls + '" style="background:' + p.bg + '">' + p.e + '</div>';
+    }
+    var ch = (name || '؟').trim().charAt(0) || '؟';
+    return '<div class="' + cls + '">' + esc(ch) + '</div>';
+  }
+
+  function coverHtml(c) {
+    if (c && c.indexOf('data:image') === 0) {
+      return '<div class="rcover"><img alt="" src="' + c + '"></div>';
+    }
+    if (c && c.indexOf('k:') === 0 && COVERS[c.slice(2)]) {
+      var p = COVERS[c.slice(2)];
+      return '<div class="rcover" style="background:' + p.bg + '">' + p.e + '</div>';
+    }
+    return '<div class="rcover">🎧</div>';
+  }
+
+  function miniAvatar(a, name) {
+    if (a && a.indexOf('data:image') === 0) {
+      return '<span class="hostav"><img alt="" src="' + a + '"></span>';
+    }
+    if (a && a.indexOf('k:') === 0 && AVATARS[a.slice(2)]) {
+      var p = AVATARS[a.slice(2)];
+      return '<span class="hostav" style="background:' + p.bg + '">' + p.e + '</span>';
+    }
+    return '<span class="hostav">' + esc((name || '؟').trim().charAt(0) || '؟') + '</span>';
+  }
+
+  function renderProfBar() {
+    var box = $('#profAva');
+    if (!box) return;
+    box.innerHTML = avatarHtml(myAvatar, myName || 'ضيف');
+    $('#profName').textContent = myName || 'ضيف';
+  }
   var currentRoom = null;
   var localStream = null;
   var micMuted = false;
@@ -251,21 +472,129 @@
     }
   }
 
-  // ---- name ----
-  var nameInput = $('#myName');
-  nameInput.value = myName;
-  nameInput.addEventListener('change', function () {
-    myName = nameInput.value.trim().slice(0, 24);
-    localStorage.setItem('ghorfa_name', myName);
-    updateMyMember();
-  });
-  function ensureName() {
-    myName = (nameInput.value || '').trim().slice(0, 24);
-    if (!myName) {
-      myName = 'ضيف';
-      nameInput.value = myName;
+  // ---- profile UI: sheet, avatar grid, photo upload, room cover ----
+  function renderAvGrid() {
+    var g = $('#avGrid');
+    if (!g) return;
+    g.innerHTML = '';
+    Object.keys(AVATARS).forEach(function (k) {
+      var b = document.createElement('button');
+      b.className = 'avopt' + (draftAvatar === 'k:' + k ? ' sel' : '');
+      b.style.background = AVATARS[k].bg;
+      b.textContent = AVATARS[k].e;
+      b.addEventListener('click', function () { draftAvatar = 'k:' + k; renderAvGrid(); });
+      g.appendChild(b);
+    });
+    var up = document.createElement('button');
+    up.className = 'avopt' + (draftAvatar.indexOf('data:image') === 0 ? ' sel' : '');
+    if (draftAvatar.indexOf('data:image') === 0) {
+      up.innerHTML = '<img alt="" src="' + draftAvatar + '">';
+    } else {
+      up.innerHTML = '<span class="upl">صورة<br>من الموبايل</span>';
     }
-    localStorage.setItem('ghorfa_name', myName);
+    up.addEventListener('click', function () { $('#avFile').click(); });
+    g.appendChild(up);
+  }
+
+  function openSheet() {
+    draftAvatar = myAvatar;
+    $('#myName').value = myName;
+    renderAvGrid();
+    $('#profSheet').classList.remove('hidden');
+  }
+  function closeSheet() { $('#profSheet').classList.add('hidden'); }
+
+  function renderCoverPick() {
+    var g = $('#coverPick');
+    if (!g) return;
+    g.innerHTML = '';
+    Object.keys(COVERS).forEach(function (k) {
+      var b = document.createElement('button');
+      b.className = 'coveropt' + (pendingCover === 'k:' + k ? ' sel' : '');
+      b.style.background = COVERS[k].bg;
+      b.textContent = COVERS[k].e;
+      b.addEventListener('click', function () { pendingCover = 'k:' + k; renderCoverPick(); });
+      g.appendChild(b);
+    });
+    var up = document.createElement('button');
+    up.className = 'coveropt' + (pendingCover.indexOf('data:image') === 0 ? ' sel' : '');
+    if (pendingCover.indexOf('data:image') === 0) {
+      up.innerHTML = '<img alt="" src="' + pendingCover + '">';
+    } else {
+      up.innerHTML = '<span class="upl">صورة<br>من عندك</span>';
+    }
+    up.addEventListener('click', function () { $('#coverFile').click(); });
+    g.appendChild(up);
+  }
+
+  // photo -> small square JPEG data URL (no Firebase Storage, which needs a paid plan)
+  function shrinkImage(file, size, maxLen, done) {
+    if (!file) return;
+    if (!/^image\//.test(file.type || '')) {
+      showErr('الملف ده مش صورة. اختار صورة من معرض الموبايل.');
+      return;
+    }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var c = document.createElement('canvas');
+          c.width = size; c.height = size;
+          var ctx = c.getContext('2d');
+          var s = Math.min(img.width, img.height) || 1;
+          ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+          var q = 0.74, out = c.toDataURL('image/jpeg', q);
+          while (out.length > maxLen && q > 0.34) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+          done(out);
+        } catch (e) {
+          showErr('مش قادر أجهّز الصورة: ' + e.message);
+        }
+      };
+      img.onerror = function () { showErr('الصورة مش مقروءة — جرّب صورة تانية.'); };
+      img.src = fr.result;
+    };
+    fr.onerror = function () { showErr('مش قادر أقرأ الملف من الجهاز.'); };
+    fr.readAsDataURL(file);
+  }
+
+  $('#editProf').addEventListener('click', openSheet);
+  $('#profClose').addEventListener('click', closeSheet);
+  $('#profSheet').addEventListener('click', function (ev) { if (ev.target === this) closeSheet(); });
+  $('#profSave').addEventListener('click', function () {
+    var nm = ($('#myName').value || '').trim().slice(0, 24);
+    myName = nm || 'ضيف';
+    myAvatar = draftAvatar || '';
+    saveProfile();
+    renderProfBar();
+    updateMyMember();
+    closeSheet();
+    toast('اتحفظ — ' + myName);
+  });
+  $('#avFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    this.value = '';
+    shrinkImage(f, 160, 32000, function (url) {
+      draftAvatar = url;
+      renderAvGrid();
+      toast('الصورة اتجهزت — دوس احفظ');
+    });
+  });
+  $('#coverFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    this.value = '';
+    shrinkImage(f, 240, 40000, function (url) {
+      pendingCover = url;
+      renderCoverPick();
+      toast('صورة الغرفة اتجهزت');
+    });
+  });
+
+  function ensureName() {
+    myName = (myName || '').trim().slice(0, 24);
+    if (!myName) myName = 'ضيف';
+    saveProfile();
+    renderProfBar();
     return myName;
   }
 
@@ -415,11 +744,11 @@
       var row = document.createElement('button');
       row.className = 'roomrow';
       row.innerHTML =
-        '<div class="rlogo">🎧</div>' +
+        coverHtml(r.cover) +
         '<div class="rmain">' +
           '<div class="rname">' + esc(r.name || 'غرفة') + '</div>' +
           '<div class="rmeta">' +
-            '<span>👤 ' + esc(r.host || '—') + '</span>' +
+            '<span>' + miniAvatar(r.hostAv, r.host) + ' ' + esc(r.host || '—') + '</span>' +
             '<span>🎙️ ' + mIds.length + '/' + ROOM_CAP + '</span>' +
             (speaking ? '<span class="live"><span class="live-dot"></span> بيتكلم</span>' : '') +
           '</div>' +
@@ -475,6 +804,8 @@
         name: rn,
         host: nm,
         hostId: clientId,
+        hostAv: myAvatar || '',
+        cover: pendingCover || '',
         createdAt: Date.now()
       }).then(function () { return enterRoom(id, rn); });
     }).catch(function () {}).then(function () {
@@ -521,6 +852,7 @@
       while (used[seat] && seat < ROOM_CAP) seat++;
       return myRef.set({
         name: myName || 'ضيف',
+        av: myAvatar || '',
         seat: seat,
         muted: false,
         speaking: false,
@@ -573,7 +905,8 @@
 
   function updateMyMember() {
     if (!currentRoom) return;
-    db.ref('rooms/' + currentRoom + '/members/' + clientId + '/name').set(myName).catch(function () {});
+    db.ref('rooms/' + currentRoom + '/members/' + clientId)
+      .update({ name: myName, av: myAvatar || '' }).catch(function () {});
   }
 
   // ---- seats UI ----
@@ -618,9 +951,8 @@
       d.className = 'seat' + (speaking ? ' speaking' : '') + (id === clientId ? ' me' : '') +
         (selectedTarget === id ? ' sel' : '');
       d.setAttribute('data-id', id);
-      var initial = (m.name || '؟').trim().charAt(0);
       d.innerHTML =
-        '<div class="ava">' + esc(initial) + '</div>' +
+        avatarHtml(m.av, m.name) +
         '<div class="nm">' + esc(m.name || '—') + (id === clientId ? ' (إنت)' : '') + '</div>' +
         '<div class="badges">' +
           (m.muted ? '<span>🔇</span>' : '') +
@@ -878,7 +1210,13 @@
     var out = {
       build: BUILD, room: currentRoom, me: clientId,
       mic: !!localStream, muted: micMuted, members: Object.keys(members).length,
-      coins: coins().balance, log: logbuf.slice(-12), peers: {}
+      coins: coins().balance, log: logbuf.slice(-12), peers: {},
+      profile: { name: myName, av: myAvatar ? (myAvatar.indexOf('data:image') === 0 ? 'photo:' + myAvatar.length : myAvatar) : '' },
+      cover: pendingCover ? (pendingCover.indexOf('data:image') === 0 ? 'photo:' + pendingCover.length : pendingCover) : '',
+      memberAv: Object.keys(members).map(function (k) {
+        var a = members[k].av || '';
+        return { name: members[k].name, av: a ? (a.indexOf('data:image') === 0 ? 'photo' : a) : '' };
+      })
     };
     Object.keys(peers).forEach(function (k) {
       var p = peers[k];
@@ -909,6 +1247,8 @@
   renderDiag();
   setInterval(renderDiag, 2000);
   renderCoins();
+  renderProfBar();
+  renderCoverPick();
   if (initFirebase()) {
     watchRooms();
   }
