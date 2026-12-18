@@ -261,6 +261,42 @@
 
   @keyframes gShine{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
 
+  /* v9: illustrated, browsable gift shop */
+  .giftTabs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:thin}
+  .giftTab{flex:0 0 auto;border:1px solid #344457;border-radius:99px;background:#121b26;color:#aab8c8;padding:7px 11px;font-size:11px;white-space:nowrap}
+  .giftTab.active{color:#fff3cf;border-color:#bf8b34;background:linear-gradient(150deg,#473514,#1c2531);box-shadow:0 0 0 1px #fbbf2433 inset}
+  .gifts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:min(43vh,350px);overflow:auto;padding:3px 3px 6px;overscroll-behavior:contain;scrollbar-width:thin}
+  .gift-card{position:relative;min-width:0;perspective:650px}
+  .gift.gift-send{width:100%;min-width:0;min-height:100px;height:100%;padding:8px 4px 7px;border-radius:15px;display:grid;grid-template-rows:56px auto auto;justify-items:center;align-content:center;gap:2px;background:linear-gradient(160deg,#243244,#141c27 75%);border-color:#35475b;box-shadow:0 1px 0 #ffffff18 inset,0 7px 13px -9px #000}
+  .gift.gift-send.big{background:linear-gradient(160deg,#3a2e19,#1b2330 75%);border-color:#846125;box-shadow:0 1px 0 #fff4cf22 inset,0 0 0 1px #fbbf2412,0 8px 15px -10px #000}
+  .gift.gift-send:active{transform:translateY(2px) scale(.97);background:linear-gradient(160deg,#34455b,#192331)}
+  .gift-art-wrap{width:58px;height:55px;display:grid;place-items:center;transform:translateZ(10px);filter:drop-shadow(0 5px 6px #0009)}
+  .gift-svg{width:100%;height:100%;display:block;overflow:visible}
+  .gift-name{font-size:10px;line-height:1.25;color:#e5edf6;text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gift .c{font-size:10px;color:#b8c6d5;display:flex;align-items:center;gap:3px}
+  .gift .c:before{content:'🪙';font-size:9px}
+  .gift-preview{position:absolute;z-index:4;top:4px;right:4px;width:27px;height:27px;border:1px solid #526276;border-radius:9px;background:#0c141e;color:#f0d48d;display:grid;place-items:center;padding:4px;box-shadow:0 2px 6px #0008}
+  .gift-preview svg{width:16px;height:16px;display:block}
+  .gift-preview:active{transform:scale(.92);background:#243247}
+  .gift.gift-send:focus-visible,.gift-preview:focus-visible,.giftTab:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+  .fx .obj{width:42px;height:42px;font-size:0}
+  .fx .obj.big{width:56px;height:56px}
+  .gift-land-art,.gift-float-art{width:100%;height:100%;display:block}
+  .fx .obj .gift-svg{width:100%;height:100%}
+  .float{width:30px;height:30px;font-size:0}
+  .gift-banner-art{width:35px;height:35px;display:block}
+  .gbanner .be{width:38px;height:38px;display:grid;place-items:center}
+  .gshow .gsobj{width:90px;height:90px;font-size:0;filter:drop-shadow(0 14px 14px #000b) drop-shadow(0 0 24px #fbbf24aa)}
+  .gshow.t3 .gsobj{width:104px;height:104px}
+  .gshow.t4 .gsobj{width:118px;height:118px}
+  .gshow .gsobj .gift-svg{width:100%;height:100%}
+  .gshow.animal .gsanimal{width:78px;height:78px;font-size:0}
+  .gshow.t3.animal .gsanimal{width:90px;height:90px}
+  .gshow.t4.animal .gsanimal{width:104px;height:104px}
+  .gshow .gsanimal .gift-svg{width:100%;height:100%}
+  @media(max-width:380px){.gifts{grid-template-columns:repeat(3,minmax(0,1fr));max-height:40vh}.gift.gift-send{min-height:96px}}
+
+
   /* the landing: object, glow, particles, shockwave */
   .fx{position:absolute;inset:0;pointer-events:none;z-index:9}
   .fx .obj{position:absolute;left:50%;top:52%;font-size:27px;line-height:1;
@@ -415,6 +451,24 @@
   .rouletteResult{text-align:center;font-size:16px;font-weight:800;color:#fde68a;text-shadow:0 2px 12px #fbbf2488}
   .rouletteSpinBtn{width:100%;max-width:280px}
   .rouletteSpinBtn:disabled{opacity:.6;cursor:wait}
+
+  .roulettebox{gap:12px}
+  .rouletteFrame{width:min(320px,80vw);padding:9px;overflow:visible}
+  .rouletteWheel{border:0;background:none;box-shadow:none;border-radius:50%;overflow:visible}
+  .rouletteWheelSvg{display:block;width:100%;height:100%;overflow:visible}
+  .roulettePointer{position:absolute;top:-10px;left:50%;z-index:6;width:26px;height:65px;transform:translateX(-50%);border:0;filter:drop-shadow(0 3px 3px #000b)}
+  .roulettePointer:before{content:'';position:absolute;inset:1px 1px 4px;background:linear-gradient(90deg,#7b4d17,#fff0a5 35%,#d9a33d 70%,#704713);clip-path:polygon(50% 100%,0 0,100% 0);border:1px solid #4a2f0c}
+  .roulettePointer:after{content:'';position:absolute;left:50%;top:0;width:10px;height:10px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff5c9,#c38b31 65%,#462b0a);border:1px solid #3b250b}
+  .rouletteFrame.spinning .roulettePointer{animation:rouletteRattle var(--roulette-duration,7200ms) cubic-bezier(.12,.72,.12,1) var(--roulette-delay,0ms) both}
+  @keyframes rouletteRattle{0%,6%,12%,18%,24%,32%,42%,52%,64%,76%,87%{transform:translateX(-50%) rotate(-5deg)}3%,9%,15%,21%,28%,37%,47%,58%,70%,82%,93%{transform:translateX(-50%) rotate(5deg)}100%{transform:translateX(-50%) rotate(0deg)}}
+  .rouletteResult{min-height:24px}
+  .rouletteSubline{font-size:10.5px;color:#9baabd;text-align:center}
+  .rouletteColorTag{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:4px 9px;margin-inline-start:5px;font-size:12px;border:1px solid #ffffff33}
+  .rouletteColorTag:before{content:'';width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 7px currentColor}
+  .rouletteColorTag.red{color:#ff8b95;background:#641923}
+  .rouletteColorTag.black{color:#dce3eb;background:#15191e}
+  .rouletteColorTag.green{color:#8aefb0;background:#0b5536}
+
   .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 2px}
   .chip{font-size:11.5px;padding:5px 9px;border-radius:99px;color:#cfe0f5;
     background:#1b2532;border:1px solid #2c3a49;box-shadow:0 1px 0 #ffffff14 inset}
@@ -722,6 +776,7 @@
 
     <div class="giftbar">
       <div class="coins">🪙 <b id="coinBal">0</b> كوينز <small>مجانية — بتتجدد كل يوم</small></div>
+      <div class="giftTabs" id="giftTabs" role="tablist" aria-label="تصنيفات الهدايا"></div>
       <div class="gifts" id="giftBtns"></div>
       <div class="footnote" id="giftHint">دوس على حد على المايك وابعتله هدية</div>
     </div>
@@ -776,7 +831,7 @@
 (function () {
   'use strict';
 
-  var BUILD = 'v8';
+  var BUILD = 'v9';
   var ROOM_CAP = 8;
   var MEMBER_CAP = 24;
   var $ = function (s) { return document.querySelector(s); };
@@ -1149,31 +1204,226 @@
 
   // ---- gift coins (free, local, daily refill) ----
   var GIFTS = [
-    { k: 'rose', e: '🌹', c: 1, t: 1 },
-    { k: 'heart', e: '❤️', c: 2, t: 1 },
-    { k: 'fire', e: '🔥', c: 3, t: 1 },
-    { k: 'note', e: '🎵', c: 4, t: 2 },
-    { k: 'gift', e: '🎁', c: 5, t: 2 },
-    { k: 'balloon', e: '🎈', c: 6, t: 2 },
-    { k: 'coffee', e: '☕', c: 8, t: 2 },
-    { k: 'cake', e: '🍰', c: 10, t: 3 },
-    { k: 'crown', e: '👑', c: 12, t: 3 },
-    { k: 'diamond', e: '💎', c: 15, t: 3 },
-    { k: 'rocket', e: '🚀', c: 20, t: 4 },
-    { k: 'trophy', e: '🏆', c: 25, t: 4 },
-    { k: 'cat', e: '🐱', c: 3, t: 1, a: 1, m: 'cat' },
-    { k: 'lion', e: '🦁', c: 4, t: 1, a: 1, m: 'lion' },
-    { k: 'monkey', e: '🐒', c: 5, t: 2, a: 1, m: 'monkey' },
-    { k: 'dog', e: '🐶', c: 6, t: 2, a: 1, m: 'dog' },
-    { k: 'bunny', e: '🐰', c: 8, t: 2, a: 1, m: 'bunny' },
-    { k: 'owl', e: '🦉', c: 10, t: 3, a: 1, m: 'owl' },
-    { k: 'fox', e: '🦊', c: 12, t: 3, a: 1, m: 'fox' },
-    { k: 'dolphin', e: '🐬', c: 15, t: 3, a: 1, m: 'dolphin' },
-    { k: 'parrot', e: '🦜', c: 20, t: 4, a: 1, m: 'parrot' },
-    { k: 'horse', e: '🐎', c: 20, t: 4, a: 1, m: 'horse' },
-    { k: 'dragon', e: '🐉', c: 25, t: 4, a: 1, m: 'dragon' },
-    { k: 'elephant', e: '🐘', c: 25, t: 4, a: 1, m: 'elephant' }
+    { k: 'rose', e: '🌹', name: 'وردة', c: 1, t: 1, cat: 'classic' },
+    { k: 'heart', e: '❤️', name: 'قلب', c: 2, t: 1, cat: 'classic' },
+    { k: 'fire', e: '🔥', name: 'لهب', c: 3, t: 1, cat: 'classic' },
+    { k: 'note', e: '🎵', name: 'نوتة', c: 4, t: 1, cat: 'classic' },
+    { k: 'gift', e: '🎁', name: 'علبة هدية', c: 5, t: 2, cat: 'classic' },
+    { k: 'balloon', e: '🎈', name: 'بالون', c: 6, t: 2, cat: 'classic' },
+    { k: 'coffee', e: '☕', name: 'قهوة', c: 8, t: 2, cat: 'classic' },
+    { k: 'teddy', e: '🧸', name: 'دبدوب', c: 8, t: 2, cat: 'classic' },
+    { k: 'cake', e: '🍰', name: 'كيكة', c: 10, t: 3, cat: 'classic' },
+    { k: 'crown', e: '👑', name: 'تاج', c: 12, t: 3, cat: 'classic' },
+    { k: 'diamond', e: '💎', name: 'ماسة', c: 15, t: 3, cat: 'classic' },
+    { k: 'ring', e: '💍', name: 'خاتم', c: 15, t: 3, cat: 'classic' },
+    { k: 'rocket', e: '🚀', name: 'صاروخ', c: 20, t: 4, cat: 'classic' },
+    { k: 'car', e: '🚗', name: 'سيارة', c: 20, t: 4, cat: 'classic' },
+    { k: 'trophy', e: '🏆', name: 'كأس', c: 25, t: 4, cat: 'classic' },
+    { k: 'cat', e: '🐱', name: 'قطة', c: 3, t: 1, cat: 'animal', a: 1, m: 'cat' },
+    { k: 'lion', e: '🦁', name: 'أسد', c: 4, t: 1, cat: 'animal', a: 1, m: 'lion' },
+    { k: 'monkey', e: '🐒', name: 'قرد', c: 5, t: 2, cat: 'animal', a: 1, m: 'monkey' },
+    { k: 'dog', e: '🐶', name: 'كلب', c: 6, t: 2, cat: 'animal', a: 1, m: 'dog' },
+    { k: 'bunny', e: '🐰', name: 'أرنب', c: 8, t: 2, cat: 'animal', a: 1, m: 'bunny' },
+    { k: 'owl', e: '🦉', name: 'بومة', c: 10, t: 3, cat: 'animal', a: 1, m: 'owl' },
+    { k: 'fox', e: '🦊', name: 'ثعلب', c: 12, t: 3, cat: 'animal', a: 1, m: 'fox' },
+    { k: 'dolphin', e: '🐬', name: 'دولفين', c: 15, t: 3, cat: 'animal', a: 1, m: 'dolphin' },
+    { k: 'parrot', e: '🦜', name: 'ببغاء', c: 20, t: 4, cat: 'animal', a: 1, m: 'parrot' },
+    { k: 'horse', e: '🐎', name: 'حصان', c: 20, t: 4, cat: 'animal', a: 1, m: 'horse' },
+    { k: 'dragon', e: '🐉', name: 'تنين', c: 25, t: 4, cat: 'animal', a: 1, m: 'dragon' },
+    { k: 'elephant', e: '🐘', name: 'فيل', c: 25, t: 4, cat: 'animal', a: 1, m: 'elephant' }
   ];
+/* Hand-drawn gift-shop artwork and tiny generated sound effects. No image or audio assets leave the page. */
+var GIFT_PALETTE = {
+  rose:['#ff5f83','#bc1745','#46a861'],heart:['#ff527b','#bd1745','#ffd7e1'],fire:['#ffb11f','#e1461a','#ffe05b'],
+  note:['#b08cff','#5932b2','#f0d8ff'],gift:['#fa5266','#a71935','#ffd26e'],balloon:['#ff557b','#ad1d48','#fff2f7'],
+  coffee:['#c68856','#63371e','#f4d1a5'],cake:['#ff8fbb','#bd3d71','#ffe28c'],crown:['#ffd34f','#a96811','#fff1a9'],
+  diamond:['#73ddff','#167cae','#e2fbff'],rocket:['#ff8054','#b6402f','#72d8ff'],trophy:['#ffd253','#996116','#fff0a4'],
+  cat:['#ffb04c','#b95b2e','#fff2d9'],lion:['#ffc13d','#ad4c1d','#ffe7ac'],monkey:['#c88652','#68371f','#ffe5b9'],
+  dog:['#e3b078','#8b572d','#ffe9c8'],bunny:['#f1b9cf','#9b5f82','#fff0f6'],owl:['#b58dff','#5740a3','#ffe27d'],
+  fox:['#ff8c42','#b64325','#fff0d2'],dolphin:['#72d9ff','#166a9b','#d9f6ff'],parrot:['#39c97a','#11724f','#ff5f57'],
+  horse:['#b7794f','#663c27','#f4d4a4'],dragon:['#71d875','#1b7945','#ff7848'],elephant:['#aabbd0','#556b86','#ffd671'],
+  teddy:['#d9a660','#875126','#ff82ad'],ring:['#ffe06a','#a86a12','#81d9ff'],car:['#6ecaff','#135f9b','#ffb04c']
+};
+var GIFT_DRAW = Object.create(null);
+GIFT_DRAW.rose = '<path d="M48 48 Q48 62 42 79" fill="none" stroke="#34794d" stroke-width="4" stroke-linecap="round"/><path d="M44 63 Q30 54 27 63 Q35 72 44 66Z" fill="$S" stroke="#245a39" stroke-width="2"/><path d="M45 70 Q58 61 65 67 Q59 77 44 74Z" fill="#50bd70" stroke="#245a39" stroke-width="2"/><path d="M48 45 C33 46 33 34 42 33 C37 22 52 20 55 30 C67 26 71 39 60 43 C57 49 51 50 48 45Z" fill="$P" stroke="#812442" stroke-width="2.5"/><path d="M46 33 Q51 25 57 34 Q61 40 51 44 Q43 41 46 33Z" fill="$A" opacity=".9"/><path d="M41 31 Q46 27 49 32" fill="none" stroke="#fff5f7" stroke-width="2" stroke-linecap="round"/>';
+GIFT_DRAW.heart = '<path d="M48 75 C40 68 19 51 22 36 C24 21 42 19 49 32 C57 18 76 22 76 37 C76 52 59 67 48 75Z" fill="$P" stroke="#94153c" stroke-width="3"/><path d="M30 36 C31 28 39 26 43 32" fill="none" stroke="#ffe3ea" stroke-width="4" stroke-linecap="round"/><path d="M49 34 C53 26 63 25 68 30" fill="none" stroke="#ffb9c9" stroke-width="2" stroke-linecap="round"/><path d="M28 47 Q39 59 48 65" fill="none" stroke="$S" stroke-width="2" opacity=".65"/>';
+GIFT_DRAW.fire = '<path d="M48 78 C27 78 22 62 33 47 C34 58 41 57 40 42 C39 32 48 23 56 17 C53 34 69 39 68 55 C79 47 78 69 64 76Z" fill="$P" stroke="#a53d16" stroke-width="3"/><path d="M49 70 C39 70 38 62 43 54 C45 61 51 61 50 50 C59 57 64 65 57 70Z" fill="$A" stroke="#ef9a18" stroke-width="2"/><path d="M38 41 Q42 31 47 28" fill="none" stroke="#fff0a0" stroke-width="3" stroke-linecap="round"/>';
+GIFT_DRAW.note = '<path d="M61 24 L61 61 C61 69 53 73 47 69 C41 65 44 57 52 56 Q56 55 57 57 L57 34 L37 39 L37 67 C37 75 28 77 23 72 C18 66 23 59 31 59 Q33 59 34 60 L34 32Z" fill="$P" stroke="#3f287e" stroke-width="3" stroke-linejoin="round"/><path d="M39 40 L57 35" stroke="$A" stroke-width="3" stroke-linecap="round"/><circle cx="29" cy="67" r="3" fill="#fff" opacity=".8"/>';
+GIFT_DRAW.gift = '<path d="M25 42 H72 V73 Q72 77 68 77 H29 Q25 77 25 73Z" fill="$P" stroke="#791b31" stroke-width="3"/><path d="M21 35 Q21 31 25 31 H72 Q76 31 76 35 V44 H21Z" fill="$A" stroke="#9c5620" stroke-width="3"/><path d="M45 31 V77" stroke="$A" stroke-width="8"/><path d="M48 31 C37 29 30 25 34 19 C39 13 47 21 48 31 C50 20 61 14 65 20 C69 27 58 30 48 31Z" fill="$A" stroke="#9c5620" stroke-width="2.5"/><path d="M29 51 H38" stroke="#fff3ce" stroke-width="2" opacity=".75"/>';
+GIFT_DRAW.balloon = '<ellipse cx="48" cy="39" rx="22" ry="28" fill="$P" stroke="#9d2143" stroke-width="3"/><path d="M46 66 L50 66 L48 72Z" fill="$S" stroke="#9d2143" stroke-width="2"/><path d="M48 72 Q57 80 48 86" fill="none" stroke="#e5c8d0" stroke-width="2"/><path d="M36 27 Q39 18 45 16" fill="none" stroke="#fff5f8" stroke-width="4" stroke-linecap="round"/><ellipse cx="39" cy="40" rx="4" ry="10" fill="#fff" opacity=".15"/>';
+GIFT_DRAW.coffee = '<path d="M28 38 H64 L60 71 Q59 76 54 76 H37 Q32 76 31 71Z" fill="$P" stroke="#4f2a19" stroke-width="3"/><path d="M63 44 H70 Q79 44 77 54 Q76 62 62 61" fill="none" stroke="$S" stroke-width="6"/><path d="M31 42 H63" stroke="$A" stroke-width="4"/><path d="M38 29 C32 23 42 20 38 13 M50 29 C44 23 55 19 50 12" fill="none" stroke="#f7e5ce" stroke-width="3" stroke-linecap="round"/><path d="M38 53 H56" stroke="#fff0dc" stroke-width="2" opacity=".6"/>';
+GIFT_DRAW.cake = '<path d="M23 49 Q48 41 73 49 V72 Q48 84 23 72Z" fill="$P" stroke="#9f2859" stroke-width="3"/><path d="M23 49 Q29 45 34 49 Q40 54 46 48 Q52 43 58 49 Q64 54 73 48 V58 Q64 65 57 58 Q50 52 45 59 Q38 65 32 59 Q27 56 23 61Z" fill="$A" stroke="#b1446f" stroke-width="2"/><path d="M48 45 V27" stroke="#f4e2aa" stroke-width="5" stroke-linecap="round"/><path d="M48 24 C39 18 52 12 48 7 C60 16 55 23 48 24Z" fill="#ffb02e" stroke="#d45d19" stroke-width="2"/><circle cx="36" cy="70" r="3" fill="#fff2f8"/><circle cx="59" cy="70" r="3" fill="#fff2f8"/>';
+GIFT_DRAW.crown = '<path d="M19 39 L33 50 L43 27 L53 50 L70 35 L68 67 Q47 75 27 67Z" fill="$P" stroke="#8d5410" stroke-width="3" stroke-linejoin="round"/><path d="M26 70 H70 V77 H26Z" fill="$S" stroke="#8d5410" stroke-width="2"/><circle cx="19" cy="37" r="5" fill="$A" stroke="#8d5410" stroke-width="2"/><circle cx="43" cy="25" r="5" fill="$A" stroke="#8d5410" stroke-width="2"/><circle cx="70" cy="33" r="5" fill="$A" stroke="#8d5410" stroke-width="2"/><path d="M35 57 H60" stroke="#fff2b9" stroke-width="2" opacity=".8"/>';
+GIFT_DRAW.diamond = '<path d="M23 35 L34 21 H62 L74 35 L48 76Z" fill="$P" stroke="#15577e" stroke-width="3" stroke-linejoin="round"/><path d="M23 35 H74 L48 76Z" fill="$S" opacity=".55"/><path d="M34 21 L41 35 L48 76 M62 21 L55 35 L48 76 M23 35 L41 35 L34 21 M55 35 L74 35 L62 21" fill="none" stroke="$A" stroke-width="2.5"/><path d="M39 25 H58" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
+GIFT_DRAW.rocket = '<path d="M48 15 C61 22 67 34 63 52 L48 70 L33 52 C29 34 35 22 48 15Z" fill="$P" stroke="#8a3027" stroke-width="3"/><path d="M48 16 L48 69" stroke="$A" stroke-width="2"/><circle cx="48" cy="39" r="8" fill="$A" stroke="#4e5964" stroke-width="3"/><path d="M33 48 L21 58 L26 39 L34 34 M63 48 L75 58 L70 39 L62 34" fill="$S" stroke="#8a3027" stroke-width="3" stroke-linejoin="round"/><path d="M42 68 Q40 79 46 86 L49 74 L53 86 Q59 77 55 68" fill="#ff8d31" stroke="#df4b24" stroke-width="2"/>';
+GIFT_DRAW.trophy = '<path d="M30 22 H66 V42 Q65 61 48 64 Q31 61 30 42Z" fill="$P" stroke="#815016" stroke-width="3"/><path d="M30 29 H21 Q20 46 37 49 M66 29 H75 Q76 46 59 49" fill="none" stroke="$S" stroke-width="6"/><path d="M45 63 V73 M51 63 V73 M37 77 H59" stroke="#8b5b1b" stroke-width="5" stroke-linecap="round"/><path d="M37 28 H57" stroke="#fff1b5" stroke-width="3" stroke-linecap="round"/><path d="M48 33 L51 39 L58 40 L53 45 L54 52 L48 48 L42 52 L43 45 L38 40 L45 39Z" fill="$A" stroke="#b57a20" stroke-width="1.5"/>';
+GIFT_DRAW.cat = '<path d="M25 55 C25 38 33 29 43 30 L32 14 L48 25 Q54 24 61 27 L74 15 L70 37 Q77 44 72 63 Q67 76 48 76 Q29 75 25 55Z" fill="$P" stroke="#914821" stroke-width="3" stroke-linejoin="round"/><path d="M38 54 Q42 51 45 54 M55 54 Q59 51 62 54" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/><path d="M47 62 L51 62 L49 66Z" fill="$A"/><path d="M49 66 Q45 70 42 67 M49 66 Q53 70 57 67" fill="none" stroke="#7d3030" stroke-width="2" stroke-linecap="round"/><path d="M30 60 L19 58 M31 65 L20 67 M68 60 L79 58 M67 65 L78 67" stroke="#fff1dc" stroke-width="2" stroke-linecap="round"/><path d="M35 39 L39 31 M64 39 L67 31" stroke="$A" stroke-width="3"/>';
+GIFT_DRAW.lion = '<ellipse cx="48" cy="53" rx="29" ry="29" fill="$S" stroke="#823913" stroke-width="3"/><path d="M31 50 C28 38 38 29 48 30 C61 29 68 40 65 54 C63 65 56 71 48 70 C37 69 31 62 31 50Z" fill="$P" stroke="#95500f" stroke-width="3"/><path d="M38 43 Q43 39 46 44 M52 44 Q57 39 61 43" fill="none" stroke="#422719" stroke-width="3" stroke-linecap="round"/><ellipse cx="48" cy="52" rx="13" ry="9" fill="$A" stroke="#a57227" stroke-width="2"/><circle cx="43" cy="49" r="2" fill="#1f2937"/><circle cx="53" cy="49" r="2" fill="#1f2937"/><path d="M47 54 L50 54 L48.5 57Z M48.5 57 Q44 61 41 58 M48.5 57 Q53 61 56 58" fill="#602d25" stroke="#602d25" stroke-width="1.5" stroke-linecap="round"/><path d="M48 69 Q63 75 69 63 L74 67 Q70 82 51 79Z" fill="$S" stroke="#823913" stroke-width="2"/>';
+GIFT_DRAW.monkey = '<path d="M34 58 Q28 66 35 76 M61 58 Q70 64 64 76" fill="none" stroke="$S" stroke-width="8" stroke-linecap="round"/><ellipse cx="49" cy="59" rx="18" ry="21" fill="$P" stroke="#643b23" stroke-width="3"/><circle cx="31" cy="39" r="10" fill="$P" stroke="#643b23" stroke-width="3"/><circle cx="66" cy="39" r="10" fill="$P" stroke="#643b23" stroke-width="3"/><circle cx="49" cy="39" r="24" fill="$P" stroke="#643b23" stroke-width="3"/><path d="M35 39 Q37 28 48 31 Q61 28 63 41 Q61 55 49 55 Q37 54 35 39Z" fill="$A"/><circle cx="42" cy="38" r="2.5" fill="#1f2937"/><circle cx="56" cy="38" r="2.5" fill="#1f2937"/><ellipse cx="49" cy="47" rx="6" ry="4" fill="#6f3a2d"/><path d="M40 67 Q49 73 58 67" fill="none" stroke="#ffe3c2" stroke-width="3" stroke-linecap="round"/><path d="M65 71 Q80 78 75 64 Q71 56 79 53" fill="none" stroke="$S" stroke-width="3" stroke-linecap="round"/>';
+GIFT_DRAW.dog = '<ellipse cx="49" cy="58" rx="24" ry="17" fill="$P" stroke="#804c24" stroke-width="3"/><path d="M35 62 L33 78 M60 63 L62 78" stroke="$S" stroke-width="7" stroke-linecap="round"/><path d="M35 38 Q25 29 28 49 Q30 57 38 53 M60 38 Q71 29 69 48 Q67 57 59 53" fill="$S" stroke="#804c24" stroke-width="3"/><ellipse cx="49" cy="43" rx="19" ry="17" fill="$P" stroke="#804c24" stroke-width="3"/><circle cx="42" cy="42" r="2.5" fill="#1f2937"/><circle cx="56" cy="42" r="2.5" fill="#1f2937"/><ellipse cx="49" cy="49" rx="7" ry="5" fill="#29201a"/><path d="M49 53 Q45 59 41 55 M49 53 Q54 58 58 54" fill="none" stroke="#7a3829" stroke-width="2.5" stroke-linecap="round"/><path d="M34 58 Q27 50 22 58" fill="none" stroke="$S" stroke-width="4" stroke-linecap="round"/><path d="M35 61 Q49 67 63 60" fill="none" stroke="$A" stroke-width="4"/>';
+GIFT_DRAW.bunny = '<ellipse cx="48" cy="64" rx="22" ry="16" fill="$P" stroke="#955c7d" stroke-width="3"/><ellipse cx="39" cy="25" rx="8" ry="20" transform="rotate(-12 39 25)" fill="$P" stroke="#955c7d" stroke-width="3"/><ellipse cx="57" cy="24" rx="8" ry="22" transform="rotate(10 57 24)" fill="$P" stroke="#955c7d" stroke-width="3"/><ellipse cx="39" cy="25" rx="3" ry="12" fill="$A"/><ellipse cx="57" cy="25" rx="3" ry="13" fill="$A"/><circle cx="48" cy="47" r="20" fill="$P" stroke="#955c7d" stroke-width="3"/><circle cx="42" cy="45" r="2.5" fill="#1f2937"/><circle cx="55" cy="45" r="2.5" fill="#1f2937"/><ellipse cx="49" cy="52" rx="4" ry="3" fill="#df718a"/><path d="M49 55 Q44 59 40 56 M49 55 Q54 59 58 56" fill="none" stroke="#87516b" stroke-width="2" stroke-linecap="round"/><circle cx="69" cy="70" r="7" fill="#fff" stroke="#d6adc1" stroke-width="2"/>';
+GIFT_DRAW.owl = '<path d="M28 37 L29 20 L42 30 Q49 27 56 30 L68 20 L69 38 Q77 67 61 76 Q49 82 36 76 Q20 67 28 37Z" fill="$P" stroke="#45327c" stroke-width="3"/><path d="M30 47 Q14 53 26 68 M66 47 Q82 53 70 68" fill="$S" stroke="#45327c" stroke-width="3"/><circle cx="40" cy="45" r="11" fill="$A" stroke="#72572b" stroke-width="2"/><circle cx="57" cy="45" r="11" fill="$A" stroke="#72572b" stroke-width="2"/><circle cx="40" cy="45" r="4" fill="#1f2937"/><circle cx="57" cy="45" r="4" fill="#1f2937"/><path d="M47 52 L52 52 L49 59Z" fill="#e98d25"/><path d="M39 76 L34 82 M58 76 L63 82" stroke="#e98d25" stroke-width="4" stroke-linecap="round"/>';
+GIFT_DRAW.fox = '<path d="M34 59 Q30 71 25 78 Q43 80 50 70 Q57 80 75 78 Q67 67 64 57Z" fill="$S" stroke="#8b351b" stroke-width="3"/><path d="M29 50 L30 21 L48 31 L67 20 L68 50 Q64 67 49 68 Q33 67 29 50Z" fill="$P" stroke="#8b351b" stroke-width="3"/><path d="M34 45 Q39 41 43 45 M55 45 Q60 41 64 45" fill="none" stroke="#37251c" stroke-width="3" stroke-linecap="round"/><path d="M36 54 Q49 49 62 54 Q58 66 49 66 Q40 65 36 54Z" fill="$A"/><circle cx="43" cy="46" r="2" fill="#1f2937"/><circle cx="58" cy="46" r="2" fill="#1f2937"/><path d="M47 55 L51 55 L49 58Z" fill="#3f2722"/><path d="M29 30 L39 35 M66 29 L58 35" stroke="$A" stroke-width="4"/>';
+GIFT_DRAW.dolphin = '<path d="M18 57 Q34 29 59 38 Q69 41 72 48 Q82 40 87 37 Q85 55 72 61 Q55 73 31 68 Q23 66 18 57Z" fill="$P" stroke="#145273" stroke-width="3"/><path d="M47 43 Q52 24 66 21 Q65 38 60 46Z" fill="$S" stroke="#145273" stroke-width="3"/><path d="M39 61 Q39 75 29 80 Q31 63 35 56Z" fill="$S" stroke="#145273" stroke-width="3"/><path d="M22 57 Q9 48 12 39 Q28 44 34 50Z" fill="$S" stroke="#145273" stroke-width="3"/><circle cx="66" cy="48" r="2.5" fill="#16334a"/><path d="M40 45 Q54 39 63 44" fill="none" stroke="$A" stroke-width="3" opacity=".9"/>';
+GIFT_DRAW.parrot = '<path d="M48 33 Q68 28 68 52 Q66 73 48 76 Q31 73 32 53 Q32 36 48 33Z" fill="$P" stroke="#15553e" stroke-width="3"/><path d="M41 54 Q55 40 64 52 Q59 68 43 68Z" fill="$S" stroke="#15553e" stroke-width="2.5"/><path d="M45 34 Q39 22 42 16 Q47 25 50 33" fill="#e94545" stroke="#8f2020" stroke-width="2"/><path d="M48 38 Q64 27 75 37 Q68 48 57 48Z" fill="$A" stroke="#a84419" stroke-width="3"/><circle cx="57" cy="39" r="2.5" fill="#16212b"/><path d="M42 71 L36 85 L48 77 L55 87 L57 75" fill="#f04c43" stroke="#8f2020" stroke-width="2.5"/><path d="M31 50 Q20 42 22 35" fill="none" stroke="$S" stroke-width="4" stroke-linecap="round"/>';
+GIFT_DRAW.horse = '<path d="M31 62 Q26 47 39 39 L39 27 Q42 16 54 22 L68 29 L65 47 Q76 55 70 66 L64 78 M39 62 L34 79 M51 65 L50 80" fill="$P" stroke="#5e3522" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M39 29 Q48 15 62 27 L69 39 L59 44 L48 37 L42 50" fill="$S" stroke="#5e3522" stroke-width="3" stroke-linejoin="round"/><path d="M53 23 L50 12 L61 22 M64 25 L70 15 L72 29" fill="$P" stroke="#5e3522" stroke-width="2.5"/><circle cx="61" cy="33" r="2" fill="#1f2937"/><path d="M28 61 Q18 57 17 46 Q27 49 31 54" fill="none" stroke="$S" stroke-width="4" stroke-linecap="round"/><path d="M36 46 Q43 53 57 50" fill="none" stroke="$A" stroke-width="3"/>';
+GIFT_DRAW.dragon = '<path d="M29 56 Q32 37 47 38 Q59 36 63 48 Q74 51 80 41 L78 58 Q67 68 59 63 Q47 82 31 70Z" fill="$P" stroke="#165c35" stroke-width="3"/><path d="M43 43 Q28 18 15 28 L29 51 Q18 59 15 71 Q35 70 48 59Z" fill="$S" stroke="#165c35" stroke-width="3"/><path d="M47 40 L43 27 L52 36 M59 43 L66 31 L67 48" fill="$A" stroke="#8b431c" stroke-width="2.5"/><circle cx="60" cy="49" r="2.5" fill="#182a20"/><path d="M69 52 L82 49 L72 60Z" fill="$A" stroke="#8b431c" stroke-width="2"/><path d="M32 55 L38 50 L42 57 L48 51 L52 59" fill="none" stroke="#baf5a5" stroke-width="3"/>';
+GIFT_DRAW.elephant = '<ellipse cx="48" cy="54" rx="23" ry="24" fill="$P" stroke="#4b5e75" stroke-width="3"/><path d="M30 42 Q21 29 19 49 Q19 62 32 67 M66 42 Q77 29 78 49 Q77 62 65 67" fill="$S" stroke="#4b5e75" stroke-width="3"/><path d="M59 53 Q74 55 66 70 Q62 76 66 81 Q51 81 55 68 L55 59Z" fill="$P" stroke="#4b5e75" stroke-width="3"/><path d="M45 61 Q39 53 38 61 Q40 68 47 67 M57 61 Q62 53 64 61 Q62 68 55 67" fill="$A" stroke="#6f6372" stroke-width="2"/><circle cx="42" cy="49" r="2.5" fill="#1f2937"/><circle cx="58" cy="49" r="2.5" fill="#1f2937"/><path d="M36 73 L34 82 M58 74 L60 82" stroke="$S" stroke-width="6" stroke-linecap="round"/><path d="M31 38 Q47 23 65 38" fill="none" stroke="#dbe6f1" stroke-width="3"/>';
+GIFT_DRAW.teddy = '<circle cx="32" cy="34" r="12" fill="$P" stroke="#6b3c1e" stroke-width="3"/><circle cx="64" cy="34" r="12" fill="$P" stroke="#6b3c1e" stroke-width="3"/><circle cx="32" cy="34" r="5" fill="$A"/><circle cx="64" cy="34" r="5" fill="$A"/><circle cx="48" cy="43" r="23" fill="$P" stroke="#6b3c1e" stroke-width="3"/><ellipse cx="48" cy="51" rx="13" ry="10" fill="$A"/><circle cx="40" cy="42" r="2.5" fill="#231a16"/><circle cx="56" cy="42" r="2.5" fill="#231a16"/><ellipse cx="48" cy="49" rx="4" ry="3" fill="#553324"/><path d="M42 56 Q48 61 54 56" fill="none" stroke="#704329" stroke-width="2"/><ellipse cx="48" cy="75" rx="19" ry="12" fill="$S" stroke="#6b3c1e" stroke-width="3"/><path d="M37 65 L28 75 M59 65 L68 75" stroke="$P" stroke-width="7" stroke-linecap="round"/><path d="M48 65 L42 60 L48 57 L54 60Z" fill="$A" stroke="#9f2859" stroke-width="1.5"/>';
+GIFT_DRAW.ring = '<ellipse cx="48" cy="60" rx="24" ry="16" fill="none" stroke="$P" stroke-width="10"/><ellipse cx="48" cy="60" rx="24" ry="16" fill="none" stroke="$A" stroke-width="3"/><path d="M38 46 L44 31 H52 L59 46 L48 56Z" fill="$S" stroke="#7d521b" stroke-width="3" stroke-linejoin="round"/><path d="M44 31 L48 24 L53 31 L50 39 H46Z" fill="$A" stroke="#345b78" stroke-width="2.5"/><path d="M46 28 L48 24 L50 28" fill="none" stroke="#fff" stroke-width="2"/>';
+GIFT_DRAW.car = '<path d="M18 57 L23 45 Q25 41 31 40 L42 27 H62 L73 42 Q80 44 81 52 L80 65 H17Z" fill="$P" stroke="#19486b" stroke-width="3" stroke-linejoin="round"/><path d="M38 32 L31 42 H47 V32Z M51 32 V42 H68 L61 32Z" fill="$A" stroke="#19486b" stroke-width="2"/><path d="M22 53 H76" stroke="$S" stroke-width="3"/><circle cx="31" cy="65" r="8" fill="#1f2937" stroke="#dbeafe" stroke-width="3"/><circle cx="66" cy="65" r="8" fill="#1f2937" stroke="#dbeafe" stroke-width="3"/><circle cx="31" cy="65" r="3" fill="$A"/><circle cx="66" cy="65" r="3" fill="$A"/><path d="M75 49 L81 51 V57 H75Z" fill="#fff2a8" stroke="#8b5b1b" stroke-width="1.5"/><path d="M24 47 L20 51 V56 H26Z" fill="#ff6666"/>';
+var giftArtSerial = 0;
+function giftArt(key, extraClass) {
+  var k = typeof key === 'string' ? key : (key && key.k) || 'gift';
+  var p = GIFT_PALETTE[k] || GIFT_PALETTE.gift;
+  var id = 'giftArt' + (++giftArtSerial);
+  var defs = '<defs>' +
+    '<linearGradient id="' + id + 'p" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + p[0] + '"/><stop offset="1" stop-color="' + p[1] + '"/></linearGradient>' +
+    '<linearGradient id="' + id + 's" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="' + p[1] + '"/><stop offset="1" stop-color="' + p[0] + '"/></linearGradient>' +
+    '<linearGradient id="' + id + 'a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + p[2] + '"/><stop offset="1" stop-color="#ffffff" stop-opacity=".65"/></linearGradient>' +
+    '<radialGradient id="' + id + 'bg"><stop stop-color="' + p[0] + '" stop-opacity=".34"/><stop offset="1" stop-color="' + p[0] + '" stop-opacity="0"/></radialGradient>' +
+    '<filter id="' + id + 'sh" x="-35%" y="-35%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#000" flood-opacity=".45"/></filter>' +
+    '</defs>';
+  var body = GIFT_DRAW[k] || GIFT_DRAW.gift;
+  body = body.replace(/\$P/g, 'url(#' + id + 'p)').replace(/\$S/g, 'url(#' + id + 's)').replace(/\$A/g, 'url(#' + id + 'a)');
+  return '<svg class="gift-svg ' + (extraClass || '') + '" viewBox="0 0 96 96" role="img" aria-hidden="true" focusable="false">' + defs +
+    '<circle cx="48" cy="46" r="41" fill="url(#' + id + 'bg)"/><ellipse cx="48" cy="81" rx="27" ry="6" fill="#030712" opacity=".3"/>' +
+    '<g filter="url(#' + id + 'sh)">' + body + '</g>' +
+    '<path d="M18 30 L20 24 M17 27 L23 27 M76 69 L78 63 M75 66 L81 66" stroke="#fff8d4" stroke-width="2" stroke-linecap="round" opacity=".8"/>' +
+    '</svg>';
+}
+
+/* Individual short synth motifs, one profile per item. Generated locally with Web Audio, never uploaded. */
+var GIFT_SOUND = {
+  rose:{wave:'sine',notes:[880,1175,1568],gap:.075,dur:.25,vol:.055},heart:{wave:'sine',notes:[523,659,784,659],gap:.09,dur:.28,vol:.06},fire:{wave:'sawtooth',notes:[196,247,370],gap:.07,dur:.26,vol:.035,noise:.12},
+  note:{wave:'triangle',notes:[784,988,1175,1568],gap:.07,dur:.22,vol:.05},gift:{wave:'sine',notes:[523,784,1047],gap:.08,dur:.25,vol:.055},balloon:{wave:'triangle',notes:[392,523,784],gap:.1,dur:.32,vol:.05},
+  coffee:{wave:'triangle',notes:[262,330,392],gap:.11,dur:.3,vol:.05,noise:.04},cake:{wave:'triangle',notes:[659,784,988,1318],gap:.065,dur:.22,vol:.05},crown:{wave:'square',notes:[523,659,784,1047],gap:.07,dur:.27,vol:.028},
+  diamond:{wave:'sine',notes:[1318,1760,2093],gap:.08,dur:.31,vol:.05},rocket:{wave:'sawtooth',notes:[110,220,440,880],gap:.055,dur:.3,vol:.04},trophy:{wave:'sawtooth',notes:[392,523,659,784],gap:.09,dur:.32,vol:.03},
+  cat:{wave:'sine',notes:[660,880,740],gap:.09,dur:.22,vol:.05},lion:{wave:'sawtooth',notes:[110,146,98],gap:.12,dur:.36,vol:.03,noise:.1},monkey:{wave:'square',notes:[392,784,523,988],gap:.06,dur:.2,vol:.022},dog:{wave:'sawtooth',notes:[196,165,220],gap:.1,dur:.2,vol:.025,noise:.06},
+  bunny:{wave:'sine',notes:[440,659,880],gap:.095,dur:.2,vol:.045},owl:{wave:'triangle',notes:[220,196,220,165],gap:.13,dur:.28,vol:.05},fox:{wave:'triangle',notes:[740,988,831],gap:.075,dur:.22,vol:.04},dolphin:{wave:'sine',notes:[784,1175,1568,1318],gap:.065,dur:.18,vol:.035},
+  parrot:{wave:'square',notes:[988,784,1244,1047],gap:.065,dur:.19,vol:.022},horse:{wave:'triangle',notes:[147,147,440,587],gap:.085,dur:.2,vol:.035,noise:.09},dragon:{wave:'sawtooth',notes:[82,110,164,123],gap:.13,dur:.36,vol:.03,noise:.11},elephant:{wave:'triangle',notes:[110,175,233,147],gap:.11,dur:.31,vol:.035},
+  teddy:{wave:'triangle',notes:[262,330,392,523],gap:.1,dur:.3,vol:.045},ring:{wave:'sine',notes:[1175,1568,2093,1760],gap:.075,dur:.34,vol:.045},car:{wave:'sawtooth',notes:[110,147,220,330],gap:.07,dur:.27,vol:.022,noise:.06}
+};
+var giftAudioContext = null, giftSoundPlayCount = 0;
+function unlockGiftAudio() {
+  if (!giftAudioContext) {
+    var AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    try { giftAudioContext = new AudioCtx(); } catch (e) { return null; }
+  }
+  if (giftAudioContext.state === 'suspended') giftAudioContext.resume().catch(function () {});
+  return giftAudioContext;
+}
+function playGiftSound(k) {
+  var profile = GIFT_SOUND[k];
+  var ctx = unlockGiftAudio();
+  if (!profile || !ctx) return;
+  giftSoundPlayCount++;
+  var start = ctx.currentTime + .015;
+  profile.notes.forEach(function (freq, i) {
+    var t = start + i * profile.gap, osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+    osc.type = profile.wave;
+    osc.frequency.setValueAtTime(freq, t);
+    if (i === profile.notes.length - 1 && profile.wave === 'sawtooth') osc.frequency.exponentialRampToValueAtTime(Math.max(55, freq * .72), t + profile.dur);
+    filter.type = 'lowpass'; filter.frequency.setValueAtTime(profile.wave === 'sawtooth' ? 1800 : 4200, t);
+    gain.gain.setValueAtTime(.0001, t); gain.gain.exponentialRampToValueAtTime(profile.vol, t + .012);
+    gain.gain.exponentialRampToValueAtTime(.0001, t + profile.dur);
+    osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + profile.dur + .025);
+  });
+  if (profile.noise) {
+    var len = Math.floor(ctx.sampleRate * .16), buffer = ctx.createBuffer(1, len, ctx.sampleRate), data = buffer.getChannelData(0);
+    for (var j = 0; j < len; j++) data[j] = (Math.random() * 2 - 1) * (1 - j / len);
+    var source = ctx.createBufferSource(), ng = ctx.createGain(), nf = ctx.createBiquadFilter();
+    source.buffer = buffer; nf.type = 'lowpass'; nf.frequency.value = 2100; ng.gain.setValueAtTime(profile.noise, start);
+    ng.gain.exponentialRampToValueAtTime(.0001, start + .16); source.connect(nf); nf.connect(ng); ng.connect(ctx.destination); source.start(start);
+  }
+}
+
+var giftFilter = 'all';
+function giftCatalogueSoundIcon() {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 9a5 5 0 0 1 0 6M17.5 6.5a9 9 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+}
+function renderGiftCatalogue() {
+  var tabBox = $('#giftTabs'), box = $('#giftBtns');
+  if (!box) return;
+  var tabs = [
+    { k: 'all', n: 'الكل', c: GIFTS.length },
+    { k: 'classic', n: 'هدايا', c: GIFTS.filter(function (g) { return g.cat === 'classic'; }).length },
+    { k: 'animal', n: 'حيوانات', c: GIFTS.filter(function (g) { return g.cat === 'animal'; }).length }
+  ];
+  if (tabBox) {
+    tabBox.innerHTML = '';
+    tabs.forEach(function (item) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'giftTab' + (giftFilter === item.k ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', giftFilter === item.k ? 'true' : 'false');
+      b.textContent = item.n + ' · ' + item.c;
+      b.addEventListener('click', function () { giftFilter = item.k; renderGiftCatalogue(); });
+      tabBox.appendChild(b);
+    });
+  }
+  box.innerHTML = '';
+  var visible = GIFTS.filter(function (g) { return giftFilter === 'all' || g.cat === giftFilter; });
+  visible.forEach(function (g) {
+    var card = document.createElement('div');
+    card.className = 'gift-card';
+    var send = document.createElement('button');
+    send.type = 'button';
+    send.className = 'gift gift-send' + (g.c >= 12 ? ' big' : '');
+    send.setAttribute('aria-label', 'ابعت ' + g.name + ' — ' + g.c + ' كوينز');
+    send.innerHTML = '<span class="gift-art-wrap">' + giftArt(g.k, 'catalogue-art') + '</span>' +
+      '<span class="gift-name">' + esc(g.name) + '</span><span class="c">' + g.c + '</span>';
+    send.addEventListener('click', function () { sendGift(g); });
+    var preview = document.createElement('button');
+    preview.type = 'button';
+    preview.className = 'gift-preview';
+    preview.setAttribute('aria-label', 'استمع لصوت ' + g.name + ' بدون إرسال');
+    preview.title = 'استمع لصوت ' + g.name + ' بدون إرسال';
+    preview.innerHTML = giftCatalogueSoundIcon();
+    preview.addEventListener('click', function (ev) { ev.stopPropagation(); playGiftSound(g.k); });
+    card.appendChild(send);
+    card.appendChild(preview);
+    box.appendChild(card);
+  });
+}
+if (document.addEventListener) document.addEventListener('pointerdown', function () { unlockGiftAudio(); }, { once: true, passive: true });
+
+var ROULETTE_ORDER = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+var ROULETTE_RED = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+function rouletteColor(n) { return n === 0 ? 'green' : (ROULETTE_RED.has(Number(n)) ? 'red' : 'black'); }
+function rouletteColorArabic(n) { var c = rouletteColor(n); return c === 'green' ? 'أخضر' : (c === 'red' ? 'أحمر' : 'أسود'); }
+function rouletteWheelSvg() {
+  var n = ROULETTE_ORDER.length, step = 360 / n, parts = [];
+  function pt(r, deg) { var a = deg * Math.PI / 180; return { x: 200 + r * Math.cos(a), y: 200 + r * Math.sin(a) }; }
+  for (var i = 0; i < n; i++) {
+    var number = ROULETTE_ORDER[i], center = -90 + i * step, a0 = center - step / 2, a1 = center + step / 2;
+    var o0 = pt(181, a0), o1 = pt(181, a1), i1 = pt(111, a1), i0 = pt(111, a0);
+    var fill = number === 0 ? '#087247' : (ROULETTE_RED.has(number) ? '#b51e2b' : '#171b20');
+    var d = 'M' + o0.x.toFixed(2) + ' ' + o0.y.toFixed(2) + ' A181 181 0 0 1 ' + o1.x.toFixed(2) + ' ' + o1.y.toFixed(2) +
+      ' L' + i1.x.toFixed(2) + ' ' + i1.y.toFixed(2) + ' A111 111 0 0 0 ' + i0.x.toFixed(2) + ' ' + i0.y.toFixed(2) + ' Z';
+    parts.push('<path d="' + d + '" fill="' + fill + '" stroke="#e5bd69" stroke-width="1.4"/>');
+    var t = pt(144, center);
+    parts.push('<text x="' + t.x.toFixed(2) + '" y="' + t.y.toFixed(2) + '" transform="rotate(' + (center + 90).toFixed(2) + ' ' + t.x.toFixed(2) + ' ' + t.y.toFixed(2) + ')" text-anchor="middle" dominant-baseline="central" fill="#fff8e8" font-family="Arial,sans-serif" font-size="14" font-weight="800">' + number + '</text>');
+  }
+  var studs = [];
+  for (var j = 0; j < n; j++) {
+    var s = pt(188, -90 + j * step);
+    studs.push('<circle cx="' + s.x.toFixed(2) + '" cy="' + s.y.toFixed(2) + '" r="2" fill="#ffedb1" stroke="#80561c" stroke-width=".8"/>');
+  }
+  return '<svg class="rouletteWheelSvg" viewBox="0 0 400 400" role="img" aria-label="عجلة أوروبية من 37 خانة، من صفر إلى 36">' +
+    '<defs><radialGradient id="rouletteHub"><stop stop-color="#f7df9a"/><stop offset=".5" stop-color="#b88632"/><stop offset="1" stop-color="#39240c"/></radialGradient><radialGradient id="rouletteInner"><stop stop-color="#29313a"/><stop offset="1" stop-color="#080b0f"/></radialGradient><linearGradient id="rouletteRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b6"/><stop offset=".25" stop-color="#a87527"/><stop offset=".55" stop-color="#f4d17e"/><stop offset=".78" stop-color="#5c3c13"/><stop offset="1" stop-color="#eec66c"/></linearGradient></defs>' +
+    '<circle cx="200" cy="200" r="197" fill="url(#rouletteRim)" stroke="#4b310f" stroke-width="4"/>' +
+    '<circle cx="200" cy="200" r="188" fill="#171b20" stroke="#f5d785" stroke-width="3"/>' + parts.join('') + studs.join('') +
+    '<circle cx="200" cy="200" r="109" fill="url(#rouletteInner)" stroke="#d7ad59" stroke-width="5"/>' +
+    '<circle cx="200" cy="200" r="96" fill="none" stroke="#fff0b2" stroke-width="1.5" opacity=".55"/>' +
+    '<circle cx="200" cy="200" r="55" fill="url(#rouletteHub)" stroke="#38260e" stroke-width="4"/>' +
+    '<circle cx="200" cy="200" r="43" fill="none" stroke="#fff1bd" stroke-width="2" opacity=".72"/>' +
+    '<path d="M200 169 L207 191 L231 192 L212 206 L219 230 L200 216 L181 230 L188 206 L169 192 L193 191Z" fill="#f8e5a8" stroke="#77521d" stroke-width="2"/>' +
+    '<circle cx="200" cy="200" r="8" fill="#6b4617" stroke="#f5d785" stroke-width="2"/></svg>';
+}
+
   var DAILY_COINS = 2000000;
   var COINS_VER = 6;
 
@@ -1195,20 +1445,11 @@
     var el = $('#coinBal');
     if (el) el.textContent = coins().balance.toLocaleString('en-US');
   }
-  function renderGiftButtons() {
-    var box = $('#giftBtns');
-    box.innerHTML = '';
-    GIFTS.forEach(function (g) {
-      var b = document.createElement('button');
-      b.className = 'gift';
-      b.innerHTML = '<span class="e">' + g.e + '</span><span class="c">' + g.c + '</span>';
-      b.addEventListener('click', function () { sendGift(g); });
-      box.appendChild(b);
-    });
-  }
+  function renderGiftButtons() { renderGiftCatalogue(); }
 
   function sendGift(g) {
     if (!currentRoom) return;
+    unlockGiftAudio();
     var target = selectedTarget;
     if (!target) {
       var hostId = hostIdOfRoom();
@@ -1230,7 +1471,7 @@
     db.ref('rooms/' + rid + '/gifts/' + target + '/' + g.k)
       .transaction(function (v) { return (v || 0) + 1; })
       .then(function () {
-        toast('بعتت ' + g.e + ' لـ ' + toName);
+        toast('بعتت ' + (g.name || 'هدية') + ' لـ ' + toName);
         return db.ref('rooms/' + rid + '/giftFeed').push({
           from: clientId, fromName: myName || 'ضيف',
           to: target, toName: toName, g: g.k, c: g.c, ts: serverNow()
@@ -1700,11 +1941,9 @@
     var keys = Object.keys(g);
     if (!keys.length) return;
     var pick = keys[Math.floor(Math.random() * keys.length)];
-    var emoji = '🎁';
-    GIFTS.forEach(function (x) { if (x.k === pick) emoji = x.e; });
     var span = document.createElement('div');
     span.className = 'float';
-    span.textContent = emoji;
+    span.innerHTML = giftArt(pick, 'gift-float-art');
     el.appendChild(span);
     setTimeout(function () { if (span.parentNode) span.parentNode.removeChild(span); }, 1200);
   }
@@ -2128,24 +2367,10 @@
   // ================= v5: 3D gifts =================
   var GIFTS_BY_KEY = {};
   GIFTS.forEach(function (g) { GIFTS_BY_KEY[g.k] = g; });
-  function giftByKey(k) { return GIFTS_BY_KEY[k] || { k: k, e: '🎁', c: 1 }; }
+  function giftByKey(k) { return GIFTS_BY_KEY[k] || { k: k, e: '🎁', name: 'هدية', c: 1, cat: 'classic' }; }
 
-  // the gift buttons are little 3D objects: a plinth shadow, a lifted face and a shine sweep
-  renderGiftButtons = function () {
-    var box = $('#giftBtns');
-    if (!box) return;
-    box.innerHTML = '';
-    GIFTS.forEach(function (g) {
-      var b = document.createElement('button');
-      b.className = 'gift' + (g.c >= 5 ? ' big' : '') + ' t' + (g.t || giftTier(g.c));
-      b.setAttribute('aria-label', 'ابعت ' + g.e + ' — ' + g.c + ' كوينز');
-      b.innerHTML =
-        '<span class="plinth"></span><span class="shine"></span>' +
-        '<span class="g3d"><span class="e">' + g.e + '</span><span class="c">' + g.c + '</span></span>';
-      b.addEventListener('click', function () { sendGift(g); });
-      box.appendChild(b);
-    });
-  };
+  // Full custom-art gift shop. The small speaker button previews without spending coins.
+  renderGiftButtons = function () { renderGiftCatalogue(); };
 
   // gifts arrive as events (who sent what to whom), so every phone in the room sees the same landing
   function wireGiftFeed(id) {
@@ -2211,7 +2436,7 @@
 
     var obj = document.createElement('div');
     obj.className = 'obj' + (big ? ' big' : '');
-    obj.textContent = def.e;
+    obj.innerHTML = giftArt(def.k, 'gift-land-art');
     obj.style.setProperty('--dur', big ? '1.75s' : '1.4s');
     fx.appendChild(obj);
 
@@ -2246,8 +2471,8 @@
     var b = $('#giftBanner');
     if (!b) return;
     b.innerHTML =
-      '<span class="be">' + def.e + '</span>' +
-      '<span><b>' + esc(ev.fromName || 'حد') + '</b> بعت ' + def.e + ' لـ <b>' +
+      '<span class="be">' + giftArt(def.k, 'gift-banner-art') + '</span>' +
+      '<span><b>' + esc(ev.fromName || 'حد') + '</b> بعت ' + esc(def.name || 'هدية') + ' لـ <b>' +
       esc(ev.toName || 'حد') + '</b></span>';
     b.classList.remove('hidden', 'out');
     // restart the entrance animation
@@ -2284,7 +2509,7 @@
     quiz: { e: '🧠', t: 'سؤال وجواب', d: 'السؤال بيظهر للكل، وكل واحد يختار. الإجابة الصح بتاخد نقطتين.' },
     rps:  { e: '✌️', t: 'حجرة ورقة مقص', d: 'كل واحد يختار في السر، وبعدها نكشف. كل واحد تغلبه بتاخد عليه نقطة.' },
     ludo: { e: '🎲', t: 'لودو 3D', d: 'أربع قطع لكل واحد، والزهرة بتحكم. أول واحد يوصّل الأربعة البيت يكسب.' },
-    roulette: { e: '🎡', t: 'روليت الغرفة', d: 'عجلة تختار اسمًا من الموجودين — من غير رهان ولا كوينز، للونس بس.' }  };
+    roulette: { e: '🎡', t: 'روليت الغرفة', d: 'عجلة أرقام كاملة من 0 لـ 36 — مجانية من غير رهان أو جوائز.' }  };
   var RPS = [
     { k: 'rock', e: '✊', t: 'حجرة' },
     { k: 'paper', e: '✋', t: 'ورقة' },
@@ -2356,13 +2581,9 @@
       phaseStart: now, phaseEnd: now + 4000
     };
     if (kind === 'roulette') {
-      var playerIds = Object.keys(members).sort(function (a, b) { return (members[a].seat || 0) - (members[b].seat || 0); });
-      var playerNames = {};
-      playerIds.forEach(function (id) { playerNames[id] = (members[id] && members[id].name) || 'ضيف'; });
-      base.players = playerIds;
-      base.playerNames = playerNames;
       base.phase = 'ready';
       base.phaseEnd = 0;
+      base.pocketCount = ROULETTE_ORDER.length;
     } else if (kind === 'race') {
       base.phase = 'wait';
       base.phaseEnd = now + 3000 + Math.floor(Math.random() * 2500);
@@ -2381,16 +2602,16 @@
 
   function spinRoulette() {
     if (!currentRoom || !game || game.kind !== 'roulette') return;
+    var index = Math.floor(Math.random() * ROULETTE_ORDER.length);
+    var number = ROULETTE_ORDER[index];
     db.ref('rooms/' + currentRoom + '/game').transaction(function (cur) {
       if (!cur || cur.kind !== 'roulette' || cur.phase !== 'ready') return;
-      var ids = cur.players || [];
-      if (!ids.length) return;
-      var ix = Math.floor(Math.random() * ids.length);
       cur.phase = 'spinning';
-      cur.winnerId = ids[ix];
+      cur.winnerNumber = number;
+      cur.winnerIndex = index;
       cur.startedAt = serverNow();
-      cur.spinDuration = 6200;
-      cur.spinDeg = 360 * 6 - (ix + 0.5) * 360 / ids.length;
+      cur.spinDuration = 7200;
+      cur.spinDeg = 360 * 7 - index * (360 / ROULETTE_ORDER.length);
       return cur;
     }).catch(function (e) { toast('العجلة مشتغلتش: ' + (e && e.message ? e.message : 'حاول تاني')); });
   }
@@ -2530,7 +2751,7 @@
     var a = game.answers || {};
     var mine = a[clientId] ? '1' : '0';
     return [game.kind, game.phase, game.round, game.qi, Object.keys(a).length, mine,
-      game.phaseEnd, game.goAt, game.startedAt, game.winnerId, game.spinDeg, (game.scores && Object.keys(game.scores).length)].join('|');
+      game.phaseEnd, game.goAt, game.startedAt, game.winnerId, game.winnerNumber, game.spinDeg, (game.scores && Object.keys(game.scores).length)].join('|');
   }
 
   function chipsHtml() {
@@ -2672,35 +2893,34 @@
   }
 
   function rouletteStage() {
-    var g = game, ids = g.players || Object.keys(members), palette = ['#b91c1c','#14532d','#1e3a8a','#92400e','#5b21b6','#0f766e','#9d174d','#334155'];
-    if (!ids.length) ids = Object.keys(members);
-    var n = Math.max(1, ids.length), step = 360 / n, slices = [];
-    for (var i = 0; i < n; i++) slices.push(palette[i % palette.length] + ' ' + (i * step) + 'deg ' + ((i + 1) * step) + 'deg');
+    var g = game;
     var spinning = g.phase === 'spinning';
-    var duration = Math.max(1000, Number(g.spinDuration) || 6200);
+    var duration = Math.max(1000, Number(g.spinDuration) || 7200);
     var elapsed = spinning ? Math.max(0, serverNow() - (Number(g.startedAt) || serverNow())) : 0;
     var finished = spinning && elapsed >= duration;
     var animate = spinning && !finished;
     var delay = animate ? -elapsed : 0;
     var deg = spinning ? (Number(g.spinDeg) || 0) : 0;
-    var winnerName = g.winnerId ? ((members[g.winnerId] && members[g.winnerId].name) || (g.playerNames && g.playerNames[g.winnerId]) || 'ضيف') : '';
-    var names = ids.map(function (id) {
-      var nm = (members[id] && members[id].name) || (g.playerNames && g.playerNames[id]) || 'ضيف';
-      return '<span>' + esc(nm) + '</span>';
-    }).join('');
-    var prompt = !spinning ? 'لفّوا العجلة وشوفوا مين هتختار من الموجودين' :
-      (finished ? '🎉 العجلة اختارت: ' + esc(winnerName) : 'العجلة بتلف…');
-    return '<div class="gpanel"><div class="gq">🎡 روليت الغرفة</div>' +
-      '<div class="gsub">اختيار عشوائي للونس بس — اللعبة مجانية، مفيش رهان ولا كوينز بتتكسب.</div>' +
-      '<div class="roulettebox"><div class="rouletteFrame"><div class="roulettePointer"></div>' +
-      '<div id="rouletteWheel" class="rouletteWheel' + (animate ? ' spinning' : '') + '" style="background:conic-gradient(' + slices.join(',') + ');--roulette-deg:' + deg + 'deg;--roulette-delay:' + delay + 'ms;--roulette-duration:' + duration + 'ms">' +
-      '<div class="rouletteCenter">🎡</div></div></div>' +
-      '<div id="rouletteResult" class="rouletteResult' + (animate ? ' hidden' : '') + '">' + prompt + '</div>' +
-      '<div class="rouletteNames">' + names + '</div>' +
+    var winnerNumber = (g.winnerNumber !== undefined && g.winnerNumber !== null && Number.isInteger(Number(g.winnerNumber)) && Number(g.winnerNumber) >= 0 && Number(g.winnerNumber) <= 36) ? Number(g.winnerNumber) : null;
+    var prompt = !spinning ? 'لفّ العجلة وشوف الرقم اللي هيقف تحت المؤشر' :
+      (finished ? rouletteResultHtml(winnerNumber) : 'العجلة بتلف…');
+    return '<div class="gpanel"><div class="gq">🎡 روليت أرقام حقيقية</div>' +
+      '<div class="gsub">عجلة أوروبية كاملة: 37 خانة مرقّمة، أحمر وأسود وصفر أخضر.</div>' +
+      '<div class="roulettebox"><div class="rouletteFrame' + (animate ? ' spinning' : '') + '" style="--roulette-deg:' + deg + 'deg;--roulette-delay:' + delay + 'ms;--roulette-duration:' + duration + 'ms">' +
+      '<div class="roulettePointer" aria-hidden="true"></div>' +
+      '<div id="rouletteWheel" class="rouletteWheel' + (animate ? ' spinning' : '') + '" style="--roulette-deg:' + deg + 'deg;--roulette-delay:' + delay + 'ms;--roulette-duration:' + duration + 'ms">' + rouletteWheelSvg() + '</div></div>' +
+      '<div id="rouletteResult" class="rouletteResult' + (animate ? ' hidden' : '') + '" aria-live="polite">' + prompt + '</div>' +
+      '<div class="rouletteSubline">اللفة عشوائية ومجانية — مفيش رهان ولا كوينز بتتكسب.</div>' +
       '<button class="gan rouletteSpinBtn" id="rouletteSpin"' + (animate ? ' disabled' : '') + '>' +
       (animate ? 'العجلة بتلف…' : (spinning ? '🎡 لفة تانية' : '🎡 لف العجلة')) + '</button></div>' +
-      '<div class="gfoot">من غير فلوس أو رهانات أو جوائز كوينز. النتيجة للمرح بس.</div>' +
+      '<div class="gfoot">النتيجة للونس بس. من غير فلوس أو رهانات أو جوائز كوينز.</div>' +
       '<button class="gan" id="gEnd" style="width:100%;margin-top:8px">اقفل</button></div>';
+  }
+
+  function rouletteResultHtml(number) {
+    if (number === null || number === undefined || !Number.isInteger(Number(number)) || Number(number) < 0 || Number(number) > 36) return 'استنى اللفة الجاية';
+    var n = Number(number), color = rouletteColor(n);
+    return '🎉 النتيجة: <b>' + n + '</b> <span class="rouletteColorTag ' + color + '">' + rouletteColorArabic(n) + '</span>';
   }
 
   function buildStage() {
@@ -2767,9 +2987,7 @@
         var result = $('#rouletteResult'), btn = $('#rouletteSpin');
         if (result) {
           result.classList.remove('hidden');
-          var winnerName = game && game.winnerId && members[game.winnerId] && members[game.winnerId].name;
-          if (!winnerName && game && game.playerNames) winnerName = game.playerNames[game.winnerId];
-          result.textContent = '🎉 العجلة اختارت: ' + (winnerName || 'ضيف');
+          result.innerHTML = rouletteResultHtml(game && game.winnerNumber);
         }
         if (btn) { btn.disabled = false; btn.textContent = '🎡 لفة تانية'; }
         maybeConfetti('roulette-' + game.startedAt);
@@ -3446,6 +3664,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
     if (!ev || !box) { gsBusy = false; return; }
     gsBusy = true;
     var def = giftByKey(ev.g);
+    playGiftSound(ev.g);
     var tier = def.t || giftTier(def.c || 1);
     var dur = [4000, 5000, 6000, 7000][tier - 1];
     var animal = !!def.a;
@@ -3468,11 +3687,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
       '<div class="gsin">' +
         '<div class="gsl">' + gsAvaHtml(ev.from, fromName) + '<b>' + esc(fromName) + '</b></div>' +
         '<div class="gsmid"><div class="gsglow"></div>' + rings + pts +
-          '<div class="gsobj">' + def.e + '</div></div>' +
+          '<div class="gsobj">' + giftArt(def.k, 'gift-show-art') + '</div></div>' +
         '<div class="gsr">' + gsAvaHtml(ev.to, toName) + '<b>' + esc(toName) + '</b></div>' +
       '</div>' +
-      (animal ? '<div class="gsrun"><span class="gsrunner"><span class="gsanimal m-' + (def.m || 'cat') + '">' + def.e + '</span></span></div>' : '') +
-      '<div class="gscap">' + esc(fromName) + ' بعت ' + def.e + ' لـ ' + esc(toName) + '</div>' +
+      (animal ? '<div class="gsrun"><span class="gsrunner"><span class="gsanimal m-' + (def.m || 'cat') + '">' + giftArt(def.k, 'gift-animal-art') + '</span></span></div>' : '') +
+      '<div class="gscap">' + esc(fromName) + ' بعت ' + esc(def.name || 'هدية') + ' لـ ' + esc(toName) + '</div>' +
       '<div class="gsprice">' + (def.c || 1) + ' كوينز — هدايا مجانية</div>';
     box.classList.remove('hidden', 'out');
 
@@ -3506,7 +3725,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
       hostControls: document.querySelectorAll('#seats .hosttools,#listenerPanel .hosttools').length,
       music: { localFile: !!musicObjectUrl, localTrack: !!musicTrack, state: musicState, bar: !!(document.querySelector('#musicBar') && !document.querySelector('#musicBar').classList.contains('hidden')),
         seekDisabled: !!(document.querySelector('#musicSeek') && document.querySelector('#musicSeek').disabled), senderCount: Object.keys(peers).filter(function (id) { return !!peers[id].musicSender; }).length },
-      coins: coins().balance, log: logbuf.slice(-12), peers: {},
+      coins: coins().balance, giftItems: GIFTS.length, giftSoundProfiles: Object.keys(GIFT_SOUND).length, giftSoundPlays: giftSoundPlayCount, giftAudioState: giftAudioContext ? giftAudioContext.state : 'idle', log: logbuf.slice(-12), peers: {},
       profile: { name: myName, av: myAvatar ? (myAvatar.indexOf('data:image') === 0 ? 'photo:' + myAvatar.length : myAvatar) : '' },
       cover: pendingCover ? (pendingCover.indexOf('data:image') === 0 ? 'photo:' + pendingCover.length : pendingCover) : '',
       memberAv: Object.keys(members).map(function (k) {
