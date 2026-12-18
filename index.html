@@ -2765,7 +2765,12 @@
       if (elapsed >= (game.spinDuration || 6200)) maybeConfetti('roulette-' + game.startedAt);
       else wheel.addEventListener('animationend', function () {
         var result = $('#rouletteResult'), btn = $('#rouletteSpin');
-        if (result) result.classList.remove('hidden');
+        if (result) {
+          result.classList.remove('hidden');
+          var winnerName = game && game.winnerId && members[game.winnerId] && members[game.winnerId].name;
+          if (!winnerName && game && game.playerNames) winnerName = game.playerNames[game.winnerId];
+          result.textContent = '🎉 العجلة اختارت: ' + (winnerName || 'ضيف');
+        }
         if (btn) { btn.disabled = false; btn.textContent = '🎡 لفة تانية'; }
         maybeConfetti('roulette-' + game.startedAt);
       }, { once: true });
