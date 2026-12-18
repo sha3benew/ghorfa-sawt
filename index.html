@@ -1822,7 +1822,7 @@
     var sc = (game && game.scores) || {};
     var ids = Object.keys(members).sort(function (a, b) { return (sc[b] || 0) - (sc[a] || 0); });
     if (!ids.length) return '';
-    return '<div class="scores">' + ids.map(function (id, i) {
+    return '<div class="gsub" style="margin:11px 0 4px">النقط</div><div class="scores">' + ids.map(function (id, i) {
       var top = i === 0 && (sc[id] || 0) > 0;
       return '<div class="srow' + (top ? ' first' : '') + '">' +
         '<span class="med">' + (top ? '🏆' : '•') + '</span>' +
