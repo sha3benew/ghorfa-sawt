@@ -115,7 +115,7 @@
     opener.type = 'button';
     opener.className = 'ctl gift-open';
     opener.setAttribute('aria-label', 'افتح الهدايا، رصيدك 0 كوينز');
-    opener.innerHTML = '🎁<small>الهدايا</small><span class="gift-open-balance"><b id="giftQuickBal">0</b> 🪙</span>';
+    opener.innerHTML = (global.GhorfaRoomIcon ? global.GhorfaRoomIcon('gift') : '🎁') + '<small>الهدايا</small><span class="gift-open-balance"><b id="giftQuickBal">0</b> 🪙</span>';
     var game = doc.getElementById('gameBtn');
     controls.insertBefore(opener, game || null);
 
