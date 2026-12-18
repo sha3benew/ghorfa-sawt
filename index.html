@@ -441,6 +441,30 @@
   .gshow.t4 .gscap{font-size:16px}
   @keyframes gsCap{0%{opacity:0;transform:translateY(10px)}18%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}
   .gsprice{font-size:11.5px;color:#93a3b5;animation:gsCap var(--dur,1200ms) ease forwards}
+  /* Animal gifts cross the screen with a long, soft trail. The overlay never captures taps. */
+  .gshow.animal .gsin{position:absolute;top:27%;left:0;right:0;z-index:2;justify-content:space-between;padding:0 8px}
+  .gshow.animal .gsmid{visibility:hidden}
+  .gsrun{position:absolute;left:0;right:0;top:48%;height:145px;z-index:1;pointer-events:none;overflow:visible}
+  .gsanimal{position:absolute;left:0;top:50%;font-size:76px;line-height:1;will-change:transform;
+    filter:drop-shadow(0 9px 8px #000c) drop-shadow(0 0 22px #fbbf24cc);
+    animation:gsAnimalRun var(--dur,4000ms) cubic-bezier(.25,.55,.35,1) forwards}
+  .gshow.t3 .gsanimal{font-size:88px;filter:drop-shadow(0 10px 10px #000d) drop-shadow(0 0 28px #fbbf24dd)}
+  .gshow.t4 .gsanimal{font-size:100px;filter:drop-shadow(0 12px 12px #000e) drop-shadow(0 0 38px #fde68a)}
+  .gsanimal::before{content:'';position:absolute;z-index:-1;right:68%;top:45%;width:clamp(100px,35vw,240px);height:20px;
+    border-radius:50%;background:linear-gradient(90deg,transparent,#fbbf2488,#fde68acc);
+    filter:blur(9px);transform:translateY(-50%);opacity:.72}
+  @keyframes gsAnimalRun{
+    0%{transform:translate3d(-24vw,-50%,0) scale(.65) rotate(-8deg);opacity:0}
+    9%{opacity:1}
+    22%{transform:translate3d(12vw,calc(-50% - 15px),0) scale(1.04) rotate(5deg);opacity:1}
+    38%{transform:translate3d(39vw,calc(-50% + 9px),0) scale(1) rotate(-4deg);opacity:1}
+    54%{transform:translate3d(65vw,calc(-50% - 12px),0) scale(1.06) rotate(4deg);opacity:1}
+    70%{transform:translate3d(91vw,calc(-50% + 7px),0) scale(1) rotate(-3deg);opacity:1}
+    91%{transform:translate3d(122vw,-50%,0) scale(.92) rotate(3deg);opacity:.9}
+    100%{transform:translate3d(130vw,-50%,0) scale(.85);opacity:0}}
+  .gshow.animal .gscap{position:absolute;top:70%;left:0;right:0;font-size:15px}
+  .gshow.animal .gsprice{position:absolute;top:78%;left:0;right:0}
+  @media(max-height:560px){.gshow.animal .gsin{top:14%}.gsrun{top:40%;height:120px}.gshow.animal .gscap{top:72%}.gshow.animal .gsprice{top:81%}}
 
   /* ================= v6: Ludo 3D ================= */
   #gStage{position:relative}
@@ -671,7 +695,7 @@
 (function () {
   'use strict';
 
-  var BUILD = 'v6';
+  var BUILD = 'v7';
   var ROOM_CAP = 8;
   var $ = function (s) { return document.querySelector(s); };
 
@@ -1050,7 +1074,13 @@
     { k: 'crown', e: '👑', c: 12, t: 3 },
     { k: 'diamond', e: '💎', c: 15, t: 3 },
     { k: 'rocket', e: '🚀', c: 20, t: 4 },
-    { k: 'trophy', e: '🏆', c: 25, t: 4 }
+    { k: 'trophy', e: '🏆', c: 25, t: 4 },
+    { k: 'cat', e: '🐱', c: 3, t: 1, a: 1 },
+    { k: 'dog', e: '🐶', c: 6, t: 2, a: 1 },
+    { k: 'bunny', e: '🐰', c: 8, t: 2, a: 1 },
+    { k: 'fox', e: '🦊', c: 12, t: 3, a: 1 },
+    { k: 'parrot', e: '🦜', c: 20, t: 4, a: 1 },
+    { k: 'dragon', e: '🐉', c: 25, t: 4, a: 1 }
   ];
   var DAILY_COINS = 2000000;
   var COINS_VER = 6;
@@ -2832,7 +2862,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
     ludoUpdate();
   }
 
-  // ================= v6: centre-screen gift show =================
+  /* ================= v7: animal gifts with long cross-screen shows ================= */
   function giftTier(c) { return c >= 20 ? 4 : (c >= 10 ? 3 : (c >= 5 ? 2 : 1)); }
 
   function gsAvaHtml(memberId, name) {
@@ -2855,7 +2885,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
     gsBusy = true;
     var def = giftByKey(ev.g);
     var tier = def.t || giftTier(def.c || 1);
-    var dur = [1050, 1350, 1750, 2250][tier - 1];
+    var dur = [4000, 5000, 6000, 7000][tier - 1];
+    var animal = !!def.a;
     var fromName = ev.fromName || 'حد', toName = ev.toName || 'حد';
     var colors = ['#fbbf24', '#fde68a', '#f472b6', '#38bdf8', '#a3e635', '#fb7185'];
     var n = [6, 10, 14, 20][tier - 1];
@@ -2869,7 +2900,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
         (0.1 + Math.random() * 0.25).toFixed(2) + 's"></i>';
     }
     var rings = tier >= 3 ? '<div class="gsring"></div><div class="gsring d2"></div>' : (tier === 2 ? '<div class="gsring"></div>' : '');
-    box.className = 'gshow t' + tier;
+    box.className = 'gshow t' + tier + (animal ? ' animal' : '');
     box.style.setProperty('--dur', dur + 'ms');
     box.innerHTML =
       '<div class="gsin">' +
@@ -2878,6 +2909,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = LudoCore;
           '<div class="gsobj">' + def.e + '</div></div>' +
         '<div class="gsr">' + gsAvaHtml(ev.to, toName) + '<b>' + esc(toName) + '</b></div>' +
       '</div>' +
+      (animal ? '<div class="gsrun"><span class="gsanimal">' + def.e + '</span></div>' : '') +
       '<div class="gscap">' + esc(fromName) + ' بعت ' + def.e + ' لـ ' + esc(toName) + '</div>' +
       '<div class="gsprice">' + (def.c || 1) + ' كوينز — هدايا مجانية</div>';
     box.classList.remove('hidden', 'out');
