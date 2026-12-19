@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 932" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x2="0" y2="1"><stop stop-color="#100d14"/><stop offset=".46" stop-color="#08090d"/><stop offset="1" stop-color="#08080b"/></linearGradient>
+  <radialGradient id="clockFace"><stop stop-color="#21191b"/><stop offset=".78" stop-color="#100e12"/><stop offset="1" stop-color="#08090c"/></radialGradient>
+  <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f4dfa1"/><stop offset=".35" stop-color="#a97737"/><stop offset=".62" stop-color="#f4d78c"/><stop offset="1" stop-color="#805326"/></linearGradient>
+  <radialGradient id="shade"><stop offset=".3" stop-color="#0000"/><stop offset="1" stop-color="#000b"/></radialGradient>
+  <pattern id="roses" width="180" height="196" patternUnits="userSpaceOnUse">
+    <rect width="180" height="196" fill="#0000"/>
+    <g transform="translate(44 50)" fill="#351726" stroke="#a36a77" stroke-opacity=".46" stroke-width="1.2">
+      <ellipse rx="12" ry="29" transform="rotate(0) translate(0 -12)"/><ellipse rx="12" ry="29" transform="rotate(45) translate(0 -12)"/><ellipse rx="12" ry="29" transform="rotate(90) translate(0 -12)"/><ellipse rx="12" ry="29" transform="rotate(135) translate(0 -12)"/>
+      <ellipse rx="9" ry="22" transform="rotate(22) translate(0 -6)"/><ellipse rx="9" ry="22" transform="rotate(67) translate(0 -6)"/><ellipse rx="9" ry="22" transform="rotate(112) translate(0 -6)"/><ellipse rx="9" ry="22" transform="rotate(157) translate(0 -6)"/>
+      <circle r="10" fill="#4b2131" stroke="#c09357" stroke-opacity=".34"/>
+    </g>
+    <g transform="translate(139 148) scale(.72)" fill="#291a26" stroke="#98717d" stroke-opacity=".42" stroke-width="1.3">
+      <ellipse rx="13" ry="31" transform="rotate(0) translate(0 -12)"/><ellipse rx="13" ry="31" transform="rotate(45) translate(0 -12)"/><ellipse rx="13" ry="31" transform="rotate(90) translate(0 -12)"/><ellipse rx="13" ry="31" transform="rotate(135) translate(0 -12)"/>
+      <ellipse rx="9" ry="23" transform="rotate(22) translate(0 -6)"/><ellipse rx="9" ry="23" transform="rotate(67) translate(0 -6)"/><ellipse rx="9" ry="23" transform="rotate(112) translate(0 -6)"/><ellipse rx="9" ry="23" transform="rotate(157) translate(0 -6)"/>
+      <circle r="10" fill="#39202c" stroke="#c09357" stroke-opacity=".3"/>
+    </g>
+    <path d="M4 112c26-18 31-37 41-56m-20 64c18 4 30 14 38 27m86-89c-17 13-22 28-25 43" fill="none" stroke="#977246" stroke-opacity=".25" stroke-width="1.4"/>
+    <circle cx="26" cy="136" r="2" fill="#d1af72" fill-opacity=".4"/><circle cx="165" cy="35" r="2" fill="#d1af72" fill-opacity=".4"/>
+  </pattern>
+</defs>
+<rect width="430" height="932" fill="url(#base)"/>
+<rect width="430" height="932" fill="url(#roses)" opacity="1"/>
+<path d="M0 160C70 124 111 112 153 102m277 59c-63-40-107-55-151-61M0 747c79-31 119-40 174-39m256 25c-67-29-114-36-173-39" fill="none" stroke="url(#gold)" stroke-opacity=".14" stroke-width="4"/>
+<g opacity=".75" transform="translate(215 477)">
+  <circle r="160" fill="#05060a" fill-opacity=".44" stroke="url(#gold)" stroke-opacity=".8" stroke-width="7"/>
+  <circle r="148" fill="none" stroke="#eed18b" stroke-opacity=".45" stroke-width="2"/>
+  <circle r="135" fill="url(#clockFace)" stroke="url(#gold)" stroke-width="4"/>
+  <circle r="121" fill="none" stroke="#ba9255" stroke-opacity=".48" stroke-width="1.5"/>
+  <g stroke="url(#gold)" stroke-linecap="round" opacity=".9">
+    <path d="M0-119v14" stroke-width="4"/><path d="M59.5-103.1l-7 12.1" stroke-width="3"/><path d="M103.1-59.5l-12.1 7" stroke-width="3"/><path d="M119 0h-14" stroke-width="4"/><path d="M103.1 59.5l-12.1-7" stroke-width="3"/><path d="M59.5 103.1l-7-12.1" stroke-width="3"/><path d="M0 119v-14" stroke-width="4"/><path d="M-59.5 103.1l7-12.1" stroke-width="3"/><path d="M-103.1 59.5l12.1-7" stroke-width="3"/><path d="M-119 0h14" stroke-width="4"/><path d="M-103.1-59.5l12.1 7" stroke-width="3"/><path d="M-59.5-103.1l7 12.1" stroke-width="3"/>
+  </g>
+  <text x="0" y="-82" text-anchor="middle" fill="#eed28e" font-size="18" font-family="serif">XII</text><text x="84" y="6" text-anchor="middle" fill="#eed28e" font-size="16" font-family="serif">III</text><text x="0" y="96" text-anchor="middle" fill="#eed28e" font-size="18" font-family="serif">VI</text><text x="-84" y="6" text-anchor="middle" fill="#eed28e" font-size="16" font-family="serif">IX</text>
+  <path d="M0 7L-4-55L0-72L4-55L2 7Z" fill="url(#gold)"/><path d="M-1 5L48 24L57 31L43 31L-4 10Z" fill="#f3db9b"/>
+  <circle r="8" fill="#f8e1a5" stroke="#7c5428" stroke-width="3"/>
+  <text x="0" y="48" text-anchor="middle" fill="#ddc07c" fill-opacity=".12" font-size="146" font-family="serif" font-weight="700">غ</text>
+</g>
+<rect width="430" height="932" fill="url(#shade)"/>
+</svg>
