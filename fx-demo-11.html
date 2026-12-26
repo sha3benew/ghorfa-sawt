@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دخوليات SEMSEM CHAT — معاينة fx-demo-10</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#07050d;color:#efe9ff;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 10px 34px}
+h1{font-size:16px;margin:4px 0 0;color:#d9c9ff;font-weight:700}
+.sub{font-size:11.5px;color:#8b7fa8;margin:0}
+
+.stage{position:relative;width:405px;height:720px;border-radius:26px;overflow:hidden;background:#12091f;
+  box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.07);isolation:isolate}
+.room-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.02) brightness(.9)}
+.room-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;z-index:8;pointer-events:none}
+.topbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:linear-gradient(180deg,rgba(18,6,32,.8),rgba(18,6,32,0))}
+.topbar .roomname{font-size:12px;font-weight:700;color:#ffe9a8}
+.topbar .roomid{font-size:10px;color:#b9a9dd;background:rgba(0,0,0,.35);border-radius:20px;padding:2px 8px}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px}
+.seat{display:flex;flex-direction:column;align-items:center;gap:3px}
+.seat .av{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7c5cff,#2a1450);border:1.5px solid rgba(255,215,120,.5);box-shadow:0 0 10px rgba(124,92,255,.45)}
+.seat.mic .av{border-color:#ffd76b;box-shadow:0 0 14px rgba(255,200,80,.7)}
+.seat span{font-size:8.5px;color:#e7dcff;opacity:.9}
+.bottombar{margin:0 10px 10px;border-radius:16px;padding:8px 10px;background:linear-gradient(180deg,rgba(30,12,50,.9),rgba(14,6,26,.95));display:flex;align-items:center;justify-content:space-between}
+.bottombar .msg{font-size:9.5px;color:#c9bbe8;opacity:.8}
+.bottombar .mic{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd76b,#a8700a);box-shadow:0 0 14px rgba(255,200,80,.6)}
+
+/* effect layer */
+.fx{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;overflow:hidden}
+.fx.on{opacity:1}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.backdrop{position:absolute;inset:0;opacity:0;
+  background:radial-gradient(70% 55% at 50% 46%,rgba(64,24,96,.92),rgba(18,8,30,.96) 60%,rgba(6,3,12,.98) 100%)}
+.fx.on .backdrop{animation:bd 6s ease-out forwards}
+@keyframes bd{0%{opacity:0}10%{opacity:.96}80%{opacity:.9}100%{opacity:0}}
+.glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(55% 42% at 50% 46%,rgba(255,196,90,.45),rgba(255,120,20,.12) 55%,rgba(0,0,0,0) 72%)}
+.fx.on .glow{animation:glowIn 6s ease-out forwards}
+@keyframes glowIn{0%{opacity:0}18%{opacity:.9}70%{opacity:.7}100%{opacity:0}}
+.name{position:absolute;left:0;right:0;bottom:15%;text-align:center;opacity:0;
+  font-size:34px;font-weight:900;line-height:1.1;white-space:nowrap;
+  background:linear-gradient(180deg,#fffdf3,#ffe9a6 30%,#ffc247 55%,#f39a12 72%,#ffe6a8 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(90,45,0,.8)) drop-shadow(0 0 16px rgba(255,190,70,.8))}
+.fx.on .name{animation:nameIn 6s ease-out forwards}
+@keyframes nameIn{0%{opacity:0;transform:translateY(14px) scale(.9)}
+  22%{opacity:0}32%{opacity:1;transform:translateY(0) scale(1.04)}40%{transform:scale(1)}
+  82%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.chip{position:absolute;left:50%;bottom:10.5%;transform:translateX(-50%);opacity:0;white-space:nowrap;
+  font-size:11.5px;font-weight:800;color:#2a1400;padding:4px 13px;border-radius:999px;
+  background:linear-gradient(180deg,#fff2c4,#f0b32a 55%,#b8800d);
+  box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 6px 16px rgba(0,0,0,.5)}
+.fx.on .chip{animation:chipIn 6s ease-out forwards}
+@keyframes chipIn{0%{opacity:0}22%{opacity:0}34%{opacity:1}82%{opacity:1}100%{opacity:0}}
+.flash{position:absolute;inset:0;background:#fff3d0;opacity:0;mix-blend-mode:screen}
+.fx.on .flash{animation:flash 6s ease-out forwards}
+@keyframes flash{0%{opacity:0}32%{opacity:0}36%{opacity:.9}46%{opacity:0}100%{opacity:0}}
+.vig{position:absolute;inset:0;background:radial-gradient(72% 62% at 50% 46%,rgba(0,0,0,0) 38%,rgba(0,0,0,.6) 100%)}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:405px}
+button{cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:#2a1400;border:1px solid rgba(255,255,255,.35);
+  background:linear-gradient(180deg,#ffe9a3,#eab02a 55%,#b8800d);padding:9px 16px;border-radius:11px}
+button.ghost{background:linear-gradient(180deg,#2a1746,#180c2a);color:#f3e9ff;border-color:rgba(255,255,255,.14)}
+.namebox{display:flex;gap:6px;align-items:center;font-size:11.5px;color:#a294c4}
+input{font-family:inherit;font-size:12.5px;color:#fff;background:#150c26;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:8px 10px;width:120px;text-align:center}
+.meta{font-size:11px;color:#7d719a;width:405px;text-align:center;line-height:1.6}
+
+/* SVGA entry layer */
+.dim{position:absolute;inset:0;opacity:0;background:radial-gradient(72% 60% at 50% 46%,rgba(20,6,34,.55),rgba(6,3,12,.86) 100%)}
+.fx.on .dim{animation:dimIn 5.2s ease-out forwards}
+@keyframes dimIn{0%{opacity:0}8%{opacity:1}78%{opacity:1}100%{opacity:0}}
+.svgaBox{position:absolute;inset:0;width:100%;height:100%}
+.svgaBox canvas{width:100%!important;height:100%!important;display:block}
+</style>
+</head>
+<body>
+<h1>دخوليات SEMSEM CHAT — معاينة</h1>
+<p class="sub">fx-demo-11 · دخولية SVGA جاهزة (بيجاسوس) — ملف رسّام محترف، مرخّص للاستخدام في تطبيقنا</p>
+
+<div class="stage">
+  <img class="room-bg" src="room-bg-01.jpg" alt="">
+  <div class="room-ui">
+    <div>
+      <div class="topbar"><span class="roomname">👑 غرفة الأصدقاء</span><span class="roomid">ID 100234</span></div>
+      <div class="seats">
+        <div class="seat mic"><div class="av"></div><span>أبو حمزة</span></div>
+        <div class="seat"><div class="av"></div><span>سارة</span></div>
+        <div class="seat"><div class="av"></div><span>محمود</span></div>
+        <div class="seat"><div class="av"></div><span>نور</span></div>
+        <div class="seat"><div class="av"></div><span>كريم</span></div>
+        <div class="seat mic"><div class="av"></div><span>لولو</span></div>
+        <div class="seat"><div class="av"></div><span>زياد</span></div>
+        <div class="seat"><div class="av"></div><span>هبة</span></div>
+      </div>
+    </div>
+    <div class="bottombar"><span class="msg">…</span><span class="mic"></span></div>
+  </div>
+
+  <div class="fx" id="fx">
+    <div class="dim"></div>
+    <div id="svgaBox" class="svgaBox"></div>
+    <div class="name" id="nm">أبو حمزة</div>
+    <div class="chip" id="chip">✨ دخل الغرفة</div>
+    <div class="vig"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="play">▶ تشغيل الدخولية</button>
+  <button class="ghost" id="loop">تكرار تلقائي</button>
+  <span class="namebox">الاسم: <input id="nameInput" value="أبو حمزة" maxlength="16"></span>
+</div>
+<p class="meta" id="meta">SVGA 2.0 · 300×508 · 12 fps · 54 frames · 4.5s · صوت مدمج</p>
+<p class="meta">VoltKit gift GFT-0067 «Pegasus» — free gift licence: use in your own apps, no reselling or sharing the file itself.</p>
+
+<script src="svga.min.js"></script>
+<script>
+(function(){
+  var fx=document.getElementById('fx'), box=document.getElementById('svgaBox');
+  var nm=document.getElementById('nm'), chip=document.getElementById('chip'), meta=document.getElementById('meta');
+  var nameInput=document.getElementById('nameInput');
+  var player=null, timer1=null, timer2=null, busy=false, looping=false;
+  var DUR=4500, FADE=650;
+
+  function ensurePlayer(){
+    if(player) return player;
+    player=new SVGA.Player('#svgaBox');
+    player.loops=1;
+    player.clearsAfterStop=true;
+    try{ player.setContentMode('AspectFill'); }catch(e){}
+    return player;
+  }
+
+  function start(){
+    if(busy) return; busy=true;
+    nm.textContent=(nameInput.value||'أبو حمزة').trim()||'أبو حمزة';
+    fx.classList.add('on');
+    box.innerHTML='';
+    player=null;
+    var p=ensurePlayer();
+    var parser=new SVGA.Parser();
+    meta.textContent='SVGA 2.0 · 300×508 · 12 fps · 54 frames · 4.5s · صوت مدمج';
+    parser.load('entry-pegasus.svga?v=3', function(item){
+      p.setVideoItem(item);
+      try{ p.setContentMode('AspectFill'); }catch(e){}
+      p.startAnimation();
+      meta.textContent='SVGA 2.0 · 300×508 · 12 fps · 54 frames · 4.5s · صوت مدمج · يعمل';
+    }, function(err){
+      meta.textContent='فشل تحميل ملف SVGA: '+(err&&err.message?err.message:err);
+    });
+    clearTimeout(timer1); clearTimeout(timer2);
+    timer1=setTimeout(function(){ fx.classList.remove('on'); }, DUR);
+    timer2=setTimeout(function(){ busy=false; box.innerHTML=''; player=null; if(looping) start(); }, DUR+FADE);
+  }
+
+  document.getElementById('play').addEventListener('click', start);
+  document.getElementById('loop').addEventListener('click', function(){
+    looping=!looping; this.textContent = looping ? 'إيقاف التكرار' : 'تكرار تلقائي'; if(looping) start();
+  });
+
+  if(location.search.indexOf('auto=1')>=0){ looping=true; setTimeout(start,400); }
+})();
+</script>
+</body>
+</html>
