@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دخوليات SEMSEM CHAT — معاينة v517</title>
+<style>
+:root{
+  --gold1:#fff6d0; --gold2:#f7c948; --gold3:#b8860b; --gold4:#7a4b06;
+  --pur1:#e9d5ff; --pur2:#a855f7; --pur3:#6b21a8; --pur4:#2b0b45;
+  --ink:#0b0614;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#08060f;color:#efe9ff;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 12px 40px}
+h1{font-size:17px;font-weight:700;margin:6px 0 0;letter-spacing:.2px;color:#d9c9ff}
+.sub{font-size:12px;color:#8f83ad;margin:0}
+
+/* ---------- phone stage ---------- */
+.stage{
+  position:relative;width:405px;height:720px;border-radius:26px;overflow:hidden;
+  background:#12091f;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.07);
+  isolation:isolate;
+}
+.room-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05) brightness(.92)}
+
+/* room chrome (stands in for the real room UI) */
+.room-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;z-index:2;pointer-events:none}
+.topbar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(180deg,rgba(18,6,32,.85),rgba(18,6,32,0))}
+.topbar .roomname{font-size:12px;font-weight:700;color:#ffe9a8}
+.topbar .roomid{font-size:10px;color:#b9a9dd;background:rgba(0,0,0,.35);border-radius:20px;padding:2px 8px}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px;margin-top:6px}
+.seat{display:flex;flex-direction:column;align-items:center;gap:3px}
+.seat .av{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7c5cff,#2a1450);border:1.5px solid rgba(255,215,120,.55);box-shadow:0 0 10px rgba(124,92,255,.5)}
+.seat.mic .av{border-color:#ffd76b;box-shadow:0 0 14px rgba(255,200,80,.75)}
+.seat span{font-size:8.5px;color:#e7dcff;opacity:.9}
+.bottombar{margin:0 10px 10px;border-radius:16px;padding:8px 10px;background:linear-gradient(180deg,rgba(30,12,50,.9),rgba(14,6,26,.95));display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bottombar .msg{font-size:9.5px;color:#c9bbe8;opacity:.85}
+.bottombar .mic{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd76b,#a8700a);box-shadow:0 0 14px rgba(255,200,80,.6)}
+
+/* ---------- effect overlay ---------- */
+.fx{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0}
+.fx.on{opacity:1}
+.scrim{position:absolute;inset:0;background:
+  radial-gradient(90% 60% at 50% 36%,rgba(0,0,0,.30),rgba(0,0,0,.80) 82%),
+  linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.32) 40%,rgba(0,0,0,.68));
+  opacity:0;transition:opacity .35s ease}
+.fx.on .scrim{opacity:1}
+.fx video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;opacity:0;transition:opacity .25s}
+.fx.on video{opacity:.46}
+.fx[data-fx="bolt"] video{opacity:.5}
+
+/* hero object */
+.hero{position:absolute;left:50%;top:31%;width:290px;transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0;filter:drop-shadow(0 18px 34px rgba(0,0,0,.6))}
+.fx.on .hero{animation:heroIn 4s cubic-bezier(.16,.9,.2,1) forwards}
+@keyframes heroIn{
+  0%{transform:translate(-50%,-95%) scale(.25) rotate(-16deg);opacity:0}
+  16%{transform:translate(-50%,-52%) scale(1.14) rotate(3deg);opacity:1}
+  26%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1}
+  72%{transform:translate(-50%,-50%) scale(1.03) rotate(0deg);opacity:1}
+  88%{transform:translate(-50%,-52%) scale(1.05);opacity:.9}
+  100%{transform:translate(-50%,-58%) scale(.96);opacity:0}
+}
+/* gold burst behind hero */
+.burst{position:absolute;left:50%;top:31%;width:520px;height:520px;transform:translate(-50%,-50%) scale(.2);opacity:0;
+  background:radial-gradient(circle,rgba(255,225,140,.95) 0%,rgba(255,180,40,.55) 26%,rgba(255,140,0,0) 62%);
+  mix-blend-mode:screen;filter:blur(6px)}
+.fx.on .burst{animation:burstIn 4s ease-out forwards}
+@keyframes burstIn{0%{transform:translate(-50%,-50%) scale(.15);opacity:0}
+  14%{transform:translate(-50%,-50%) scale(1.15);opacity:1}
+  40%{transform:translate(-50%,-50%) scale(1.35);opacity:.55}
+  80%{transform:translate(-50%,-50%) scale(1.45);opacity:.35}
+  100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+
+/* name banner */
+.banner{position:absolute;left:50%;top:52%;transform:translate(-50%,0) scale(.86);opacity:0;text-align:center;width:96%;padding:18px 10px 14px;border-radius:26px;
+  background:radial-gradient(ellipse at 50% 45%,rgba(6,2,14,.58),rgba(6,2,14,.16) 66%,rgba(6,2,14,0) 88%)}
+.fx.on .banner{animation:bannerIn 4s cubic-bezier(.2,.85,.2,1) forwards}
+@keyframes bannerIn{
+  0%{transform:translate(-50%,14px) scale(.8);opacity:0}
+  20%{transform:translate(-50%,0) scale(1.04);opacity:1}
+  30%{transform:translate(-50%,0) scale(1);opacity:1}
+  78%{transform:translate(-50%,0) scale(1);opacity:1}
+  100%{transform:translate(-50%,-6px) scale(1);opacity:0}
+}
+.banner .who{font-size:31px;font-weight:800;line-height:1.15;
+  background:linear-gradient(180deg,#fffdf0 0%,#ffe89a 34%,#f5b731 62%,#a96b06 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(80,40,0,.65)) drop-shadow(0 0 16px rgba(255,190,60,.75))}
+.banner .act{font-size:13px;color:#ffe6ab;margin-top:2px;text-shadow:0 0 12px rgba(255,180,60,.8),0 1px 2px #000}
+.banner .fxname{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;font-weight:700;color:#2a1400;
+  padding:5px 14px;border-radius:999px;
+  background:linear-gradient(180deg,#ffe9a3,#f3b52c 55%,#c98a10);
+  box-shadow:0 0 0 1px rgba(255,255,255,.45) inset,0 6px 16px rgba(0,0,0,.45),0 0 22px rgba(255,180,50,.55)}
+.banner .fxname i{font-style:normal;font-size:12px}
+
+/* lightning variant tint */
+.fx[data-fx="bolt"] .banner .who{background:linear-gradient(180deg,#ffffff 0%,#e5ccff 34%,#b06cff 62%,#5b1a9e 100%);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 2px 0 rgba(30,0,60,.75)) drop-shadow(0 0 18px rgba(168,85,247,.85))}
+.fx[data-fx="bolt"] .banner .act{color:#e9d5ff;text-shadow:0 0 12px rgba(168,85,247,.9),0 1px 2px #000}
+.fx[data-fx="bolt"] .banner .fxname{background:linear-gradient(180deg,#f3e8ff,#c084fc 55%,#7e22ce);color:#1a0630;
+  box-shadow:0 0 0 1px rgba(255,255,255,.4) inset,0 6px 16px rgba(0,0,0,.45),0 0 22px rgba(168,85,247,.6)}
+.fx[data-fx="bolt"] .burst{background:radial-gradient(circle,rgba(233,213,255,.95) 0%,rgba(168,85,247,.55) 26%,rgba(107,33,168,0) 62%)}
+
+/* flash */
+.flash{position:absolute;inset:0;background:#fff;opacity:0;mix-blend-mode:screen}
+.fx.on .flash{animation:flashIn 4s ease-out forwards}
+@keyframes flashIn{0%{opacity:0}6%{opacity:.55}16%{opacity:0}100%{opacity:0}}
+.fx[data-fx="bolt"] .flash{background:#d8b4fe}
+
+/* ---------- controls ---------- */
+.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;width:405px}
+button{cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:#f3e9ff;border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg,#2a1746,#180c2a);padding:9px 14px;border-radius:11px}
+button:hover{border-color:rgba(255,215,120,.5)}
+button.primary{background:linear-gradient(180deg,#ffe9a3,#eab02a 55%,#b8800d);color:#2a1400;border-color:rgba(255,255,255,.35)}
+.namebox{display:flex;gap:6px;align-items:center;font-size:11.5px;color:#a294c4}
+input{font-family:inherit;font-size:12.5px;color:#fff;background:#150c26;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:8px 10px;width:130px;text-align:center}
+.meta{font-size:11px;color:#7d719a;width:405px;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+
+<h1>دخوليات SEMSEM CHAT — معاينة</h1>
+<p class="sub">v517 · نسخة تجريبية، مش مربوطة باللينك الرئيسي</p>
+
+<div class="stage" id="stage">
+  <img class="room-bg" src="room-bg-01.jpg" alt="">
+
+  <div class="room-ui">
+    <div>
+      <div class="topbar">
+        <span class="roomname">👑 غرفة الأصدقاء</span>
+        <span class="roomid">ID 100234</span>
+      </div>
+      <div class="seats">
+        <div class="seat mic"><div class="av"></div><span>أبو حمزة</span></div>
+        <div class="seat"><div class="av"></div><span>سارة</span></div>
+        <div class="seat"><div class="av"></div><span>محمود</span></div>
+        <div class="seat"><div class="av"></div><span>نور</span></div>
+        <div class="seat"><div class="av"></div><span>كريم</span></div>
+        <div class="seat mic"><div class="av"></div><span>لولو</span></div>
+        <div class="seat"><div class="av"></div><span>زياد</span></div>
+        <div class="seat"><div class="av"></div><span>هبة</span></div>
+      </div>
+    </div>
+    <div class="bottombar">
+      <span class="msg">…</span>
+      <span class="mic"></span>
+    </div>
+  </div>
+
+  <div class="fx" id="fx" data-fx="gold">
+    <div class="scrim"></div>
+    <video id="fxv" muted playsinline preload="auto"></video>
+    <div class="burst"></div>
+    <div class="hero" id="hero"></div>
+    <div class="banner">
+      <div class="who" id="whoName">أبو حمزة</div>
+      <div class="act">دخل الغرفة</div>
+      <div class="fxname"><i id="fxIcon">✨</i><span id="fxTitle">نيازك ذهبية</span></div>
+    </div>
+    <div class="flash"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="primary" id="playAll">▶ تشغيل الكل</button>
+  <button data-play="gold">نيازك ذهبية</button>
+  <button data-play="bolt">برق بنفسجي</button>
+  <span class="namebox">الاسم: <input id="nameInput" value="أبو حمزة" maxlength="18"></span>
+</div>
+<p class="meta" id="meta">720×1280 · 30fps · 4 ثواني</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf0"/><stop offset=".32" stop-color="#ffe89a"/>
+      <stop offset=".6" stop-color="#f0b429"/><stop offset=".82" stop-color="#a96b06"/><stop offset="1" stop-color="#6d3d02"/>
+    </linearGradient>
+    <linearGradient id="gGoldSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a5504"/><stop offset=".35" stop-color="#ffe08a"/>
+      <stop offset=".55" stop-color="#fffbe8"/><stop offset=".8" stop-color="#e0a021"/><stop offset="1" stop-color="#7d4a03"/>
+    </linearGradient>
+    <linearGradient id="gPur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#e9d5ff"/>
+      <stop offset=".58" stop-color="#b06cff"/><stop offset=".82" stop-color="#7e22ce"/><stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+    <radialGradient id="gGem" cx="35%" cy="30%">
+      <stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ff8ad4"/><stop offset="1" stop-color="#8e1160"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<script>
+const CROWN = `
+<svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" filter="url(#glow)">
+  <ellipse cx="150" cy="224" rx="96" ry="12" fill="#ffcf5c" opacity=".45"/>
+  <path d="M40 78 L78 150 L150 44 L222 150 L260 78 L246 186 Q150 208 54 186 Z"
+        fill="url(#gGold)" stroke="#6d3d02" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M40 78 L78 150 L150 44 L222 150 L260 78" fill="none" stroke="#fff8dd" stroke-width="2.2" opacity=".75"/>
+  <circle cx="40" cy="72" r="12" fill="url(#gGoldSide)" stroke="#6d3d02" stroke-width="2.5"/>
+  <circle cx="260" cy="72" r="12" fill="url(#gGoldSide)" stroke="#6d3d02" stroke-width="2.5"/>
+  <circle cx="150" cy="38" r="13" fill="url(#gGoldSide)" stroke="#6d3d02" stroke-width="2.5"/>
+  <circle cx="95" cy="150" r="9" fill="url(#gGoldSide)" stroke="#6d3d02" stroke-width="2"/>
+  <circle cx="205" cy="150" r="9" fill="url(#gGoldSide)" stroke="#6d3d02" stroke-width="2"/>
+  <rect x="52" y="168" width="196" height="34" rx="12" fill="url(#gGold)" stroke="#6d3d02" stroke-width="3"/>
+  <rect x="62" y="175" width="176" height="8" rx="4" fill="#fff8dd" opacity=".55"/>
+  <circle cx="150" cy="186" r="9" fill="url(#gGem)" stroke="#5b0b3d" stroke-width="2"/>
+  <circle cx="108" cy="186" r="6" fill="url(#gGem)" stroke="#5b0b3d" stroke-width="1.6"/>
+  <circle cx="192" cy="186" r="6" fill="url(#gGem)" stroke="#5b0b3d" stroke-width="1.6"/>
+  <path d="M150 12 l6 14 -6 6 -6 -6 z" fill="#fff8dd" opacity=".9"/>
+</svg>`;
+
+const BOLT = `
+<svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" filter="url(#glow)">
+  <ellipse cx="150" cy="228" rx="80" ry="10" fill="#a855f7" opacity=".5"/>
+  <path d="M176 8 L84 132 L138 132 L112 232 L216 96 L158 96 Z"
+        fill="url(#gPur)" stroke="#4c1d95" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M176 8 L84 132 L138 132" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/>
+  <path d="M150 40 l-24 46" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+  <circle cx="150" cy="120" r="58" fill="none" stroke="#c084fc" stroke-width="1.5" opacity=".55" stroke-dasharray="6 10"/>
+</svg>`;
+
+const FXS = {
+  gold: {name:'نيازك ذهبية', icon:'✨', src:'fx-gold-v1.mp4', hero:CROWN, size:325, dur:4.0},
+  bolt: {name:'برق بنفسجي', icon:'⚡', src:'fx-bolt-v1.mp4', hero:BOLT, size:300, dur:4.0}
+};
+
+const stage=document.getElementById('stage'), fx=document.getElementById('fx'),
+      vid=document.getElementById('fxv'), hero=document.getElementById('hero'),
+      who=document.getElementById('whoName'), title=document.getElementById('fxTitle'),
+      icon=document.getElementById('fxIcon'), meta=document.getElementById('meta'),
+      nameInput=document.getElementById('nameInput');
+let running=false, timer=null;
+
+function play(key){
+  const cfg=FXS[key]; if(!cfg) return;
+  clearTimeout(timer);
+  fx.classList.remove('on');
+  // restart animations by reflow
+  void fx.offsetWidth;
+  fx.dataset.fx=key;
+  hero.innerHTML=cfg.hero;
+  hero.style.width=cfg.size+'px';
+  who.textContent=nameInput.value.trim()||'ضيف';
+  title.textContent=cfg.name;
+  icon.textContent=cfg.icon;
+  meta.textContent=cfg.src+' · 720×1280 · 30fps · '+cfg.dur.toFixed(1)+' ثانية';
+  vid.src=cfg.src;
+  vid.currentTime=0;
+  vid.play().catch(()=>{});
+  fx.classList.add('on');
+  running=true;
+  timer=setTimeout(()=>{fx.classList.remove('on'); vid.pause(); running=false;}, cfg.dur*1000+120);
+}
+
+document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
+document.getElementById('playAll').onclick=async()=>{
+  play('gold'); await new Promise(r=>setTimeout(r,4600));
+  play('bolt');
+};
+
+// deep link: v517.html?fx=bolt  |  v517.html?fx=gold
+const q=new URLSearchParams(location.search);
+if(q.get('fx') && FXS[q.get('fx')]) setTimeout(()=>play(q.get('fx')),350);
+else if(q.get('auto')==='1') setTimeout(()=>document.getElementById('playAll').click(),400);
+</script>
+</body>
+</html>
