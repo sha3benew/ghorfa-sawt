@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دخوليات SEMSEM CHAT — معاينة fx-demo-07</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#07050d;color:#efe9ff;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 10px 34px}
+h1{font-size:16px;margin:4px 0 0;color:#d9c9ff;font-weight:700}
+.sub{font-size:11.5px;color:#8b7fa8;margin:0}
+
+.stage{position:relative;width:405px;height:720px;border-radius:26px;overflow:hidden;background:#12091f;
+  box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.07);isolation:isolate}
+.room-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.02) brightness(.9)}
+.room-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;z-index:8;pointer-events:none}
+.topbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:linear-gradient(180deg,rgba(18,6,32,.8),rgba(18,6,32,0))}
+.topbar .roomname{font-size:12px;font-weight:700;color:#ffe9a8}
+.topbar .roomid{font-size:10px;color:#b9a9dd;background:rgba(0,0,0,.35);border-radius:20px;padding:2px 8px}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px}
+.seat{display:flex;flex-direction:column;align-items:center;gap:3px}
+.seat .av{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7c5cff,#2a1450);border:1.5px solid rgba(255,215,120,.5);box-shadow:0 0 10px rgba(124,92,255,.45)}
+.seat.mic .av{border-color:#ffd76b;box-shadow:0 0 14px rgba(255,200,80,.7)}
+.seat span{font-size:8.5px;color:#e7dcff;opacity:.9}
+.bottombar{margin:0 10px 10px;border-radius:16px;padding:8px 10px;background:linear-gradient(180deg,rgba(30,12,50,.9),rgba(14,6,26,.95));display:flex;align-items:center;justify-content:space-between}
+.bottombar .msg{font-size:9.5px;color:#c9bbe8;opacity:.8}
+.bottombar .mic{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd76b,#a8700a);box-shadow:0 0 14px rgba(255,200,80,.6)}
+
+/* effect layer */
+.fx{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;overflow:hidden}
+.fx.on{opacity:1}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(55% 42% at 50% 46%,rgba(255,196,90,.45),rgba(255,120,20,.12) 55%,rgba(0,0,0,0) 72%)}
+.fx.on .glow{animation:glowIn 6s ease-out forwards}
+@keyframes glowIn{0%{opacity:0}18%{opacity:.9}70%{opacity:.7}100%{opacity:0}}
+.name{position:absolute;left:0;right:0;bottom:15%;text-align:center;opacity:0;
+  font-size:34px;font-weight:900;line-height:1.1;white-space:nowrap;
+  background:linear-gradient(180deg,#fffdf3,#ffe9a6 30%,#ffc247 55%,#f39a12 72%,#ffe6a8 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(90,45,0,.8)) drop-shadow(0 0 16px rgba(255,190,70,.8))}
+.fx.on .name{animation:nameIn 6s ease-out forwards}
+@keyframes nameIn{0%{opacity:0;transform:translateY(14px) scale(.9)}
+  22%{opacity:0}32%{opacity:1;transform:translateY(0) scale(1.04)}40%{transform:scale(1)}
+  82%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.chip{position:absolute;left:50%;bottom:10.5%;transform:translateX(-50%);opacity:0;white-space:nowrap;
+  font-size:11.5px;font-weight:800;color:#2a1400;padding:4px 13px;border-radius:999px;
+  background:linear-gradient(180deg,#fff2c4,#f0b32a 55%,#b8800d);
+  box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 6px 16px rgba(0,0,0,.5)}
+.fx.on .chip{animation:chipIn 6s ease-out forwards}
+@keyframes chipIn{0%{opacity:0}22%{opacity:0}34%{opacity:1}82%{opacity:1}100%{opacity:0}}
+.flash{position:absolute;inset:0;background:#fff3d0;opacity:0;mix-blend-mode:screen}
+.fx.on .flash{animation:flash 6s ease-out forwards}
+@keyframes flash{0%{opacity:0}32%{opacity:0}36%{opacity:.9}46%{opacity:0}100%{opacity:0}}
+.vig{position:absolute;inset:0;background:radial-gradient(72% 62% at 50% 46%,rgba(0,0,0,0) 38%,rgba(0,0,0,.6) 100%)}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:405px}
+button{cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:#2a1400;border:1px solid rgba(255,255,255,.35);
+  background:linear-gradient(180deg,#ffe9a3,#eab02a 55%,#b8800d);padding:9px 16px;border-radius:11px}
+button.ghost{background:linear-gradient(180deg,#2a1746,#180c2a);color:#f3e9ff;border-color:rgba(255,255,255,.14)}
+.namebox{display:flex;gap:6px;align-items:center;font-size:11.5px;color:#a294c4}
+input{font-family:inherit;font-size:12.5px;color:#fff;background:#150c26;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:8px 10px;width:120px;text-align:center}
+.meta{font-size:11px;color:#7d719a;width:405px;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<h1>دخوليات SEMSEM CHAT — معاينة</h1>
+<p class="sub">fx-demo-07 · تنين 3D بيطير ويهبط في نص الغرفة · نسخة تجريبية</p>
+
+<div class="stage">
+  <img class="room-bg" src="room-bg-01.jpg" alt="">
+  <div class="room-ui">
+    <div>
+      <div class="topbar"><span class="roomname">👑 غرفة الأصدقاء</span><span class="roomid">ID 100234</span></div>
+      <div class="seats">
+        <div class="seat mic"><div class="av"></div><span>أبو حمزة</span></div>
+        <div class="seat"><div class="av"></div><span>سارة</span></div>
+        <div class="seat"><div class="av"></div><span>محمود</span></div>
+        <div class="seat"><div class="av"></div><span>نور</span></div>
+        <div class="seat"><div class="av"></div><span>كريم</span></div>
+        <div class="seat mic"><div class="av"></div><span>لولو</span></div>
+        <div class="seat"><div class="av"></div><span>زياد</span></div>
+        <div class="seat"><div class="av"></div><span>هبة</span></div>
+      </div>
+    </div>
+    <div class="bottombar"><span class="msg">…</span><span class="mic"></span></div>
+  </div>
+
+  <div class="fx" id="fx">
+    <canvas id="gl"></canvas>
+    <div class="glow"></div>
+    <div class="name" id="nm">أبو حمزة</div>
+    <div class="chip" id="chip">✨ دخل الغرفة</div>
+    <div class="vig"></div>
+    <div class="flash"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="play">▶ تشغيل الدخولية</button>
+  <button class="ghost" id="loop">تكرار تلقائي</button>
+  <span class="namebox">الاسم: <input id="nameInput" value="أبو حمزة" maxlength="16"></span>
+</div>
+<p class="meta" id="meta">three.js · تنين 3D · 6s</p>
+<p class="meta">3D model: “Dragon Evolved” by dook via Poly Pizza — CC BY 3.0</p>
+<audio id="hit" src="entry-hit.mp3" preload="auto"></audio>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+
+const fx=document.getElementById('fx'), cv=document.getElementById('gl'), meta=document.getElementById('meta'),
+      nm=document.getElementById('nm'), chip=document.getElementById('chip'),
+      nameInput=document.getElementById('nameInput'), hit=document.getElementById('hit');
+const DUR=6.0;
+let looping=false, timer=null, ready=false, playing=false, t0=0, mixer=null, actions={}, model=null, sparks=null, clock=new THREE.Clock();
+
+const renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+renderer.setClearColor(0x000000,0);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.35;
+
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x120a1e,0.06);
+const camera=new THREE.PerspectiveCamera(42,405/720,0.1,100);
+camera.position.set(0,0.2,7.2);
+
+scene.add(new THREE.AmbientLight(0x6a4bd6,0.9));
+const key=new THREE.DirectionalLight(0xffd27a,2.4); key.position.set(3,4,5); scene.add(key);
+const rim=new THREE.DirectionalLight(0x9a5cff,2.0); rim.position.set(-4,1,-3); scene.add(rim);
+const fill=new THREE.PointLight(0xffa03c,14,14); fill.position.set(0,-1.6,2.2); scene.add(fill);
+
+/* ember + spark particles */
+function makeSparks(){
+  const N=420, pos=new Float32Array(N*3), col=new Float32Array(N*3), vel=[];
+  for(let i=0;i<N;i++){
+    pos[i*3]=(Math.random()-0.5)*5.2;
+    pos[i*3+1]=(Math.random()-0.5)*4.4;
+    pos[i*3+2]=(Math.random()-0.5)*3.2;
+    vel.push({y:0.4+Math.random()*1.5, x:(Math.random()-0.5)*0.5, ph:Math.random()*6.28});
+    const gold=Math.random()<0.8;
+    col[i*3]=gold?1.0:0.85; col[i*3+1]=gold?0.72:0.45; col[i*3+2]=gold?0.25:1.0;
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const m=new THREE.PointsMaterial({size:0.045,vertexColors:true,transparent:true,opacity:0.95,
+    blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
+  const p=new THREE.Points(g,m); p.userData.vel=vel; return p;
+}
+sparks=makeSparks(); scene.add(sparks);
+
+const loader=new GLTFLoader();
+const draco=new DRACOLoader();
+draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/libs/draco/');
+loader.setDRACOLoader(draco);
+loader.load('dragon-evolved.glb', (gltf)=>{
+  model=gltf.scene;
+  const box=new THREE.Box3().setFromObject(model), size=new THREE.Vector3(), ctr=new THREE.Vector3();
+  box.getSize(size); box.getCenter(ctr);
+  const s=3.5/Math.max(size.x,size.y,size.z);
+  model.scale.setScalar(s);
+  model.position.sub(ctr.multiplyScalar(s));
+  model.traverse(o=>{
+    if(o.isMesh){
+      o.material=o.material.clone();
+      o.material.emissive=new THREE.Color(0xff8a1a);
+      o.material.emissiveIntensity=0.55;
+      o.material.roughness=0.42; o.material.metalness=0.55;
+      o.material.transparent=true;
+      o.castShadow=false;
+    }
+  });
+  const holder=new THREE.Group(); holder.add(model); scene.add(holder);
+  model.userData.holder=holder;
+  mixer=new THREE.AnimationMixer(model);
+  for(const c of gltf.animations){
+    const a=mixer.clipAction(c); actions[c.name]=a;
+  }
+  const fly=actions['CharacterArmature|Fast_Flying']||gltf.animations[0];
+  if(fly){ fly.play(); fly.timeScale=1.15; }
+  ready=true;
+  const bb=new THREE.Box3().setFromObject(model); const sz=new THREE.Vector3(); bb.getSize(sz);
+  window.__dbg={scene:scene,model:model,camera:camera,holder:holder,size:{x:+sz.x.toFixed(2),y:+sz.y.toFixed(2),z:+sz.z.toFixed(2)}};
+  meta.textContent='three.js · anim '+gltf.animations.length+' · size '+sz.x.toFixed(1)+'x'+sz.y.toFixed(1)+'x'+sz.z.toFixed(1)+' · '+DUR+'s';
+  if(new URLSearchParams(location.search).get('auto')==='1'){ looping=true; setTimeout(play,450); }
+}, undefined, (e)=>{ meta.textContent='فشل تحميل الموديل: '+e; });
+
+function resize(){
+  const r=cv.getBoundingClientRect();
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  renderer.setSize(r.width,r.height,false);
+  camera.aspect=r.width/r.height; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize',resize);
+
+function animate(){
+  requestAnimationFrame(animate);
+  const dt=clock.getDelta();
+  if(mixer) mixer.update(dt);
+  if(model && model.userData.holder && playing){
+    const t=(performance.now()-t0)/1000;
+    const h=model.userData.holder;
+    if(t<2.2){
+      const k=Math.min(1,t/2.2), e=1-Math.pow(1-k,3);
+      h.position.x=-5.4*(1-e);
+      h.position.y=2.6*(1-e)+0.15*Math.sin(k*6);
+      h.position.z=-2.2*(1-e);
+      h.rotation.y=-1.15*(1-e);
+      h.rotation.z=0.35*(1-e);
+      model.material=null;
+      setOpacity(1);
+    }else if(t<4.6){
+      const k=(t-2.2);
+      h.position.x=0.12*Math.sin(k*1.1);
+      h.position.y=0.16*Math.sin(k*1.7);
+      h.position.z=0;
+      h.rotation.y=0.22*Math.sin(k*0.9);
+      h.rotation.z=0.02*Math.sin(k*1.4);
+      setOpacity(1);
+    }else{
+      const k=Math.min(1,(t-4.6)/1.2);
+      h.position.y=0.16*Math.sin(t*1.7)+k*0.5;
+      h.rotation.y=0.22*Math.sin(t*0.9)+k*0.5;
+      setOpacity(1-k);
+    }
+  }
+  if(sparks){
+    const p=sparks.geometry.attributes.position, v=sparks.userData.vel;
+    for(let i=0;i<v.length;i++){
+      let y=p.array[i*3+1]+v[i].y*dt*0.55;
+      let x=p.array[i*3]+Math.sin(performance.now()*0.001+v[i].ph)*dt*0.25+v[i].x*dt*0.3;
+      if(y>2.6){ y=-2.4; x=(Math.random()-0.5)*5.2; }
+      p.array[i*3]=x; p.array[i*3+1]=y;
+    }
+    p.needsUpdate=true;
+    sparks.material.opacity=playing?0.95:0;
+  }
+  renderer.render(scene,camera);
+}
+function setOpacity(v){
+  if(!model) return;
+  model.traverse(o=>{ if(o.isMesh&&o.material){ o.material.opacity=v; o.material.transparent=true; } });
+}
+resize(); animate();
+
+function play(){
+  if(!ready){ return; }
+  clearTimeout(timer);
+  const name=(nameInput.value.trim()||'ضيف');
+  nm.textContent=name; chip.textContent='✨ '+name+' دخل الغرفة';
+  fx.classList.remove('on'); void fx.offsetWidth;
+  t0=performance.now(); playing=true;
+  clock.getDelta();
+  if(mixer){ mixer.setTime(0); const fly=actions['CharacterArmature|Fast_Flying']; if(fly){ fly.reset().play(); } }
+  fx.classList.add('on');
+  try{ hit.currentTime=0; hit.volume=0.9; const pr=hit.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){}
+  timer=setTimeout(()=>{
+    playing=false; fx.classList.remove('on');
+    if(looping) timer=setTimeout(play,800);
+  },DUR*1000+100);
+}
+document.getElementById('play').onclick=play;
+document.getElementById('loop').onclick=(e)=>{
+  looping=!looping;
+  e.target.textContent=looping?'إيقاف التكرار':'تكرار تلقائي';
+  if(looping && !fx.classList.contains('on')) play();
+};
+</script>
+</body>
+</html>
