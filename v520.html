@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دخوليات SEMSEM CHAT — معاينة v520</title>
+<style>
+:root{--gold1:#fffdf2;--gold2:#ffe9a8;--gold3:#f2b62c;--gold4:#b8790a;--gold5:#6d3f02}
+*{box-sizing:border-box}
+html,body{margin:0;background:#07050d;color:#efe9ff;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 10px 34px}
+h1{font-size:16px;margin:4px 0 0;color:#d9c9ff;font-weight:700}
+.sub{font-size:11.5px;color:#8b7fa8;margin:0}
+
+.stage{position:relative;width:405px;height:720px;border-radius:26px;overflow:hidden;background:#12091f;
+  box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.07);isolation:isolate}
+.room-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.02) brightness(.9)}
+.room-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;z-index:2;pointer-events:none}
+.topbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:linear-gradient(180deg,rgba(18,6,32,.8),rgba(18,6,32,0))}
+.topbar .roomname{font-size:12px;font-weight:700;color:#ffe9a8}
+.topbar .roomid{font-size:10px;color:#b9a9dd;background:rgba(0,0,0,.35);border-radius:20px;padding:2px 8px}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px}
+.seat{display:flex;flex-direction:column;align-items:center;gap:3px}
+.seat .av{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7c5cff,#2a1450);border:1.5px solid rgba(255,215,120,.5);box-shadow:0 0 10px rgba(124,92,255,.45)}
+.seat.mic .av{border-color:#ffd76b;box-shadow:0 0 14px rgba(255,200,80,.7)}
+.seat span{font-size:8.5px;color:#e7dcff;opacity:.9}
+.bottombar{margin:0 10px 10px;border-radius:16px;padding:8px 10px;background:linear-gradient(180deg,rgba(30,12,50,.9),rgba(14,6,26,.95));display:flex;align-items:center;justify-content:space-between}
+.bottombar .msg{font-size:9.5px;color:#c9bbe8;opacity:.8}
+.bottombar .mic{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd76b,#a8700a);box-shadow:0 0 14px rgba(255,200,80,.6)}
+
+/* effect layer */
+.fx{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0}
+.fx.on{opacity:1}
+.scrim{position:absolute;inset:0;opacity:0;transition:opacity .3s;
+  background:radial-gradient(78% 48% at 50% 38%,rgba(0,0,0,.46),rgba(0,0,0,.84) 88%),
+             linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.35) 42%,rgba(0,0,0,.7))}
+.fx.on .scrim{opacity:1}
+.fx video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;opacity:0;transition:opacity .2s}
+.fx.on video{opacity:.82}
+.core{position:absolute;left:50%;top:36%;width:520px;height:520px;transform:translate(-50%,-50%) scale(.2);opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,246,214,.95) 0%,rgba(255,196,74,.55) 24%,rgba(255,150,20,0) 60%)}
+.fx.on .core{animation:core 4.23s ease-out forwards}
+@keyframes core{0%{transform:translate(-50%,-50%) scale(.18);opacity:0}
+  8%{transform:translate(-50%,-50%) scale(1.05);opacity:.95}
+  22%{transform:translate(-50%,-50%) scale(1.25);opacity:.5}
+  60%{transform:translate(-50%,-50%) scale(1.35);opacity:.32}
+  100%{transform:translate(-50%,-50%) scale(1.45);opacity:0}}
+
+/* ornate plate */
+.plate{position:absolute;left:50%;top:46%;width:384px;transform:translate(-50%,-50%) scale(.8);opacity:0;filter:drop-shadow(0 16px 26px rgba(0,0,0,.75))}
+.fx.on .plate{animation:plateIn 4.23s cubic-bezier(.18,.9,.2,1) forwards}
+@keyframes plateIn{
+  0%{transform:translate(-50%,-46%) scale(.82);opacity:0}
+  11%{transform:translate(-50%,-50%) scale(1.05);opacity:1}
+  18%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  78%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  92%{transform:translate(-50%,-52%) scale(1.02);opacity:.85}
+  100%{transform:translate(-50%,-56%) scale(1);opacity:0}}
+
+.plate .sweep{position:absolute;inset:0;overflow:hidden;border-radius:22px;opacity:0}
+.fx.on .plate .sweep{animation:sweep 4.23s ease-out forwards}
+@keyframes sweep{0%{opacity:0}8%{opacity:0}16%{opacity:1}34%{opacity:0}100%{opacity:0}}
+.plate .sweep i{position:absolute;top:-40%;left:-60%;width:45%;height:180%;transform:rotate(18deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));filter:blur(3px)}
+.fx.on .plate .sweep i{animation:sweepMove 4.23s ease-out forwards}
+@keyframes sweepMove{0%{left:-60%}34%{left:130%}100%{left:130%}}
+
+.txt{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);text-align:center;padding:0 26px}
+.txt .who{font-size:30px;font-weight:800;line-height:1.1;
+  background:linear-gradient(180deg,#fffdf6 0%,#ffeaa6 30%,#f5b62b 62%,#a2650a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(70,35,0,.55)) drop-shadow(0 0 14px rgba(255,190,60,.65))}
+.txt .act{font-size:12.5px;font-weight:600;color:#ffeec2;margin-top:1px;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 12px rgba(255,180,60,.6)}
+.txt .chip{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:10.5px;font-weight:700;color:#2a1400;
+  padding:3px 11px;border-radius:999px;background:linear-gradient(180deg,#fff0bb,#f0b32a 55%,#c2860c);
+  box-shadow:0 0 0 1px rgba(255,255,255,.45) inset,0 4px 10px rgba(0,0,0,.4)}
+
+.flash{position:absolute;inset:0;background:#fff7d8;opacity:0;mix-blend-mode:screen}
+.fx.on .flash{animation:flashIn 4.23s ease-out forwards}
+@keyframes flashIn{0%{opacity:0}5%{opacity:.5}15%{opacity:0}100%{opacity:0}}
+
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:405px}
+button{cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:#2a1400;border:1px solid rgba(255,255,255,.35);
+  background:linear-gradient(180deg,#ffe9a3,#eab02a 55%,#b8800d);padding:9px 16px;border-radius:11px}
+button.ghost{background:linear-gradient(180deg,#2a1746,#180c2a);color:#f3e9ff;border-color:rgba(255,255,255,.14)}
+.namebox{display:flex;gap:6px;align-items:center;font-size:11.5px;color:#a294c4}
+input{font-family:inherit;font-size:12.5px;color:#fff;background:#150c26;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:8px 10px;width:120px;text-align:center}
+.meta{font-size:11px;color:#7d719a;width:405px;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+
+<h1>دخوليات SEMSEM CHAT — معاينة</h1>
+<p class="sub">v520 · ألعاب نارية ذهبية · نسخة تجريبية مش مربوطة باللينك الرئيسي</p>
+
+<div class="stage" id="stage">
+  <img class="room-bg" src="room-bg-01.jpg" alt="">
+  <div class="room-ui">
+    <div>
+      <div class="topbar"><span class="roomname">👑 غرفة الأصدقاء</span><span class="roomid">ID 100234</span></div>
+      <div class="seats">
+        <div class="seat mic"><div class="av"></div><span>أبو حمزة</span></div>
+        <div class="seat"><div class="av"></div><span>سارة</span></div>
+        <div class="seat"><div class="av"></div><span>محمود</span></div>
+        <div class="seat"><div class="av"></div><span>نور</span></div>
+        <div class="seat"><div class="av"></div><span>كريم</span></div>
+        <div class="seat mic"><div class="av"></div><span>لولو</span></div>
+        <div class="seat"><div class="av"></div><span>زياد</span></div>
+        <div class="seat"><div class="av"></div><span>هبة</span></div>
+      </div>
+    </div>
+    <div class="bottombar"><span class="msg">…</span><span class="mic"></span></div>
+  </div>
+
+  <div class="fx" id="fx">
+    <div class="scrim"></div>
+    <video id="fxv" muted playsinline preload="auto"></video>
+    <div class="core"></div>
+    <div class="plate" id="plate">
+      <svg viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pFace" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1e0f00" stop-opacity=".95"/>
+            <stop offset=".35" stop-color="#150900" stop-opacity=".95"/>
+            <stop offset="1" stop-color="#221100" stop-opacity=".96"/>
+          </linearGradient>
+          <linearGradient id="pGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffbe6"/><stop offset=".28" stop-color="#ffe089"/>
+            <stop offset=".55" stop-color="#f0b32a"/><stop offset=".8" stop-color="#b8790a"/><stop offset="1" stop-color="#7d4a03"/>
+          </linearGradient>
+          <linearGradient id="pGoldSide" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#8a5504"/><stop offset=".4" stop-color="#ffe089"/>
+            <stop offset=".6" stop-color="#fffceb"/><stop offset="1" stop-color="#a86b06"/>
+          </linearGradient>
+          <radialGradient id="pGem" cx="35%" cy="30%">
+            <stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ff9ad8"/><stop offset="1" stop-color="#8c0f61"/>
+          </radialGradient>
+        </defs>
+
+        <!-- side scrolls -->
+        <g stroke="url(#pGoldSide)" stroke-width="7" fill="none" stroke-linecap="round">
+          <path d="M40 105 c-18 0 -26 -12 -20 -22 c6 -10 22 -8 22 4 c0 10 -12 14 -20 8"/>
+          <path d="M56 132 c-22 6 -34 -4 -30 -16"/>
+          <path d="M560 105 c18 0 26 -12 20 -22 c-6 -10 -22 -8 -22 4 c0 10 12 14 20 8"/>
+          <path d="M544 132 c22 6 34 -4 30 -16"/>
+        </g>
+        <!-- crown crest -->
+        <g>
+          <path d="M262 58 l10 -26 l16 18 l12 -24 l12 24 l16 -18 l10 26 z" fill="url(#pGold)" stroke="#6d3f02" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="300" cy="30" r="5.5" fill="url(#pGem)" stroke="#4c072f" stroke-width="1.6"/>
+          <circle cx="276" cy="34" r="3.6" fill="#fffbe6"/><circle cx="324" cy="34" r="3.6" fill="#fffbe6"/>
+        </g>
+
+        <!-- plate body -->
+        <rect x="62" y="56" width="476" height="104" rx="20" fill="url(#pFace)" stroke="url(#pGold)" stroke-width="5"/>
+        <rect x="74" y="68" width="452" height="80" rx="14" fill="none" stroke="url(#pGoldSide)" stroke-width="2" opacity=".85"/>
+        <path d="M74 68 q226 -18 452 0" fill="none" stroke="#fffbe6" stroke-width="1.6" opacity=".35"/>
+        <!-- corner gems -->
+        <circle cx="86" cy="82" r="4.5" fill="url(#pGem)"/><circle cx="514" cy="82" r="4.5" fill="url(#pGem)"/>
+        <circle cx="86" cy="134" r="4.5" fill="url(#pGem)"/><circle cx="514" cy="134" r="4.5" fill="url(#pGem)"/>
+        <!-- bottom pendant -->
+        <path d="M300 160 l9 12 l-9 12 l-9 -12 z" fill="url(#pGold)" stroke="#6d3f02" stroke-width="2"/>
+      </svg>
+      <div class="sweep"><i></i></div>
+      <div class="txt">
+        <div class="who" id="who">أبو حمزة</div>
+        <div class="act">دخل الغرفة</div>
+        <div class="chip"><span>✨</span><span>ألعاب نارية ذهبية</span></div>
+      </div>
+    </div>
+    <div class="flash"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="play">▶ تشغيل الدخول</button>
+  <button class="ghost" id="loop">تكرار تلقائي</button>
+  <span class="namebox">الاسم: <input id="nameInput" value="أبو حمزة" maxlength="16"></span>
+</div>
+<p class="meta" id="meta">fx-fireworks-v1.mp4 · 720×1280 · 30fps · 4.2s</p>
+
+<script>
+const fx=document.getElementById('fx'), vid=document.getElementById('fxv'), who=document.getElementById('who'),
+      nameInput=document.getElementById('nameInput'), meta=document.getElementById('meta');
+const DUR=4.23, SRC='fx-fireworks-v1.mp4';
+let timer=null, looping=false;
+
+function play(){
+  clearTimeout(timer);
+  fx.classList.remove('on');
+  void fx.offsetWidth;
+  who.textContent=nameInput.value.trim()||'ضيف';
+  if(vid.getAttribute('src')!==SRC){ vid.setAttribute('src',SRC); }
+  try{ vid.currentTime=0; }catch(e){}
+  const p=vid.play(); if(p&&p.catch) p.catch(()=>{});
+  fx.classList.add('on');
+  timer=setTimeout(()=>{
+    fx.classList.remove('on');
+    vid.pause();
+    if(looping) timer=setTimeout(play,700);
+  }, DUR*1000+80);
+}
+document.getElementById('play').onclick=play;
+document.getElementById('loop').onclick=(e)=>{
+  looping=!looping;
+  e.target.textContent = looping ? 'إيقاف التكرار' : 'تكرار تلقائي';
+  if(looping && !fx.classList.contains('on')) play();
+};
+const q=new URLSearchParams(location.search);
+if(q.get('auto')==='1'){ looping=true; setTimeout(play,350); }
+</script>
+</body>
+</html>
