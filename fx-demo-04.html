@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دخوليات SEMSEM CHAT — معاينة fx-demo-04</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#07050d;color:#efe9ff;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 10px 34px}
+h1{font-size:16px;margin:4px 0 0;color:#d9c9ff;font-weight:700}
+.sub{font-size:11.5px;color:#8b7fa8;margin:0}
+
+.stage{position:relative;width:405px;height:720px;border-radius:26px;overflow:hidden;background:#12091f;
+  box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.07);isolation:isolate}
+.room-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.02) brightness(.9)}
+.room-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;z-index:8;pointer-events:none}
+.topbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:linear-gradient(180deg,rgba(18,6,32,.8),rgba(18,6,32,0))}
+.topbar .roomname{font-size:12px;font-weight:700;color:#ffe9a8}
+.topbar .roomid{font-size:10px;color:#b9a9dd;background:rgba(0,0,0,.35);border-radius:20px;padding:2px 8px}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px}
+.seat{display:flex;flex-direction:column;align-items:center;gap:3px}
+.seat .av{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7c5cff,#2a1450);border:1.5px solid rgba(255,215,120,.5);box-shadow:0 0 10px rgba(124,92,255,.45)}
+.seat.mic .av{border-color:#ffd76b;box-shadow:0 0 14px rgba(255,200,80,.7)}
+.seat span{font-size:8.5px;color:#e7dcff;opacity:.9}
+.bottombar{margin:0 10px 10px;border-radius:16px;padding:8px 10px;background:linear-gradient(180deg,rgba(30,12,50,.9),rgba(14,6,26,.95));display:flex;align-items:center;justify-content:space-between}
+.bottombar .msg{font-size:9.5px;color:#c9bbe8;opacity:.8}
+.bottombar .mic{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd76b,#a8700a);box-shadow:0 0 14px rgba(255,200,80,.6)}
+
+/* ===== full-screen entry effect ===== */
+.fx{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;overflow:hidden}
+.fx.on{opacity:1}
+.scene{position:absolute;inset:-8%;transform:scale(1.22);will-change:transform}
+.fx.on .scene{animation:cam 5.2s cubic-bezier(.2,.7,.25,1) forwards}
+@keyframes cam{0%{transform:scale(1.24) translateY(10px)}55%{transform:scale(1.02) translateY(0)}100%{transform:scale(1.07) translateY(-4px)}}
+
+.sky{position:absolute;inset:0;
+  background:
+    radial-gradient(60% 45% at 50% 42%,rgba(255,214,120,.45),rgba(255,150,30,0) 62%),
+    radial-gradient(70% 55% at 22% 18%,rgba(120,60,255,.5),rgba(60,20,120,0) 60%),
+    radial-gradient(70% 60% at 82% 78%,rgba(255,90,150,.32),rgba(120,10,60,0) 62%),
+    radial-gradient(120% 90% at 50% 50%,#2a1046 0%,#150826 58%,#08040f 100%);
+  animation:hue 5.2s ease-in-out forwards}
+@keyframes hue{0%{filter:saturate(1.1) brightness(.9)}40%{filter:saturate(1.25) brightness(1.12)}100%{filter:saturate(1.05) brightness(1)}}
+
+.rays{position:absolute;left:50%;top:48%;width:150%;height:150%;transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:0;
+  background:conic-gradient(from 0deg,rgba(255,220,140,0) 0deg,rgba(255,220,140,.5) 6deg,rgba(255,220,140,0) 14deg,
+    rgba(255,190,90,0) 40deg,rgba(255,190,90,.42) 47deg,rgba(255,190,90,0) 56deg,
+    rgba(255,240,200,0) 96deg,rgba(255,240,200,.36) 103deg,rgba(255,240,200,0) 112deg,
+    rgba(255,200,120,0) 160deg,rgba(255,200,120,.45) 167deg,rgba(255,200,120,0) 176deg,
+    rgba(255,230,180,0) 224deg,rgba(255,230,180,.4) 231deg,rgba(255,230,180,0) 240deg,
+    rgba(255,210,130,0) 292deg,rgba(255,210,130,.44) 299deg,rgba(255,210,130,0) 308deg,
+    rgba(255,240,210,0) 340deg,rgba(255,240,210,.34) 347deg,rgba(255,240,210,0) 356deg);
+  filter:blur(2px)}
+.fx.on .rays{animation:raysIn 5.2s ease-out forwards}
+@keyframes raysIn{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.7)}
+  18%{opacity:.85}70%{opacity:.6}100%{opacity:0;transform:translate(-50%,-50%) rotate(14deg) scale(1.25)}}
+
+canvas.ptc{position:absolute;inset:0;width:100%;height:100%}
+
+.ring{position:absolute;left:50%;top:50%;width:330px;height:330px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,236,190,0) 46%,rgba(255,214,120,.55) 52%,rgba(255,170,40,0) 62%);
+  filter:blur(6px);opacity:0;mix-blend-mode:screen}
+.fx.on .ring{animation:ringIn 5.2s ease-out forwards}
+@keyframes ringIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+  14%{opacity:1;transform:translate(-50%,-50%) scale(1)}60%{opacity:.5;transform:translate(-50%,-50%) scale(1.12)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+
+/* 3D name */
+.nameWrap{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);perspective:820px;opacity:0}
+.fx.on .nameWrap{animation:nameIn 5.2s cubic-bezier(.16,.9,.2,1) forwards}
+@keyframes nameIn{0%{opacity:0;transform:translate(-50%,-50%) translateY(26px) scale(.72)}
+  12%{opacity:1;transform:translate(-50%,-50%) translateY(0) scale(1.06)}
+  20%{transform:translate(-50%,-50%) scale(1)}
+  74%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  92%{opacity:0;transform:translate(-50%,-50%) scale(1.03) translateY(-8px)}
+  100%{opacity:0}}
+.name3d{position:relative;transform-style:preserve-3d;transform:rotateX(9deg) rotateY(-7deg)}
+.lay{position:absolute;left:0;top:0;right:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  font-weight:900;line-height:1;letter-spacing:.5px;font-size:76px}
+.lay.back{color:#2b1600}
+.lay.front{position:relative;
+  background:linear-gradient(180deg,#fffdf3 0%,#ffe9a6 22%,#ffc247 44%,#f39a12 62%,#ffe6a8 78%,#a86405 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:100% 100%;
+  filter:drop-shadow(0 2px 0 rgba(90,45,0,.85)) drop-shadow(0 0 18px rgba(255,190,70,.75)) drop-shadow(0 0 46px rgba(255,150,30,.45))}
+.lay.shine{position:absolute;inset:0;
+  background:linear-gradient(104deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.95) 48%,rgba(255,255,255,0) 62%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;background-size:280% 100%;background-position:120% 0;
+  mix-blend-mode:screen}
+.fx.on .lay.shine{animation:shine 5.2s ease-out forwards}
+@keyframes shine{0%{background-position:130% 0}12%{background-position:130% 0}34%{background-position:-40% 0}100%{background-position:-40% 0}}
+
+.badge{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);opacity:0;white-space:nowrap;
+  font-size:13px;font-weight:800;color:#2a1400;padding:6px 16px;border-radius:999px;
+  background:linear-gradient(180deg,#fff2c4,#f0b32a 55%,#b8800d);
+  box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 8px 18px rgba(0,0,0,.5),0 0 26px rgba(255,180,60,.55)}
+.fx.on .badge{animation:badgeIn 5.2s ease-out forwards}
+@keyframes badgeIn{0%{opacity:0;transform:translateX(-50%) translateY(12px)}
+  18%{opacity:0}28%{opacity:1;transform:translateX(-50%) translateY(0)}80%{opacity:1}96%{opacity:0}}
+
+.flash{position:absolute;inset:0;background:#fff6dc;opacity:0;mix-blend-mode:screen}
+.fx.on .flash{animation:flash 5.2s ease-out forwards}
+@keyframes flash{0%{opacity:0}3%{opacity:.85}12%{opacity:0}100%{opacity:0}}
+.vig{position:absolute;inset:0;background:radial-gradient(72% 62% at 50% 46%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}
+
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:405px}
+button{cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:#2a1400;border:1px solid rgba(255,255,255,.35);
+  background:linear-gradient(180deg,#ffe9a3,#eab02a 55%,#b8800d);padding:9px 16px;border-radius:11px}
+button.ghost{background:linear-gradient(180deg,#2a1746,#180c2a);color:#f3e9ff;border-color:rgba(255,255,255,.14)}
+.namebox{display:flex;gap:6px;align-items:center;font-size:11.5px;color:#a294c4}
+input{font-family:inherit;font-size:12.5px;color:#fff;background:#150c26;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:8px 10px;width:120px;text-align:center}
+.meta{font-size:11px;color:#7d719a;width:405px;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<h1>دخوليات SEMSEM CHAT — معاينة</h1>
+<p class="sub">fx-demo-04 · دخولية كاملة الشاشة · نسخة تجريبية مش مربوطة باللينك الرئيسي</p>
+
+<div class="stage">
+  <img class="room-bg" src="room-bg-01.jpg" alt="">
+  <div class="room-ui">
+    <div>
+      <div class="topbar"><span class="roomname">👑 غرفة الأصدقاء</span><span class="roomid">ID 100234</span></div>
+      <div class="seats">
+        <div class="seat mic"><div class="av"></div><span>أبو حمزة</span></div>
+        <div class="seat"><div class="av"></div><span>سارة</span></div>
+        <div class="seat"><div class="av"></div><span>محمود</span></div>
+        <div class="seat"><div class="av"></div><span>نور</span></div>
+        <div class="seat"><div class="av"></div><span>كريم</span></div>
+        <div class="seat mic"><div class="av"></div><span>لولو</span></div>
+        <div class="seat"><div class="av"></div><span>زياد</span></div>
+        <div class="seat"><div class="av"></div><span>هبة</span></div>
+      </div>
+    </div>
+    <div class="bottombar"><span class="msg">…</span><span class="mic"></span></div>
+  </div>
+
+  <div class="fx" id="fx">
+    <div class="scene">
+      <div class="sky"></div>
+      <div class="rays"></div>
+      <div class="ring"></div>
+      <canvas class="ptc" id="ptc"></canvas>
+    </div>
+    <div class="nameWrap"><div class="name3d" id="name3d"></div></div>
+    <div class="badge" id="badge">✨ دخل الغرفة</div>
+    <div class="vig"></div>
+    <div class="flash"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="play">▶ تشغيل الدخولية</button>
+  <button class="ghost" id="loop">تكرار تلقائي</button>
+  <span class="namebox">الاسم: <input id="nameInput" value="أبو حمزة" maxlength="16"></span>
+</div>
+<p class="meta" id="meta">CSS 3D + canvas · 5.2s · صوت مع البداية</p>
+<audio id="hit" src="entry-hit.mp3" preload="auto"></audio>
+
+<script>
+const fx=document.getElementById('fx'), name3d=document.getElementById('name3d'),
+      nameInput=document.getElementById('nameInput'), hit=document.getElementById('hit'),
+      badge=document.getElementById('badge');
+const DUR=5.2;
+let looping=false, timer=null, raf=null, t0=0, running=false;
+
+/* ---------- build the 3D name ---------- */
+function buildName(txt){
+  name3d.innerHTML='';
+  const probe=document.createElement('div');
+  probe.className='lay front'; probe.textContent=txt;
+  probe.style.position='relative'; probe.style.visibility='hidden';
+  document.body.appendChild(probe);
+  const w=probe.offsetWidth, h=probe.offsetHeight;
+  let size=76;
+  if(w>360) size=Math.floor(76*360/w);
+  document.body.removeChild(probe);
+  name3d.style.width=w+'px'; name3d.style.height=h+'px';
+  const N=16;
+  for(let i=N;i>=1;i--){
+    const d=document.createElement('div');
+    d.className='lay back';
+    d.textContent=txt;
+    d.style.fontSize=size+'px';
+    d.style.transform='translateZ(-'+(i*2.1).toFixed(1)+'px)';
+    d.style.color = i>N*0.55 ? '#1d0e00' : '#3a1f02';
+    name3d.appendChild(d);
+  }
+  const front=document.createElement('div');
+  front.className='lay front'; front.textContent=txt; front.style.fontSize=size+'px';
+  name3d.appendChild(front);
+  const shine=document.createElement('div');
+  shine.className='lay shine'; shine.textContent=txt; shine.style.fontSize=size+'px';
+  name3d.appendChild(shine);
+}
+
+/* ---------- particles: sparks, bokeh, petals ---------- */
+const cv=document.getElementById('ptc'), ctx=cv.getContext('2d');
+let W=0,H=0,parts=[],petals=[];
+function sizeCanvas(){
+  const r=cv.getBoundingClientRect();
+  cv.width=Math.round(r.width*2); cv.height=Math.round(r.height*2);
+  W=cv.width; H=cv.height;
+}
+function seed(){
+  parts=[]; petals=[];
+  for(let i=0;i<120;i++){
+    const a=Math.random()*Math.PI*2, sp=(0.4+Math.random()*2.4);
+    parts.push({x:W/2,y:H*0.5,vx:Math.cos(a)*sp*(W/500),vy:Math.sin(a)*sp*(H/900)-0.4,
+      r:(1+Math.random()*2.6)*(W/700),life:1,dec:0.004+Math.random()*0.008,
+      hue:Math.random()<0.75?45:290});
+  }
+  for(let i=0;i<26;i++){
+    petals.push({x:Math.random()*W,y:Math.random()*H,vy:0.35+Math.random()*0.9,
+      vx:(Math.random()-0.5)*0.5,rot:Math.random()*6.28,vr:(Math.random()-0.5)*0.05,
+      s:(6+Math.random()*10)*(W/700),a:0.25+Math.random()*0.5});
+  }
+}
+function drawPetals(dt){
+  for(const p of petals){
+    p.y+=p.vy*dt*60; p.x+=p.vx*dt*60; p.rot+=p.vr*dt*60;
+    if(p.y>H+30){p.y=-30;p.x=Math.random()*W;}
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+    const g=ctx.createLinearGradient(0,-p.s,0,p.s);
+    g.addColorStop(0,'rgba(255,236,170,'+p.a+')');
+    g.addColorStop(1,'rgba(214,120,20,'+(p.a*0.7)+')');
+    ctx.fillStyle=g;
+    ctx.beginPath();
+    ctx.moveTo(0,-p.s);
+    ctx.quadraticCurveTo(p.s*0.9,-p.s*0.2,0,p.s);
+    ctx.quadraticCurveTo(-p.s*0.9,-p.s*0.2,0,-p.s);
+    ctx.fill(); ctx.restore();
+  }
+}
+function drawSparks(dt,age){
+  for(const p of parts){
+    if(p.life<=0) continue;
+    p.x+=p.vx*dt*60; p.y+=p.vy*dt*60; p.vy+=0.012*dt*60; p.life-=p.dec*dt*60;
+    const a=Math.max(0,p.life);
+    const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*6);
+    const c=p.hue===45?'255,205,110':'190,140,255';
+    g.addColorStop(0,'rgba('+c+','+(0.95*a)+')');
+    g.addColorStop(1,'rgba('+c+',0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*6,0,6.283); ctx.fill();
+  }
+}
+function frame(ts){
+  if(!running) return;
+  if(!t0) t0=ts;
+  const dt=Math.min(0.05,(ts-t0)/1000);
+  ctx.clearRect(0,0,W,H);
+  drawPetals(dt); drawSparks(dt,dt);
+  raf=requestAnimationFrame(frame);
+}
+
+/* ---------- play ---------- */
+function play(){
+  clearTimeout(timer);
+  cancelAnimationFrame(raf);
+  fx.classList.remove('on');
+  void fx.offsetWidth;
+  const nm=(nameInput.value.trim()||'ضيف');
+  buildName(nm);
+  badge.textContent='✨ '+nm+' دخل الغرفة';
+  sizeCanvas(); seed();
+  t0=0; running=true; raf=requestAnimationFrame(frame);
+  fx.classList.add('on');
+  try{ hit.currentTime=0; hit.volume=0.85; const p=hit.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){}
+  timer=setTimeout(()=>{
+    fx.classList.remove('on'); running=false; cancelAnimationFrame(raf);
+    if(looping) timer=setTimeout(play,900);
+  }, DUR*1000+120);
+}
+document.getElementById('play').onclick=play;
+document.getElementById('loop').onclick=(e)=>{
+  looping=!looping;
+  e.target.textContent = looping ? 'إيقاف التكرار' : 'تكرار تلقائي';
+  if(looping && !fx.classList.contains('on')) play();
+};
+nameInput.addEventListener('change',()=>{ if(!fx.classList.contains('on')) buildName(nameInput.value.trim()||'ضيف'); });
+buildName('أبو حمزة');
+const q=new URLSearchParams(location.search);
+if(q.get('auto')==='1'){ looping=true; setTimeout(play,400); }
+</script>
+</body>
+</html>
