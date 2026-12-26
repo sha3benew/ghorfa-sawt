@@ -72,6 +72,16 @@ input{font-family:inherit;font-size:12.5px;color:#fff;background:#150c26;border:
 @keyframes dimIn{0%{opacity:0}8%{opacity:1}78%{opacity:1}100%{opacity:0}}
 .svgaBox{position:absolute;inset:0;width:100%;height:100%}
 .svgaBox canvas{width:100%!important;height:100%!important;display:block}
+
+.bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:8px;border:none;border-radius:22px;padding:18px 26px;
+  background:linear-gradient(180deg,rgba(58,28,8,.92),rgba(26,12,4,.95));color:#ffe9a8;
+  box-shadow:0 0 0 1px rgba(255,214,120,.55),0 16px 40px rgba(0,0,0,.6),0 0 40px rgba(255,170,40,.25);
+  font-family:inherit;font-weight:800;font-size:15px}
+.bigplay .ico{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#3a1c00;
+  background:linear-gradient(180deg,#ffe9a3,#eab02a 55%,#b8800d);box-shadow:0 0 22px rgba(255,190,70,.7)}
+.bigplay small{font-size:10.5px;font-weight:600;color:#c9b68a}
+.bigplay.hide{display:none}
 </style>
 </head>
 <body>
@@ -97,6 +107,7 @@ input{font-family:inherit;font-size:12.5px;color:#fff;background:#150c26;border:
     <div class="bottombar"><span class="msg">…</span><span class="mic"></span></div>
   </div>
 
+  <button class="bigplay" id="bigplay"><span class="ico">▶</span>دوس للتشغيل<small>الصوت شغال</small></button>
   <div class="fx" id="fx">
     <div class="dim"></div>
     <div id="svgaBox" class="svgaBox"></div>
@@ -114,46 +125,74 @@ input{font-family:inherit;font-size:12.5px;color:#fff;background:#150c26;border:
 <p class="meta" id="meta">SVGA 2.0 · 250×386 · 8 fps · 56 frames · 7.0s · صوت مدمج</p>
 <p class="meta">VoltKit gift GFT-0064 «Thunder Tiger King» — free gift licence: use in your own apps, no reselling or sharing the file itself.</p>
 
+<audio id="sfx" src="entry-tiger.mp3" preload="auto" playsinline></audio>
 <script src="svga.min.js"></script>
 <script>
 (function(){
   var fx=document.getElementById('fx'), box=document.getElementById('svgaBox');
   var nm=document.getElementById('nm'), chip=document.getElementById('chip'), meta=document.getElementById('meta');
-  var nameInput=document.getElementById('nameInput');
-  var player=null, timer1=null, timer2=null, busy=false, looping=false;
+  var nameInput=document.getElementById('nameInput'), bigplay=document.getElementById('bigplay');
+  var sfx=document.getElementById('sfx');
+  var player=null, timer1=null, timer2=null, busy=false, looping=false, unlocked=false;
   var DUR=7000, FADE=650;
+
+  // iOS/Android audio unlock: resume context and play a silent buffer on the first touch
+  function unlockAudio(){
+    if(unlocked) return; unlocked=true;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC){ var ctx=new AC(); if(ctx.state==='suspended') ctx.resume();
+        var buf=ctx.createBuffer(1,1,22050); var src=ctx.createBufferSource();
+        src.buffer=buf; src.connect(ctx.destination); src.start(0); }
+    }catch(e){}
+    try{ sfx.muted=false; sfx.load(); }catch(e){}
+  }
+  ['pointerdown','touchstart','click','keydown'].forEach(function(ev){
+    document.addEventListener(ev, unlockAudio, {once:false, passive:true});
+  });
 
   function ensurePlayer(){
     if(player) return player;
     player=new SVGA.Player('#svgaBox');
-    player.loops=1;
-    player.clearsAfterStop=true;
+    player.loops=1; player.clearsAfterStop=true;
     try{ player.setContentMode('AspectFit'); }catch(e){}
     return player;
   }
 
   function start(){
     if(busy) return; busy=true;
+    unlockAudio();
+    bigplay.classList.add('hide');
     nm.textContent=(nameInput.value||'أبو حمزة').trim()||'أبو حمزة';
     fx.classList.add('on');
-    box.innerHTML='';
-    player=null;
+    box.innerHTML=''; player=null;
+
+    // sound: our own mp3, started on the same tap as the animation
+    try{
+      sfx.pause(); sfx.currentTime=0; sfx.muted=false; sfx.volume=1;
+      var pr=sfx.play();
+      if(pr&&pr.catch) pr.catch(function(err){ meta.textContent='الصوت متوقف: '+err.name; });
+    }catch(e){}
+
     var p=ensurePlayer();
     var parser=new SVGA.Parser();
-    meta.textContent='SVGA 2.0 · 250×386 · 8 fps · 56 frames · 7.0s · صوت مدمج';
-    parser.load('entry-tiger.svga?v=1', function(item){
+    parser.load('entry-tiger-silent.svga?v=1', function(item){
       p.setVideoItem(item);
       try{ p.setContentMode('AspectFit'); }catch(e){}
       p.startAnimation();
-      meta.textContent='SVGA 2.0 · 250×386 · 8 fps · 56 frames · 7.0s · صوت مدمج · يعمل';
     }, function(err){
       meta.textContent='فشل تحميل ملف SVGA: '+(err&&err.message?err.message:err);
     });
+
     clearTimeout(timer1); clearTimeout(timer2);
     timer1=setTimeout(function(){ fx.classList.remove('on'); }, DUR);
-    timer2=setTimeout(function(){ busy=false; box.innerHTML=''; player=null; if(looping) start(); }, DUR+FADE);
+    timer2=setTimeout(function(){
+      busy=false; box.innerHTML=''; player=null;
+      if(looping){ start(); } else { bigplay.classList.remove('hide'); }
+    }, DUR+FADE);
   }
 
+  bigplay.addEventListener('click', function(e){ e.preventDefault(); start(); });
   document.getElementById('play').addEventListener('click', start);
   document.getElementById('loop').addEventListener('click', function(){
     looping=!looping; this.textContent = looping ? 'إيقاف التكرار' : 'تكرار تلقائي'; if(looping) start();
