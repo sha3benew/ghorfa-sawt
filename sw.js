@@ -1,7 +1,7 @@
 /* SEMSEM CHAT service worker — v1 (2026-12-28)
    شبكة أولًا لصفحات التطبيق: مفيش نسخة قديمة بتتخدم من الكاش.
    الكاش بيتستخدم بس لو النت قطع. */
-const CACHE = 'samar-sw-v2';
+const CACHE = 'samar-sw-v3';
 const SHELL = ['./icon-samar-192.png', './icon-samar-512.png', './manifest.webmanifest'];
 
 self.addEventListener('install', function (e) {
