@@ -4,7 +4,7 @@
   "description": "غرف صوتية عربية — Samar CHAT",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./start.html",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "display_override": [
