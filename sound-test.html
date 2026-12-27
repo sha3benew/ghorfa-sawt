@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اختبار الصوت — SEMSEM CHAT</title>
+<style>
+  html,body{margin:0;padding:0;background:#0d0b14;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px;box-sizing:border-box}
+  h1{font-size:20px;font-weight:800;margin:0;opacity:.92}
+  .card{width:100%;max-width:540px;background:#17131f;border:1px solid #2c2440;border-radius:18px;padding:16px;box-sizing:border-box}
+  button{width:100%;border:0;border-radius:16px;padding:22px 16px;font-size:22px;font-weight:800;color:#160f22;background:linear-gradient(180deg,#ffd76a,#f5a623);font-family:inherit;cursor:pointer}
+  button:active{transform:scale(.99)}
+  .out{margin-top:12px;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:#cfc9de;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;min-height:20px}
+  .hint{font-size:13px;color:#8d86a3;text-align:center;max-width:540px;line-height:1.7}
+</style>
+</head>
+<body>
+  <h1>اختبار الصوت</h1>
+  <div class="card">
+    <button type="button" id="btnTiger">دوس تسمع صوت النمر</button>
+    <div class="out" id="outTiger"></div>
+  </div>
+  <div class="card">
+    <button type="button" id="btnLion">دوس تسمع صوت الهدية (أسد)</button>
+    <div class="out" id="outLion"></div>
+  </div>
+  <div class="hint">صوّت الموبايل على أعلى درجة، وشيل وضع الصامت، وبعدين دوس.</div>
+<script>
+(function () {
+  var base = location.origin + location.pathname.replace(/[^\/]*$/, '');
+  function stamp() { return new Date().toTimeString().slice(0, 8); }
+  function run(out, url) {
+    out.textContent = '';
+    function line(s) { out.textContent += s + '\n'; }
+    line('[' + stamp() + '] file: ' + url);
+    var el = new Audio();
+    el.preload = 'auto';
+    el.volume = 1;
+    el.muted = false;
+    el.src = url;
+    el.addEventListener('error', function () {
+      var e = el.error;
+      line('element error: code=' + (e ? e.code : '?') + ' ' + (e && e.message ? e.message : ''));
+    });
+    line('start: muted=' + el.muted + ' volume=' + el.volume + ' readyState=' + el.readyState);
+    var p = null;
+    try { p = el.play(); } catch (err) {
+      line('play() THREW: ' + (err && err.name) + ' - ' + (err && err.message));
+    }
+    if (p && p.then) {
+      p.then(function () { line('play() RESOLVED'); })
+       .catch(function (err) { line('play() REJECTED: ' + (err && err.name) + ' - ' + (err && err.message)); });
+    } else if (p === undefined && !out.textContent) {
+      line('play() returned undefined');
+    }
+    setTimeout(function () {
+      line('+1s: currentTime=' + el.currentTime.toFixed(2) +
+           ' duration=' + (isFinite(el.duration) ? el.duration.toFixed(2) : String(el.duration)) +
+           ' paused=' + el.paused + ' muted=' + el.muted + ' volume=' + el.volume +
+           ' readyState=' + el.readyState + ' playing=' + (!el.paused && el.currentTime > 0));
+    }, 1000);
+    setTimeout(function () {
+      line('+3s: currentTime=' + el.currentTime.toFixed(2) + ' paused=' + el.paused + ' ended=' + el.ended);
+    }, 3000);
+  }
+  document.getElementById('btnTiger').addEventListener('click', function () {
+    run(document.getElementById('outTiger'), base + 'entries/entry-tiger.mp3');
+  });
+  document.getElementById('btnLion').addEventListener('click', function () {
+    run(document.getElementById('outLion'), base + 'gift-lion-sound.mp3');
+  });
+})();
+</script>
+</body>
+</html>
