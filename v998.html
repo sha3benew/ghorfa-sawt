@@ -17581,13 +17581,13 @@ body.fruit-open #roomMiniDock{display:none!important;visibility:hidden!important
       localStorage.setItem('ghorfa_owner_seen','1');
       localStorage.setItem('ghorfa_signed_email',OWNER_EMAIL);
     }catch(e){}
-    if((localStorage.getItem('ghorfa_account_id')||'')!=='1111'){
+    if((localStorage.getItem('ghorfa_account_id')||'')!=='1000'){
       try{
-        localStorage.setItem('ghorfa_account_id','1111');
+        localStorage.setItem('ghorfa_account_id','1000');
         localStorage.setItem('ghorfa_vip_level','8');
         if(localStorage.getItem('ghorfa_vip_badge')===null) localStorage.setItem('ghorfa_vip_badge','1');
       }catch(e){}
-      document.dispatchEvent(new CustomEvent('ghorfa:accountid',{detail:{id:'1111'}}));
+      document.dispatchEvent(new CustomEvent('ghorfa:accountid',{detail:{id:'1000'}}));
       try{ location.reload(); }catch(e){}
     }
   }
@@ -17636,15 +17636,15 @@ window.__arOnly = function(m){
     if(getId()==='1111' && e.toLowerCase()==='semsem.play.t1@example.com'){ try{ localStorage.setItem('ghorfa_owner_email',e); localStorage.setItem('ghorfa_owner_seen','1'); }catch(x){} }
   }
   function applyOwner(){
-    var was=getId()!=='1111';
-    setId('1111');
+    var was=getId()!=='1000';
+    setId('1000');
     try{
       localStorage.setItem('ghorfa_owner_seen','1');
       localStorage.setItem('ghorfa_vip_level','8');
       if(localStorage.getItem('ghorfa_vip_badge')===null) localStorage.setItem('ghorfa_vip_badge','1');
       var e=signedEmail(); if(e) localStorage.setItem('ghorfa_owner_email',e);
     }catch(x){}
-    document.dispatchEvent(new CustomEvent('ghorfa:accountid',{detail:{id:'1111'}}));
+    document.dispatchEvent(new CustomEvent('ghorfa:accountid',{detail:{id:'1000'}}));
     return was;
   }
   function canClaim(){
@@ -17664,9 +17664,9 @@ window.__arOnly = function(m){
         fired=true;
         if(!canClaim()){ if(window.toast) toast('الرقم ده بيتغيّر من حساب صاحبه بس'); return; }
         applyOwner();
-        if(window.toast) toast('رجّعت رقمك 1111');
+        if(window.toast) toast('رجّعت رقمك 1000');
         try{ if(window.ghorfaSyncRoomVip) window.ghorfaSyncRoomVip(); }catch(e){}
-        try{ document.getElementById('profIdNum').textContent='1111'; }catch(e){}
+        try{ document.getElementById('profIdNum').textContent='1000'; }catch(e){}
       },1200);
     }
     function cancel(){ if(t){ clearTimeout(t); t=null; } }
@@ -17695,7 +17695,7 @@ window.__arOnly = function(m){
       if(!n) return;
       if(n.textContent!==id) n.textContent=id;
       var box=n.parentElement;
-      if(box){ var plain=String(id)!=='1111'; if(plain!==box.classList.contains('id-plain')) box.classList.toggle('id-plain',plain); }
+      if(box){ var plain=(String(id)!=='1111' && String(id)!=='1000'); if(plain!==box.classList.contains('id-plain')) box.classList.toggle('id-plain',plain); }
     });
   }
   setInterval(sync,500); document.addEventListener('DOMContentLoaded',sync); sync();
@@ -17725,7 +17725,7 @@ window.__arOnly = function(m){
 <script id="v354-owner">
 (function(){
   function myId(){ try{ return localStorage.getItem('ghorfa_account_id')||'1111'; }catch(e){ return '1111'; } }
-  function isOwner(){ return myId()==='1111'; }
+  function isOwner(){ var i=myId(); return i==='1111' || i==='1000'; }
   function db(){ return (window.firebase&&firebase.database)?firebase.database():null; }
   function toast(msg){ if(window.__arOnly) msg=window.__arOnly(msg); var t=document.createElement('div'); t.textContent=msg;
     t.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2b1a44;color:#ffe9c4;padding:10px 16px;border-radius:12px;border:1px solid #6b4a94;font-size:12px;z-index:4000;max-width:86vw;text-align:center';
@@ -19873,7 +19873,7 @@ body{-webkit-overflow-scrolling:touch}
   function apply(rec){
     if(!rec) return;
     /* v602: the owner keeps 1111 whatever the record says */
-    try{ var au1=firebase.auth().currentUser||{}; if(au1.uid==='f34Ba0uvWcaZOOXyZR7YaWLbQQ93' || String(au1.email||'').toLowerCase()==='semsem.play.t1@example.com'){ try{ localStorage.setItem('ghorfa_account_id','1111'); }catch(e9){} return; } }catch(e8){}
+    try{ var au1=firebase.auth().currentUser||{}; if(au1.uid==='f34Ba0uvWcaZOOXyZR7YaWLbQQ93' || String(au1.email||'').toLowerCase()==='semsem.play.t1@example.com'){ try{ localStorage.setItem('ghorfa_account_id','1000'); }catch(e9){} return; } }catch(e8){}
     var recId = rec.accId==null ? '' : String(rec.accId).trim();
     var recTs = Number(rec.accIdTs||0)||0;
     if(!recId || !recTs) return;
@@ -22035,7 +22035,7 @@ html body #seatMenu .sm-row.me492row b{color:#ffe9c4}
       if(v===null||v===undefined||v==='') return;
       var id=String(v); lastId=id;
       /* v602: the owner's number is his identity, never the record's value */
-      try{ var au0=firebase.auth().currentUser||{}; if(au0.uid==='f34Ba0uvWcaZOOXyZR7YaWLbQQ93' || String(au0.email||'').toLowerCase()==='semsem.play.t1@example.com'){ id='1111'; } }catch(e0){}
+      try{ var au0=firebase.auth().currentUser||{}; if(au0.uid==='f34Ba0uvWcaZOOXyZR7YaWLbQQ93' || String(au0.email||'').toLowerCase()==='semsem.play.t1@example.com'){ id='1000'; } }catch(e0){}
       try{ if(localStorage.getItem('ghorfa_account_id')!==id) localStorage.setItem('ghorfa_account_id', id); }catch(e){}
       try{ if(localStorage.getItem('ghorfa_account_id_uid')!==u) localStorage.setItem('ghorfa_account_id_uid', u); }catch(e){}
       var n=document.getElementById('profIdNum');
@@ -23277,10 +23277,10 @@ window.__uidNow = function(){ try{ var u=firebase.auth().currentUser; return (u&
   }
   function force(){
     if(!isOwner()) return;
-    try{ if(localStorage.getItem(K)!=='1111') localStorage.setItem(K,'1111'); }catch(e){}
+    try{ if(localStorage.getItem(K)!=='1000') localStorage.setItem(K,'1000'); }catch(e){}
     ['profIdNum','roomCode'].forEach(function(id){
       var n=document.getElementById(id); if(!n) return;
-      if(n.textContent!=='1111') n.textContent='1111';
+      if(n.textContent!=='1000') n.textContent='1000';
       var b=n.parentElement; if(b && b.classList.contains('id-plain')) b.classList.remove('id-plain');
     });
     var plain=document.querySelectorAll('.id-plain');
