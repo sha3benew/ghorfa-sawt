@@ -1,7 +1,7 @@
 /* SEMSEM CHAT service worker — v1 (2026-12-28)
    شبكة أولًا لصفحات التطبيق: مفيش نسخة قديمة بتتخدم من الكاش.
    الكاش بيتستخدم بس لو النت قطع. */
-const CACHE = 'samar-sw-v3';
+const CACHE = 'samar-sw-v4';
 const SHELL = ['./icon-samar-192.png', './icon-samar-512.png', './manifest.webmanifest'];
 
 self.addEventListener('install', function (e) {
@@ -23,6 +23,12 @@ self.addEventListener('fetch', function (e) {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // v582: ملف رقم البناء — شبكة دايمًا، ممنوع يتخزن في الكاش
+  if (url.pathname.slice(-12) === '/version.txt') {
+    e.respondWith(fetch(req, { cache: 'no-store' }).catch(function () { return fetch(req); }));
+    return;
+  }
 
   const isDoc = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
 
