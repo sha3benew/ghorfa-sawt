@@ -23219,7 +23219,7 @@ window.__uidNow = function(){ try{ var u=firebase.auth().currentUser; return (u&
     if(busy || e.touches.length!==1) return;
     if(topY()>0 || sheetOpen()) { pulling=false; return; }
     sy=e.touches[0].clientY; sx=e.touches[0].clientX; dist=0; pulling=true;
-  }, {passive:true});
+  }, {passive:true, capture:true});
 
   document.addEventListener('touchmove', function(e){
     if(!pulling || busy || e.touches.length!==1) return;
@@ -23231,17 +23231,17 @@ window.__uidNow = function(){ try{ var u=firebase.auth().currentUser; return (u&
     dist=Math.min(MAXD, dy*0.55);
     place(dist);
     say(dist>=TH? 'سيب عشان تحدّث' : 'اسحب للتحديث');
-  }, {passive:false});
+  }, {passive:false, capture:true});
 
   document.addEventListener('touchend', function(){
     if(!pulling) return;
     var d=dist; pulling=false;
     if(d>=TH) refresh(); else { dist=0; close(); }
-  }, {passive:true});
+  }, {passive:true, capture:true});
 
   document.addEventListener('touchcancel', function(){
     if(!pulling) return; pulling=false; dist=0; close();
-  }, {passive:true});
+  }, {passive:true, capture:true});
 
   window.addEventListener('pageshow', function(){ if(busy && ind){ if(ind) ind.classList.remove('busy'); close(); busy=false; dist=0; } });
   window.__ptrRefresh = refresh;
