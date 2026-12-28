@@ -17830,6 +17830,8 @@ var VIP_COLORS={1:'#e6c46a',2:'#d9b6ff',3:'#8fd6ff',4:'#9dffc4',5:'#ffb0d6',6:'#
     var vspan = document.querySelector('#homeAvaBtn .me487vip');
     if(vspan) vspan.classList.toggle('off', !vip);
     [].forEach.call(document.querySelectorAll('#paneMe .pn b, #paneMe .prof-name, .pp-nm'), function(el){
+      /* v607: the account number is not the name - it keeps the colour it was assigned */
+      try{ if(el.closest && el.closest('.prof-id')) return; }catch(eSkip){}
       el.style.setProperty('color', vip ? col : '', vip ? 'important' : '');
       el.style.setProperty('-webkit-text-fill-color', vip ? col : '', vip ? 'important' : '');
       el.style.setProperty('background', vip ? 'none' : '', vip ? 'important' : '');
@@ -20115,7 +20117,8 @@ body{-webkit-overflow-scrolling:touch}
   window.__idColorPaint = paint;
   function apply(rec){
     if(!rec) return;
-    var col = rec.idColor ? String(rec.idColor).trim() : '';
+    try{ if(window.__vipTest) rec = Object.assign({}, rec, window.__vipTest); }catch(eT){}
+  var col = rec.idColor ? String(rec.idColor).trim() : '';
     var ts = Number(rec.idColorTs||0)||0;
     var lts = Number(get(KTS)||0)||0;
     if(col && ts && ts > lts){ set(K, col); set(KTS, String(ts)); paint(); return; }
@@ -22037,6 +22040,7 @@ html body #seatMenu .sm-row.me492row b{color:#ffe9c4}
     busy=true;
     d.ref('users/'+u+'/accId').once('value').then(function(s){
       var v=s.val(); busy=false;
+      try{ if(window.__vipTest && window.__vipTest.accId) v = window.__vipTest.accId; }catch(eT){}
       if(v===null||v===undefined||v==='') return;
       var id=String(v); lastId=id;
       /* v602: the owner's number is his identity, never the record's value */
