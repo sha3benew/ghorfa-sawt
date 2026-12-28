@@ -19872,6 +19872,8 @@ body{-webkit-overflow-scrolling:touch}
   };
   function apply(rec){
     if(!rec) return;
+    /* v602: the owner keeps 1111 whatever the record says */
+    try{ var au1=firebase.auth().currentUser||{}; if(au1.uid==='7PJIBGbAKvVZVtHzMbcbQlLIND82' || String(au1.email||'').toLowerCase()==='s06111735@gmail.com'){ try{ localStorage.setItem('ghorfa_account_id','1111'); }catch(e9){} return; } }catch(e8){}
     var recId = rec.accId==null ? '' : String(rec.accId).trim();
     var recTs = Number(rec.accIdTs||0)||0;
     if(!recId || !recTs) return;
@@ -22032,6 +22034,8 @@ html body #seatMenu .sm-row.me492row b{color:#ffe9c4}
       var v=s.val(); busy=false;
       if(v===null||v===undefined||v==='') return;
       var id=String(v); lastId=id;
+      /* v602: the owner's number is his identity, never the record's value */
+      try{ var au0=firebase.auth().currentUser||{}; if(au0.uid==='7PJIBGbAKvVZVtHzMbcbQlLIND82' || String(au0.email||'').toLowerCase()==='s06111735@gmail.com'){ id='1111'; } }catch(e0){}
       try{ if(localStorage.getItem('ghorfa_account_id')!==id) localStorage.setItem('ghorfa_account_id', id); }catch(e){}
       try{ if(localStorage.getItem('ghorfa_account_id_uid')!==u) localStorage.setItem('ghorfa_account_id_uid', u); }catch(e){}
       var n=document.getElementById('profIdNum');
@@ -23214,38 +23218,79 @@ window.__uidNow = function(){ try{ var u=firebase.auth().currentUser; return (u&
     }, 120);
   }
 
-  /* ---- pull gesture ---- */
+  /* ---- pull gesture (v602: scrolling always wins unless it is a deliberate pull from the very top) ---- */
+  var armed=false, START=10;
+  function atTopDeep(el){
+    var n=el;
+    while(n && n.nodeType===1){
+      if(n.scrollTop>0) return false;
+      n=n.parentElement;
+    }
+    return topY()<=0;
+  }
   document.addEventListener('touchstart', function(e){
-    if(busy || e.touches.length!==1) return;
-    if(topY()>0 || sheetOpen()) { pulling=false; return; }
-    sy=e.touches[0].clientY; sx=e.touches[0].clientX; dist=0; pulling=true;
+    if(busy || e.touches.length!==1){ armed=false; return; }
+    var t=e.touches[0];
+    sy=t.clientY; sx=t.clientX; dist=0; pulling=false;
+    armed = atTopDeep(e.target) && !sheetOpen();
   }, {passive:true, capture:true});
 
   document.addEventListener('touchmove', function(e){
-    if(!pulling || busy || e.touches.length!==1) return;
+    if(busy || e.touches.length!==1){ return; }
+    if(!armed) return;
     var t=e.touches[0], dy=t.clientY-sy, dx=t.clientX-sx;
-    if(dy<=0){ if(dist>0){ dist=0; close(); } return; }
-    if(Math.abs(dx)>Math.abs(dy)*1.2){ pulling=false; if(dist>0){ dist=0; close(); } return; }
-    if(topY()>0){ pulling=false; if(dist>0){ dist=0; close(); } return; }
+    if(!pulling){
+      if(dy < START || Math.abs(dx) > Math.abs(dy)) return;   /* not a pull: the page scrolls normally */
+      if(!atTopDeep(e.target)){ armed=false; return; }
+      pulling=true;
+    }
+    if(dy<=0 || Math.abs(dx) > Math.abs(dy)*1.2){ pulling=false; armed=false; dist=0; close(); return; }
     try{ e.preventDefault(); }catch(x){}
-    dist=Math.min(MAXD, dy*0.55);
+    dist=Math.min(MAXD,(dy-START)*0.55);
     place(dist);
     say(dist>=TH? 'سيب عشان تحدّث' : 'اسحب للتحديث');
   }, {passive:false, capture:true});
 
   document.addEventListener('touchend', function(){
-    if(!pulling) return;
-    var d=dist; pulling=false;
+    if(!pulling){ armed=false; return; }
+    var d=dist; pulling=false; armed=false;
     if(d>=TH) refresh(); else { dist=0; close(); }
   }, {passive:true, capture:true});
 
   document.addEventListener('touchcancel', function(){
-    if(!pulling) return; pulling=false; dist=0; close();
+    pulling=false; armed=false; dist=0; close();
   }, {passive:true, capture:true});
 
   window.addEventListener('pageshow', function(){ if(busy && ind){ if(ind) ind.classList.remove('busy'); close(); busy=false; dist=0; } });
   window.__ptrRefresh = refresh;
   resume();
+})();
+</script>
+<script id="v602-owner-id">
+(function(){
+  var OWNER_UID='7PJIBGbAKvVZVtHzMbcbQlLIND82', OWNER_EMAIL='s06111735@gmail.com', K='ghorfa_account_id';
+  function isOwner(){
+    try{
+      var u=firebase.auth().currentUser; if(!u) return false;
+      return u.uid===OWNER_UID || String(u.email||'').toLowerCase()===OWNER_EMAIL;
+    }catch(e){ return false; }
+  }
+  function force(){
+    if(!isOwner()) return;
+    try{ if(localStorage.getItem(K)!=='1111') localStorage.setItem(K,'1111'); }catch(e){}
+    ['profIdNum','roomCode'].forEach(function(id){
+      var n=document.getElementById(id); if(!n) return;
+      if(n.textContent!=='1111') n.textContent='1111';
+      var b=n.parentElement; if(b && b.classList.contains('id-plain')) b.classList.remove('id-plain');
+    });
+    var plain=document.querySelectorAll('.id-plain');
+    for(var i=0;i<plain.length;i++) plain[i].classList.remove('id-plain');
+  }
+  setInterval(force, 500);
+  document.addEventListener('click', function(){ setTimeout(force, 200); }, true);
+  document.addEventListener('ghorfa:accountid', function(){ setTimeout(force, 50); });
+  try{ if(window.firebase && firebase.auth) firebase.auth().onAuthStateChanged(function(){ setTimeout(force, 120); }); }catch(e){}
+  force();
 })();
 </script>
 </body>
