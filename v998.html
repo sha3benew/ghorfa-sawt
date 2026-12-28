@@ -23122,7 +23122,7 @@ window.__uidNow = function(){ try{ var u=firebase.auth().currentUser; return (u&
   setInterval(check, 15000);   /* v600: فحص كل 15 ثانية عشان التحديث يوصل على طول */
 })();
 </script>
-<style id="ptr601-css">html,body{overscroll-behavior-y:contain;overscroll-behavior-x:contain}#ptr601bar{position:fixed;left:50%;top:0;z-index:2147483000;transform:translate(-50%,-46px);display:flex;align-items:center;gap:8px;background:#2b1a44;color:#ffe9c4;border:1px solid #6b4a94;border-bottom-left-radius:14px;border-bottom-right-radius:14px;padding:8px 14px;font:700 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 18px #0008;pointer-events:none;white-space:nowrap}#ptr601bar .d{width:9px;height:9px;border-radius:50%;background:#ffd88a;box-shadow:0 0 0 0 rgba(255,216,138,.6);flex:0 0 auto}#ptr601bar.busy .d{animation:ptr601spin .9s linear infinite}@keyframes ptr601spin{0%{box-shadow:0 0 0 0 rgba(255,216,138,.75)}100%{box-shadow:0 0 0 9px rgba(255,216,138,0)}}</style>
+<style id="ptr601-css">html{overscroll-behavior-y:contain}#paneMe{padding-bottom:calc(158px + env(safe-area-inset-bottom))!important}#ptr601bar{position:fixed;left:50%;top:0;z-index:2147483000;transform:translate(-50%,-46px);display:flex;align-items:center;gap:8px;background:#2b1a44;color:#ffe9c4;border:1px solid #6b4a94;border-bottom-left-radius:14px;border-bottom-right-radius:14px;padding:8px 14px;font:700 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 18px #0008;pointer-events:none;white-space:nowrap}#ptr601bar .d{width:9px;height:9px;border-radius:50%;background:#ffd88a;box-shadow:0 0 0 0 rgba(255,216,138,.6);flex:0 0 auto}#ptr601bar.busy .d{animation:ptr601spin .9s linear infinite}@keyframes ptr601spin{0%{box-shadow:0 0 0 0 rgba(255,216,138,.75)}100%{box-shadow:0 0 0 9px rgba(255,216,138,0)}}</style>
 <script id="ptr601">
 (function(){
   if (window.__ptrInstalled) return; window.__ptrInstalled = 1;
@@ -23219,7 +23219,7 @@ window.__uidNow = function(){ try{ var u=firebase.auth().currentUser; return (u&
   }
 
   /* ---- pull gesture (v602: scrolling always wins unless it is a deliberate pull from the very top) ---- */
-  var armed=false, START=10;
+  var armed=false, START=14;
   function atTopDeep(el){
     var n=el;
     while(n && n.nodeType===1){
@@ -23232,7 +23232,8 @@ window.__uidNow = function(){ try{ var u=firebase.auth().currentUser; return (u&
     if(busy || e.touches.length!==1){ armed=false; return; }
     var t=e.touches[0];
     sy=t.clientY; sx=t.clientX; dist=0; pulling=false;
-    armed = atTopDeep(e.target) && !sheetOpen();
+    var onBar=false; try{ onBar=!!(e.target.closest && (e.target.closest('.tabbar')||e.target.closest('#pwaBar'))); }catch(x){}
+    armed = !onBar && atTopDeep(e.target) && !sheetOpen();
   }, {passive:true, capture:true});
 
   document.addEventListener('touchmove', function(e){
