@@ -1,18 +1,29 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Samar CHAT</title><script>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samar CHAT</title>
+<script>
 (function(){
-  /* FALLBACK = a build that is compatible with the CURRENT database rules.
-     Rule: on every publish, bump this to the version that was live until that publish.
-     Bumped 2026-12-29 (v646): v588/v611 were pre-28/12 rules (rooms, friendRequests, accId) -> v645. */
-  var FALLBACK='v646';
-  var jumped=false;
-  function go(v){ if(jumped) return; jumped=true; location.replace('./'+v+'.html'+location.search+location.hash); }
-  function pick(t){ var v=(t||'').trim().split(/\s+/)[0]; return /^v[0-9]{3,4}$/.test(v)?v:FALLBACK; }
-  var timer=setTimeout(function(){ go(FALLBACK); },2200);
-  try{
-    fetch('version.txt?t='+Date.now(),{cache:'no-store',credentials:'same-origin'})
-      .then(function(r){ return r.ok ? r.text() : FALLBACK; })
-      .then(function(t){ clearTimeout(timer); go(pick(t)); })
-      .catch(function(){ clearTimeout(timer); go(FALLBACK); });
-  }catch(e){ clearTimeout(timer); go(FALLBACK); }
+ /* FALLBACK = a build that is compatible with the CURRENT database rules.
+    v712 works with the rules published on 2026-12-30. */
+ var FALLBACK='v712';
+ var jumped=false, target='';
+ function go(v){ if(jumped) return; jumped=true; target=v; location.replace('./'+v+'.html'+location.search+location.hash); }
+ function pick(t){ var v=(t||'').trim().split(/\s+/)[0]; return /^v[0-9]{3,4}$/.test(v)?v:FALLBACK; }
+ var timer=setTimeout(function(){ go(FALLBACK); },5000);
+ try{
+ fetch('version.txt?t='+Date.now(),{cache:'no-store',credentials:'same-origin'})
+ .then(function(r){ return r.ok ? r.text() : FALLBACK; })
+ .then(function(t){ clearTimeout(timer); var v=pick(t);
+   if(!jumped){ go(v); return; }
+   if(v && v!==target){ try{ location.replace('./'+v+'.html'+location.search+location.hash); }catch(e){} }
+ })
+ .catch(function(){ clearTimeout(timer); go(FALLBACK); });
+ }catch(e){ clearTimeout(timer); go(FALLBACK); }
 })();
-</script><noscript><a href="./v646.html">Samar CHAT</a></noscript></head><body style="background:#0b0f14"></body></html>
+</script>
+</head>
+<body></body>
+</html>
